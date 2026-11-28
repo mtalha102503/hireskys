@@ -7,8 +7,8 @@ import Footer from "@/components/Footer";
 import AtsFooter from "@/components/AtsFooter";
 import NextTopLoader from 'nextjs-toploader';
 import ConsentBanner from "@/components/ConsentBanner";
-import MoneytizerStickyFooter from "@/components/MoneytizerStickyFooter";
-import MoneytizerSkyrail from "@/components/MoneytizerSkyrail";
+import AdsterraStickyFooter from "@/components/AdsterraStickyFooter";
+import AdsterraSkyrail from "@/components/AdsterraSkyrail";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
@@ -144,14 +144,14 @@ export default function RootLayout({
             __html: `if(window.location.hostname==='ats.hireskys.com'){document.documentElement.classList.add('ats-host')}`,
           }}
         />
-        {/* ⚡ AD SPEED: Moneytizer ad server se pehle hi connection tayyar rakho,
+        {/* ⚡ AD SPEED: Adsterra ad server se pehle hi connection tayyar rakho,
             taake ad scripts bina DNS/connection delay ke foran load hon */}
         {/* Jost font via Google Fonts <link> (next/font hata diya — bundle slim) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <link rel="preconnect" href="https://ads.themoneytizer.com" />
-        <link rel="dns-prefetch" href="https://ads.themoneytizer.com" />
+        <link rel="preconnect" href="https://bauval.org" />
+        <link rel="dns-prefetch" href="https://bauval.org" />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
@@ -159,173 +159,6 @@ export default function RootLayout({
               t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
               y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             })(window, document, "clarity", "script", "ywlhzodxza");
-          `}
-        </Script>
-        {/* InMobi Choice CMP */}
-        <Script id="inmobi-choice-cmp" strategy="beforeInteractive">
-          {`
-            (function() {
-              var host = "www.themoneytizer.com";
-              var element = document.createElement('script');
-              var firstScript = document.getElementsByTagName('script')[0];
-              var url = 'https://cmp.inmobi.com'
-                .concat('/choice/', '6Fv0cGNfc_bw8', '/', host, '/choice.js?tag_version=V3');
-              var uspTries = 0;
-              var uspTriesLimit = 3;
-              element.async = true;
-              element.type = 'text/javascript';
-              element.src = url;
-
-              if (firstScript && firstScript.parentNode) {
-                firstScript.parentNode.insertBefore(element, firstScript);
-              } else {
-                document.head.appendChild(element);
-              }
-
-              function makeStub() {
-                var TCF_LOCATOR_NAME = '__tcfapiLocator';
-                var queue = [];
-                var win = window;
-                var cmpFrame;
-
-                function addFrame() {
-                  var doc = win.document;
-                  var otherCMP = !!(win.frames[TCF_LOCATOR_NAME]);
-
-                  if (!otherCMP) {
-                    if (doc.body) {
-                      var iframe = doc.createElement('iframe');
-
-                      iframe.style.cssText = 'display:none';
-                      iframe.name = TCF_LOCATOR_NAME;
-                      doc.body.appendChild(iframe);
-                    } else {
-                      setTimeout(addFrame, 5);
-                    }
-                  }
-                  return !otherCMP;
-                }
-
-                function tcfAPIHandler() {
-                  var gdprApplies;
-                  var args = arguments;
-
-                  if (!args.length) {
-                    return queue;
-                  } else if (args[0] === 'setGdprApplies') {
-                    if (
-                      args.length > 3 &&
-                      args[2] === 2 &&
-                      typeof args[3] === 'boolean'
-                    ) {
-                      gdprApplies = args[3];
-                      if (typeof args[2] === 'function') {
-                        args[2]('set', true);
-                      }
-                    }
-                  } else if (args[0] === 'ping') {
-                    var retr = {
-                      gdprApplies: gdprApplies,
-                      cmpLoaded: false,
-                      cmpStatus: 'stub'
-                    };
-
-                    if (typeof args[2] === 'function') {
-                      args[2](retr);
-                    }
-                  } else {
-                    if(args[0] === 'init' && typeof args[3] === 'object') {
-                      args[3] = Object.assign(args[3], { tag_version: 'V3' });
-                    }
-                    queue.push(args);
-                  }
-                }
-
-                function postMessageEventHandler(event) {
-                  var msgIsString = typeof event.data === 'string';
-                  var json = {};
-
-                  try {
-                    if (msgIsString) {
-                      json = JSON.parse(event.data);
-                    } else {
-                      json = event.data;
-                    }
-                  } catch (ignore) {}
-
-                  var payload = json.__tcfapiCall;
-
-                  if (payload) {
-                    window.__tcfapi(
-                      payload.command,
-                      payload.version,
-                      function(retValue, success) {
-                        var returnMsg = {
-                          __tcfapiReturn: {
-                            returnValue: retValue,
-                            success: success,
-                            callId: payload.callId
-                          }
-                        };
-                        if (msgIsString) {
-                          returnMsg = JSON.stringify(returnMsg);
-                        }
-                        if (event && event.source && event.source.postMessage) {
-                          event.source.postMessage(returnMsg, '*');
-                        }
-                      },
-                      payload.parameter
-                    );
-                  }
-                }
-
-                while (win) {
-                  try {
-                    if (win.frames[TCF_LOCATOR_NAME]) {
-                      cmpFrame = win;
-                      break;
-                    }
-                  } catch (ignore) {}
-
-                  if (win === window.top) {
-                    break;
-                  }
-                  win = win.parent;
-                }
-                if (!cmpFrame) {
-                  addFrame();
-                  win.__tcfapi = tcfAPIHandler;
-                  win.addEventListener('message', postMessageEventHandler, false);
-                }
-              };
-
-              makeStub();
-
-              var uspStubFunction = function() {
-                var arg = arguments;
-                if (typeof window.__uspapi !== uspStubFunction) {
-                  setTimeout(function() {
-                    if (typeof window.__uspapi !== 'undefined') {
-                      window.__uspapi.apply(window.__uspapi, arg);
-                    }
-                  }, 500);
-                }
-              };
-
-              var checkIfUspIsReady = function() {
-                uspTries++;
-                if (window.__uspapi === uspStubFunction && uspTries < uspTriesLimit) {
-                  console.warn('USP is not accessible');
-                } else {
-                  clearInterval(uspInterval);
-                }
-              };
-
-              if (typeof window.__uspapi === 'undefined') {
-                window.__uspapi = uspStubFunction;
-                var uspInterval = setInterval(checkIfUspIsReady, 6000);
-              }
-            })();
           `}
         </Script>
       </head>
@@ -362,10 +195,10 @@ export default function RootLayout({
           <ConsentBanner />
           <ConditionalChat />
           <div className="chrome-main">
-            <MoneytizerStickyFooter/>
+            <AdsterraStickyFooter/>
           </div>
           <div className="chrome-main">
-            <MoneytizerSkyrail />
+            <AdsterraSkyrail />
           </div>
           <div className="chrome-main">
             <PlatformFeedback />

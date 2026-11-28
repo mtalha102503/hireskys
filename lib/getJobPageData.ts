@@ -41,6 +41,14 @@ const getCompanySlug = (name: string) => {
     .replace(/^-+|-+$/g, '');
 };
 
+// CPU NOTE: list queries (related jobs, company jobs, industry companies) sirf
+// wohi fields mangwate hain jo cards render karte hain — description jaisi bari
+// fields ke baghair, taake har job-page render pe JSON parse + RSC serialize sasta pare.
+// Main job ka full document alag se retrieve hota hai (page.tsx) — usay poora chahiye.
+const JOB_CARD_FIELDS =
+  'id,title,company,source,location,category,job_type,salary_range,date_posted,date_posted_ts,company_logo_url,is_verified,featured_until,brand_color,tags';
+const COMPANY_CARD_FIELDS = 'id,slug,name,logo_url,industry';
+
 // =====================================================================
 // 🏢 PART 1 — Company lookup + industry companies (🔥 AB TYPESENSE SE)
 // Cached by COMPANY NAME only — so 4500 jobs from the same 200 companies
@@ -97,6 +105,7 @@ async function fetchCompanyData(companyNameForSearch: string) {
             query_by: 'industry',
             filter_by: `id:!=${companyInfo.id}`,
             per_page: 8,
+            include_fields: COMPANY_CARD_FIELDS,
           });
         const indData = indResults.hits?.map((h: any) => h.document) || [];
         if (indData.length) {
@@ -120,6 +129,7 @@ async function fetchCompanyData(companyNameForSearch: string) {
             query_by: 'name',
             filter_by: `id:!=[${excludeSlugs.join(',')}]`,
             per_page: 8,
+            include_fields: COMPANY_CARD_FIELDS,
           });
         const randomData = randomResults.hits?.map((h: any) => h.document) || [];
         if (randomData.length) {
@@ -141,6 +151,7 @@ async function fetchCompanyData(companyNameForSearch: string) {
       filter_by: 'approved:=true && active:=true',
       sort_by: 'date_posted_ts:desc',
       per_page: 5, // 5 lete hain kyunki caller khud ko (current job) exclude karega
+      include_fields: JOB_CARD_FIELDS,
     });
     companyJobs = cResults.hits?.map((h: any) => h.document) || [];
   } catch (err) {
@@ -194,6 +205,7 @@ async function fetchRelatedJobsData(category: string, location: string) {
       filter_by: strictFilters.join(' && '),
       sort_by: 'date_posted_ts:desc',
       per_page: 8, // 8 lete hain taake current-job exclude hone ke baad bhi 4+ bache
+      include_fields: JOB_CARD_FIELDS,
     });
     finalRelatedJobs = strictResults.hits?.map((h: any) => h.document) || [];
 
@@ -210,6 +222,7 @@ async function fetchRelatedJobsData(category: string, location: string) {
         filter_by: fallbackFilters.join(' && '),
         sort_by: 'date_posted_ts:desc',
         per_page: 8,
+        include_fields: JOB_CARD_FIELDS,
       });
       const fallbackData = fallbackResults.hits?.map((h: any) => h.document) || [];
       finalRelatedJobs = [...finalRelatedJobs, ...fallbackData];
@@ -239,6 +252,7 @@ async function fetchRelatedJobsData(category: string, location: string) {
             query_by: 'name',
             filter_by: `id:=[${slugsToFind.join(',')}]`,
             per_page: slugsToFind.length,
+            include_fields: 'id,logo_url',
           });
         const companiesData = companiesResults.hits?.map((h: any) => h.document) || [];
         companiesData.forEach((c: any) => {

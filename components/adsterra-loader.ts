@@ -6,6 +6,9 @@
  * the earlier zone's key/size before its invoke.js runs — so loads are
  * serialized: set atOptions -> append invoke.js -> wait for load/error -> next.
  * Double-injection guard per element (StrictMode safe).
+ *
+ * Endpoint: the issued tags load from bauval.org/22/<key> (not the older
+ * highrevenueformat.com/invoke.js host used by the Nov 10 test).
  */
 
 type AdsterraJob = {
@@ -45,7 +48,8 @@ function runNext() {
   };
 
   const script = document.createElement("script");
-  script.src = `https://www.highrevenueformat.com/${job.key}/invoke.js`;
+  script.setAttribute("data-cfasync", "false");
+  script.src = `https://bauval.org/22/${job.key}`;
   let finished = false;
   const done = () => {
     if (finished) return;

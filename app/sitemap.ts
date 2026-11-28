@@ -23,9 +23,12 @@ function getSafeDate(dateString: any): Date {
 
 // 🚀 Typesense pagination helper — max per_page 250 hoti hai, isliye loop lagana padta hai
 // taake saari matching documents mil sakein (Supabase ke .limit(5000) jaisa result)
+// CPU NOTE: include_fields sirf zaroori fields mangwata hai (description jaisi bari
+// fields ke baghair) taake 15,000 docs ka JSON parse + XML serialize sasta pare.
+// allDocs.push use hota hai (spread [...allDocs, ...hits] O(n²) copy tha).
 async function fetchAllTypesenseDocs(
   collection: string,
-  searchParams: { q: string; query_by: string; filter_by?: string; sort_by?: string },
+  searchParams: { q: string; query_by: string; filter_by?: string; sort_by?: string; include_fields?: string },
   maxDocs: number = 5000
 ) {
   let allDocs: any[] = [];
@@ -43,7 +46,7 @@ async function fetchAllTypesenseDocs(
       const hits = results.hits?.map((h: any) => h.document) || [];
       if (hits.length === 0) break;
 
-      allDocs = [...allDocs, ...hits];
+      allDocs.push(...hits);
 
       if (hits.length < perPage) break; // Last page mil gaya
       page++;
@@ -134,6 +137,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       query_by: 'title',
       filter_by: 'approved:=true && active:=true',
       sort_by: 'date_posted_ts:desc',
+      include_fields: 'id,title,date_posted',
     },
     5000
   );
@@ -153,6 +157,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       q: '*',
       query_by: 'name',
+      include_fields: 'id,slug,created_at',
     },
     5000
   );
@@ -224,6 +229,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       q: '*',
       query_by: 'url_path',
       filter_by: 'is_indexed:=true',
+      include_fields: 'url_path,last_updated',
     },
     5000
   );

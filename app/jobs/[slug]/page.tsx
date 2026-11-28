@@ -22,7 +22,6 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   } catch (err) {
     job = null;
   }
-console.log("🔍 FETCHED FROM:", "TYPESENSE", JSON.stringify(job).slice(0, 200)); // 👈 YAHAN
   if (!job) {
     return notFound();
   }

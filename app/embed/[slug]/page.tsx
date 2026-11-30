@@ -6,14 +6,30 @@ import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Briefcase, MapPin, Loader2, AlertCircle, DollarSign } from 'lucide-react';
 import ApplyForm from '@/components/ApplyForm'; 
-import { useTheme } from 'next-themes';
 export default function EmbedJobBoard() {
-  const { setTheme } = useTheme(); 
 
-  // 🟢 2. YE EFFECT ADD KAR (Widget load hote hi theme light ho jayegi)
+  // 🟢 Embed hamesha light dikhe — par SIRF is page ki had tak.
+  // Pehle yahan setTheme('light') hota tha, jo shared next-themes
+  // localStorage key ('theme') likh kar poori site ko hamesha ke liye
+  // light kar deta tha. Ab sirf is page ke mount rehne tak <html> se
+  // 'dark' class hatate hain; unmount par jaisi thi waisi wapas kar
+  // dete hain — localStorage ko haath nahi lagta.
+  // NOTE: nested ThemeProvider (forcedTheme="light") yahan kaam NAHI
+  // karta — next-themes 0.4.6 mein nested provider no-op hai (parent
+  // context milte hi sirf children render karta hai, forcedTheme ko
+  // ignore kar deta hai), is liye mount-scoped class toggle use ho
+  // raha hai. Ye ApplyForm ki dark: classes ko bhi light rakhta hai.
   useEffect(() => {
-    setTheme('light');
-  }, [setTheme]);
+    const root = document.documentElement;
+    const wasDark = root.classList.contains('dark');
+    if (wasDark) root.classList.remove('dark');
+    const prevColorScheme = root.style.colorScheme;
+    root.style.colorScheme = 'light';
+    return () => {
+      if (wasDark) root.classList.add('dark');
+      root.style.colorScheme = prevColorScheme;
+    };
+  }, []);
 
   const [jobs, setJobs] = useState<any[]>([]);
   const params = useParams();

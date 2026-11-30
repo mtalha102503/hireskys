@@ -151,23 +151,6 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* PRODUCT HUNT BADGE */}
-            <div className="pt-4">
-              <a 
-                href="https://www.producthunt.com/products/hireskys/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-hireskys" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-block transition-transform duration-300 hover:scale-[1.03] active:scale-95 origin-left"
-              >
-                <img 
-                  src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1272186&theme=dark" 
-                  alt="HireSkys - Manually Verified remote jobs. Zero ghost listings. | Product Hunt" 
-                  style={{ width: '250px', height: '54px' }} 
-                  width="250" 
-                  height="54" 
-                />
-              </a>
-            </div>
           </div>
 
           {/* COL 2: PLATFORM (Talent + Employers Stacked) */}

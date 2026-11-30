@@ -4,7 +4,6 @@ import { createSlug } from '@/lib/utils';
 import Navbar from '@/components/Navbar';
 import { getCompanyBySlug } from '@/lib/typesenseCompanies'; 
 import { typesenseSearchClient } from '@/lib/typesenseClient';
-import VideoPlayerFacade from '@/components/VideoPlayerFacade';
 import Image from 'next/image'; // ✅ SEO: Performance ke liye zaroori
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
@@ -15,6 +14,8 @@ import {
 } from 'lucide-react';
 // ✅ ISKO BAQI IMPORTS KE SATH UPAR LAGA DO
 import AdsterraLeaderboard from '@/components/AdsterraLeaderboard';
+// Salary parsing/formatting — annual-only rules live in lib/salary.ts
+import { toAnnualRange, formatAnnualSalary } from '@/lib/salary';
 // 👇 FIX: Faster Page Load (Server Response Time improve karega)
 export const revalidate = 3600; 
 
@@ -90,7 +91,10 @@ export default async function CompanyPage({ params, searchParams }: Props) {
   const resolvedSearchParams = await searchParams;
   
   const slug = decodeURIComponent(resolvedParams.company_name); 
-  const currentTab = resolvedSearchParams?.tab || 'overview'; // 🚨 Default tab "overview" hoga
+  // Benefits tab removed (generic boilerplate) — unknown/removed tab values
+  // fall back to overview so ?tab=benefits never renders a blank page.
+  const requestedTab = resolvedSearchParams?.tab;
+  const currentTab = requestedTab === 'jobs' || requestedTab === 'salaries' ? requestedTab : 'overview';
 
   // 🛑 STEP 1: Fetch Company Data (LOGIC UNTOUCHED)
   const manualData = await getCompanyBySlug(slug);
@@ -119,7 +123,6 @@ export default async function CompanyPage({ params, searchParams }: Props) {
   const website = manualData.website || "#";
   const location = manualData.location || "Remote";
   const isVerified = manualData.verified || false;
-  const hasCustomBanner = !!manualData.banner_url;
   
   const industry = manualData.industry || "Technology";
   let itemListSchema = null;
@@ -140,63 +143,47 @@ export default async function CompanyPage({ params, searchParams }: Props) {
       }))
     };
   }
-// 🟢 SMART YOUTUBE ID EXTRACTOR
-  let videoId = null;
-  if (manualData.promo_video_url && manualData.promo_video_url !== 'Not Found') {
-    // Yeh Regex kisi bhi qisam ke YouTube URL (youtu.be, watch?v=, embed/) se exact 11-character ID nikal leta hai
-    const match = manualData.promo_video_url.match(/(?:youtu\.be\/|youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=))([^"&?\/\s]{11})/);
-    if (match && match[1]) {
-      videoId = match[1];
-    }
-  }
-  // 🧠 THE SMART BENEFITS EXTRACTOR ENGINE
-  const combinedDescriptions = jobList.map((job: any) => job.description || '').join(' ').toLowerCase();
-  const potentialBenefits = [
-    { id: 'health', icon: '🏥', title: 'Health & Medical', desc: 'Comprehensive medical, dental, and vision coverage for you and your dependents.', keywords: ['health insurance', 'medical', 'dental', 'vision', 'healthcare'] },
-    { id: 'pto', icon: '✈️', title: 'Paid Time Off', desc: 'Generous paid time off, holidays, and sick days to help you rest and recharge.', keywords: ['pto', 'paid time off', 'unlimited vacation', 'paid holidays'] },
-    { id: 'financial', icon: '📈', title: 'Equity & Retirement', desc: 'Competitive retirement matching and equity options to build your future wealth.', keywords: ['401k', 'equity', 'stock options', 'retirement matching', 'pension'] },
-    { id: 'flexibility', icon: '🏡', title: 'Flexible Working', desc: 'Work from anywhere with flexible hours that fit your personal lifestyle.', keywords: ['flexible hours', 'work from anywhere', 'flexible schedule', 'remote first'] },
-    { id: 'learning', icon: '📚', title: 'Learning & Development', desc: 'Dedicated budget for courses, conferences, and continuous skill building.', keywords: ['learning stipend', 'education budget', 'tuition reimbursement', 'conference budget'] },
-    { id: 'equipment', icon: '💻', title: 'Home Office Setup', desc: 'Generous stipend to set up a comfortable and productive remote workspace.', keywords: ['home office stipend', 'equipment allowance', 'macbook', 'hardware'] },
-    { id: 'wellness', icon: '🧘', title: 'Wellness Perks', desc: 'Allowances for gym memberships, mental health apps, and overall wellbeing.', keywords: ['gym membership', 'wellness stipend', 'mental health', 'therapy', 'wellness'] }
-  ];
-  const extractedBenefits = potentialBenefits.filter(benefit =>
-    benefit.keywords.some(keyword => combinedDescriptions.includes(keyword))
-  );
-// 💰 THE SMART SALARY ENGINE (With Graph Data Processing)
+// 💰 THE SMART SALARY ENGINE (annual-only — lib/salary.ts rules)
+// Annualize ONLY when the unit is already annual. Hourly/daily/weekly/
+// monthly/mixed/unknown-unit rates return null from toAnnualRange() and
+// are EXCLUDED from the highest-salary and chart computations entirely —
+// never multiplied into a fake annual figure (old bug: Alan's
+// "25-30 €/hour + 500-750 €/day" became "$750k/yr").
   const rawJobsWithSalary = jobList.filter((job: any) => 
     job.salary_range && 
     !job.salary_range.toLowerCase().includes('not disclosed') && 
     !job.salary_range.toLowerCase().includes('not mentioned')
   );
 
-  // 1. Min aur Max numbers extract karo har job ke liye
+  // 1. Sirf annual salaries rakho — baqi rates (hourly/daily/...) chart aur
+  // highest-salary se bahar. parsedMin/parsedMax hamesha annual figures hain.
   const jobsWithSalary = rawJobsWithSalary.map((job: any) => {
-    const nums = job.salary_range.match(/\d+(?:,\d+)*/g);
-    let min = 0, max = 0;
-    if (nums) {
-      const parsedNums = nums.map((n: string) => parseInt(n.replace(/,/g, ''), 10)).map((n: number) => n < 1000 ? n * 1000 : n);
-      min = Math.min(...parsedNums);
-      max = Math.max(...parsedNums);
-    }
-    return { ...job, parsedMin: min, parsedMax: max };
-  }).filter((job: any) => job.parsedMax > 0);
+    const annual = toAnnualRange(job.salary_range);
+    if (!annual) return null;
+    return { ...job, parsedMin: annual.min, parsedMax: annual.max, annualCurrency: annual.currency };
+  }).filter((job: any) => job !== null);
 
-  // 2. Graph ki scale banane ke liye Global Min/Max dhoondo
-  let highestSalaryNum = 0;
+  // 2. Graph ki scale banane ke liye Global Min/Max dhoondo (annual-only)
+  let highestSalaryJob: any = null;
   let globalMax = 0;
 
   jobsWithSalary.forEach((j: any) => {
-    if (j.parsedMax > highestSalaryNum) highestSalaryNum = j.parsedMax;
+    if (!highestSalaryJob || j.parsedMax > highestSalaryJob.parsedMax) highestSalaryJob = j;
     if (j.parsedMax > globalMax) globalMax = j.parsedMax;
   });
 
   // Agar scale choti hai toh thori padding add kardo taake graph end tak na chipkay
-  const chartMaxScale = globalMax * 1.1; 
+  const chartMaxScale = globalMax * 1.1;
 
-  const highestSalaryFormatted = highestSalaryNum > 0 
-    ? `$${(highestSalaryNum / 1000).toFixed(0)}k/yr` 
+  const highestSalaryFormatted = highestSalaryJob
+    ? formatAnnualSalary(highestSalaryJob.salary_range)
     : 'Competitive';
+
+  // Axis symbol follows the currency of the highest annual job (no conversion
+  // ever — a € figure stays €). Mixed-currency companies still plot raw
+  // annual figures side by side; the axis can only carry one symbol.
+  const AXIS_SYMBOLS: Record<string, string> = { USD: '$', EUR: '€', GBP: '£', PHP: 'PHP ', unknown: '$' };
+  const axisSymbol = highestSalaryJob ? (AXIS_SYMBOLS[highestSalaryJob.annualCurrency] ?? '$') : '$';
   // 🌟 NEW: COMPREHENSIVE SCHEMA (Google Knowledge Graph + Structure)
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -207,28 +194,6 @@ export default async function CompanyPage({ params, searchParams }: Props) {
     "description": description,
     "sameAs": [website !== "#" ? website : null].filter(Boolean),
   };
-// 🟢 VVIP: VIDEO SCHEMA FOR GOOGLE AUTHORITY (600+ Scale Optimization)
-  const videoSchema = videoId ? {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": `${companyName} Remote Work Culture & Office Tour`,
-    "description": `Explore ${companyName}'s remote work environment, employee benefits, and culture. See why professionals are joining ${companyName} on HireSkys.`,
-    "thumbnailUrl": [
-      `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
-      `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-    ],
-    "uploadDate": manualData.created_at || new Date().toISOString(),
-    "contentUrl": `https://www.youtube.com/watch?v=${videoId}`,
-    "embedUrl": `https://www.youtube.com/embed/${videoId}`,
-    "publisher": {
-      "@type": "Organization",
-      "name": "HireSkys",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.hireskys.com/logo2.png"
-      }
-    }
-  } : null;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -271,9 +236,6 @@ export default async function CompanyPage({ params, searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {videoSchema && (
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }} />
-       )}
 
       {itemListSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
@@ -283,21 +245,12 @@ export default async function CompanyPage({ params, searchParams }: Props) {
       {/* 🌟 VVIP HEADER SECTION (Logo + Info + Tabs) */}
       <div className="bg-white dark:bg-[#131b2b] border-b border-gray-200 dark:border-gray-800">
         
-        {/* Banner */}
-        <div className="relative h-48 md:h-64 w-full overflow-hidden bg-slate-900 group">
-          {manualData.banner_url ? (
-   <Image src={manualData.banner_url} alt={`${companyName} banner`} fill priority className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" sizes="100vw"/>
-) : (
-   <div className="w-full h-full bg-gradient-to-r from-indigo-900 via-purple-900 to-[#0B0F19]"></div>
-)}
-        </div>
-
         {/* Company Info Header */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative -mt-16 sm:mt-0">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-8 sm:pt-10">
           <div className="flex flex-col sm:flex-row items-start sm:items-start gap-5 pb-6">
             
             {/* Big Logo Overlap */}
-            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-white dark:bg-[#0B0F19] border-4 border-white dark:border-[#131b2b] shadow-xl p-3 flex-shrink-0 relative overflow-hidden sm:-mt-20 z-10">
+            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-white dark:bg-[#0B0F19] border-4 border-white dark:border-[#131b2b] shadow-xl p-3 flex-shrink-0 relative overflow-hidden z-10">
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-gray-50 dark:bg-gray-800/50 flex items-center justify-center">
                 <Image src={companyLogo} alt={`${companyName} Logo`} fill className="object-contain p-2" sizes="160px" />
               </div>
@@ -348,11 +301,6 @@ export default async function CompanyPage({ params, searchParams }: Props) {
               </span>
             </Link>
             
-            {extractedBenefits.length > 0 && (
-              <Link href="?tab=benefits" className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${currentTab === 'benefits' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-600' : 'bg-white dark:bg-[#1a2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'}`}>
-                Benefits
-              </Link>
-            )}
 
             <Link href="?tab=salaries" className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${currentTab === 'salaries' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-600' : 'bg-white dark:bg-[#1a2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'}`}>
               Salaries
@@ -375,21 +323,6 @@ export default async function CompanyPage({ params, searchParams }: Props) {
       className="prose prose-sm sm:prose-base dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:underline hover:prose-a:text-indigo-500"
       dangerouslySetInnerHTML={{ __html: description }}
     />
-            {videoId && (
-              <div className="mt-10 mb-6">
-                <div className="rounded-3xl overflow-hidden border-2 border-gray-100 dark:border-gray-800 shadow-2xl relative aspect-video bg-gray-100 dark:bg-[#0B0F19] group cursor-pointer">
-                  <VideoPlayerFacade videoId={videoId} companyName={companyName} />
-                </div>
-                {/* 🟢 SEO Power Move: Semantic Text below video */}
-                <div className="mt-4 flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
-                  <span className="w-8 h-[1px] bg-slate-200 dark:bg-slate-800"></span>
-                  <p className="text-[13px] font-medium italic">
-                    Inside look: <strong className="text-indigo-600 dark:text-indigo-400 not-italic">Remote culture and values</strong> at {companyName}
-                  </p>
-                  <span className="w-8 h-[1px] bg-slate-200 dark:bg-slate-800"></span>
-                </div>
-              </div>
-            )}
             <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-gray-100 dark:border-gray-800">
               <div>
                 <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Founded In</span>
@@ -459,36 +392,6 @@ export default async function CompanyPage({ params, searchParams }: Props) {
           </div>
         </div>
 
-        {/* TAB 3: BENEFITS */}
-        {extractedBenefits.length > 0 && (
-          <div className={currentTab === 'benefits' ? 'block animate-in fade-in duration-500' : 'hidden'}>
-            <div className="max-w-4xl">
-              <div className="mb-8">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                  Benefits and perks at {companyName}
-                </h2>
-                <p className="text-slate-600 dark:text-slate-400 text-[15px]">
-                  Learn about the {extractedBenefits.length} benefits and perks {companyName} offers its remote employees.
-                </p>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 bg-white dark:bg-[#131b2b] p-8 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm">
-                {extractedBenefits.map(b => (
-                  <div key={b.id} className="flex flex-col group">
-                    <span className="text-3xl mb-4 group-hover:scale-110 transition-transform origin-left">{b.icon}</span>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                      {b.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {b.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* TAB 4: SALARIES */}
         <div className={currentTab === 'salaries' ? 'block animate-in fade-in duration-500' : 'hidden'}>
           <div className="max-w-4xl space-y-8">
@@ -498,7 +401,7 @@ export default async function CompanyPage({ params, searchParams }: Props) {
                 Salary ranges at {companyName}
               </h2>
               <p className="text-slate-600 dark:text-slate-400 text-[15px]">
-                Estimated compensation ranges based on {jobsWithSalary.length} active job postings.
+                Estimated compensation ranges based on {jobsWithSalary.length} of {jobList.length} postings with disclosed annual salaries.
               </p>
             </div>
 
@@ -519,7 +422,7 @@ export default async function CompanyPage({ params, searchParams }: Props) {
                       Data Availability
                     </span>
                     <h3 className="text-4xl sm:text-5xl font-black text-emerald-500 mb-1">
-                      {Math.round((jobsWithSalary.length / jobList.length) * 100)}%
+                      {Math.round((rawJobsWithSalary.length / jobList.length) * 100)}%
                     </h3>
                     <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
                       of open roles have disclosed salaries.
@@ -577,8 +480,8 @@ export default async function CompanyPage({ params, searchParams }: Props) {
                   </div>
                   
                   <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800/60 flex justify-between text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    <span>$0</span>
-                    <span>${(globalMax / 1000).toFixed(0)}k+</span>
+                    <span>{axisSymbol}0</span>
+                    <span>{axisSymbol}{(globalMax / 1000).toFixed(0)}k+</span>
                   </div>
                 </div>
               </>
@@ -587,7 +490,9 @@ export default async function CompanyPage({ params, searchParams }: Props) {
                  <div className="text-5xl mb-4 opacity-40">💸</div>
                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No salary data available</h3>
                  <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto text-[15px] leading-relaxed">
-                   {companyName} hasn't disclosed salaries for their current open roles. We'll update this section automatically as soon as data becomes available.
+                   {rawJobsWithSalary.length > 0
+                     ? `${companyName} lists salaries for its current open roles as hourly, daily or other non-annual rates, so no annual salary ranges can be shown here.`
+                     : `${companyName} hasn't disclosed salaries for their current open roles. We'll update this section automatically as soon as data becomes available.`}
                  </p>
               </div>
             )}

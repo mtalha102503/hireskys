@@ -8,16 +8,13 @@ import AdsterraInFeed from "@/components/AdsterraInFeed";
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES } from '@/lib/categories'; 
 import { countryMap, COUNTRIES } from '@/lib/country';
-// Lightweight shim — framer-motion ke ~100KB ke baghair, koi visual toot-phoot nahi
-const motion: any = { div: (props: any) => { const { initial, animate, exit, transition, ...rest } = props; return <div {...rest} />; } };
-const AnimatePresence = (props: any) => <>{props.children}</>;
 
 import React from 'react';
 import { 
   Search, Globe, Briefcase, ShieldCheck, 
   Video, Code, PenTool, Layout, Layers, DollarSign,ArrowRight, Clock,
   User as UserIcon, Smartphone, Cpu, Edit3, X, Zap, Facebook, Linkedin,
-  Heart, ChevronDown, Filter, Users, Award, Bell, Bookmark, Rocket, CheckCircle, IdCard, Loader2, Sparkles, TrendingUp, ChevronUp, Check, MapPin, Eye, MessageCircle, Send, AlertTriangle
+  Heart, ChevronDown, Filter, Users, CheckCircle, Loader2, Sparkles, TrendingUp, ChevronUp, Check, MapPin, Eye, MessageCircle, Send, AlertTriangle
 } from 'lucide-react';
 import Link from 'next/link';
 import { User } from '@supabase/supabase-js';
@@ -57,7 +54,7 @@ const AdsterraLeaderboard = dynamic(() => import('@/components/AdsterraLeaderboa
   ssr: false 
 });
   // Baqi states wese hi rahengi...
-const JOBS_PER_PAGE = 30;
+const JOBS_PER_PAGE = 20;
 
 // --- PLATFORM ICONS ---
 const getPlatformIcon = (platform: string) => {
@@ -178,7 +175,6 @@ export default function Home({
   const [totalCount, setTotalCount] = useState(serverCount); 
   const [page, setPage] = useState(serverPage);
   const isInitialMount = useRef(true);
-  const [featuredJobs, setFeaturedJobs] = useState<Job[] & { matchScore?: number }[]>([]);
   const [loading, setLoading] = useState(false);
   const [isAuthChecking, setIsAuthChecking] = useState(true);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -200,7 +196,6 @@ export default function Home({
   const [filterExperience, setFilterExperience] = useState(searchParams.get('experience') || '');
   const [showExperienceDropdown, setShowExperienceDropdown] = useState(false);
   const [filterDate, setFilterDate] = useState('');
-  const [showPopup, setShowPopup] = useState(false);
   const [sortOrder, setSortOrder] = useState<'new' | 'trending'>('new');
   const categoryEntries = Object.entries(CATEGORIES);
   const subTagsRef = useRef<HTMLDivElement>(null);
@@ -224,17 +219,6 @@ const pageParam = searchParams.get('page') || '0';
   });
 
 const visibleCategories = showAll ? categoryEntries : categoryEntries.slice(0, 5); 
-// 🚀 DYNAMIC HERO IMAGES SETUP
-  const HERO_IMAGES = [
-    "/hero-person-14.webp",
-    "/hero-person-8.webp",
-    "/hero-person-9.webp",
-    "/hero-person-7.webp",
-  ];
-  
-  // Default image pehli wali rakhi hai taake server aur client mismatch na ho
-  const [currentHeroImage, setCurrentHeroImage] = useState(HERO_IMAGES[0]);
-  const [isImageMounted, setIsImageMounted] = useState(false);
  
 
 // 1. State for Sponsored Jobs (Ab array hoga)
@@ -336,12 +320,6 @@ useEffect(() => {
 
     return () => clearTimeout(timer);
 }, [isAuthChecking, currentUser, userProfile, searchQuery, activeCategory, activeSubTag, filterCountry]);
-  useEffect(() => {
-    // Page load hote hi randomly ek image pick karega
-    const randomIndex = Math.floor(Math.random() * HERO_IMAGES.length);
-    setCurrentHeroImage(HERO_IMAGES[randomIndex]);
-    setIsImageMounted(true); // Hydration error se bachne ke liye
-  }, []);
   useEffect(() => {
       if (typeof window !== 'undefined') {
           sessionStorage.setItem('categories_expanded', showAll.toString());
@@ -458,7 +436,6 @@ useEffect(() => {
             
             if (data) {
                 setUserProfile(data);
-                fetchFeaturedMatches(data);
                 // 🚀 THE MASTER FIX: Check if profile is TRULY complete
                 // Agar username, primary_role, ya skills nahi hain, toh redirect maaro!
                 if (!data.username || !data.primary_role || !data.skills || data.skills.length === 0) {
@@ -482,14 +459,6 @@ useEffect(() => {
         if (session?.user) {
             setCurrentUser(session.user);
             fetchProfile(session.user.id);
-        } else {
-            // Popup logic for new users
-            setTimeout(() => {
-                if (!sessionStorage.getItem('popup_seen')) {
-                    setShowPopup(true);
-                    sessionStorage.setItem('popup_seen', 'true');
-                }
-            }, 20000);
         }
        setIsAuthChecking(false);
         // B. Real-time Listener (Login/Logout detect karega)
@@ -762,7 +731,6 @@ if (currentQ !== newQ && pathWord !== newQ.toLowerCase()) {
 
   async function toggleSave(jobId: number) {
       if (!currentUser) {
-          setShowPopup(true);
           return;
       }
       const isAlreadySaved = savedJobIds.includes(jobId);
@@ -774,117 +742,6 @@ if (currentQ !== newQ && pathWord !== newQ.toLowerCase()) {
           await supabase.from('saved_jobs').insert({ user_id: currentUser.id, job_id: jobId });
       }
   }
-// 🚀 THE HYPER-PERSONALIZATION ENGINE (DEEP PROFILE + STRICT GEO-MATCH)
-  const fetchFeaturedMatches = async (profileData: any) => {
-      // Agar skills nahi hain toh return ho jao
-      if (!profileData || !profileData.skills || profileData.skills.length === 0) return;
-
-      const userSkills = profileData.skills.map((s: string) => s.toLowerCase());
-      const userRole = profileData.primary_role ? profileData.primary_role.toLowerCase() : "";
-      const userCountry = profileData.country ? profileData.country.toLowerCase().trim() : "";
-
-      // 🧠 NEW: User ki poori history (Bio, Exp, Projects) ka ek text bana lo
-      const userDeepProfileText = `
-          ${profileData.bio || ''} 
-          ${JSON.stringify(profileData.experience || [])} 
-          ${JSON.stringify(profileData.projects || [])}
-      `.toLowerCase();
-
-      // ⏱️ STRICT 48 HOURS
-      const twoDaysAgo = new Date();
-      twoDaysAgo.setHours(twoDaysAgo.getHours() - 48);
-
-      // 📥 FETCH JOBS (Isme description bhi mangwa li taake skills usme dhoond sakein)
-let recentJobs: any[] = [];
-try {
-    const results: any = await typesenseSearchClient.collections('jobs').documents().search({
-        q: '*',
-        query_by: 'title',
-        filter_by: `approved:=true && active:=true && date_posted_ts:>=${twoDaysAgo.getTime()}`,
-        sort_by: 'date_posted_ts:desc',
-        per_page: 50,
-    });
-
-    recentJobs = (results.hits?.map((h: any) => h.document) || []).map((doc: any) => ({
-        ...doc,
-        id: Number(doc.id), // Typesense id string hota hai, Job type me number chahiye
-    }));
-} catch (err) {
-    console.error("Typesense featured jobs fetch error:", err);
-}
-
-if (!recentJobs || recentJobs.length === 0) {
-    setFeaturedJobs([]);
-    return;
-}
-
-      // 🧮 SCORING & FILTERING LOGIC
-      const scoredJobs = recentJobs.map(job => {
-          let score = 0;
-          
-          // Job ka poora data (Description bhi shamil kar li)
-          const jobContent = `${job.title} ${job.category} ${(job.tags || []).join(' ')} ${job.description || ''}`.toLowerCase();
-          const jobLoc = (job.location || "").toLowerCase();
-
-          // 🌍 STEP 1: STRICT GEO-CHECK
-          let isLocMatch = false;
-          if (userCountry && jobLoc.includes(userCountry)) {
-              score += 100; // Perfect Country Match
-              isLocMatch = true;
-          } else if (jobLoc.includes('worldwide') || jobLoc.includes('global') || jobLoc.includes('anywhere') || jobLoc === 'remote') {
-              score += 50; // Global Match
-              isLocMatch = true;
-          }
-
-          // 🛑 Reject if location fails
-          if (!isLocMatch) {
-              return { ...job, matchScore: 0 };
-          }
-
-          // 🎯 STEP 2: PRIMARY ROLE & SKILL CHECK
-          if (userRole && job.title.toLowerCase().includes(userRole)) {
-              score += 50; 
-          }
-
-          let skillMatches = 0;
-          userSkills.forEach((skill: string) => {
-              // Check if user skill is mentioned ANYWHERE in the job post (Title, Tags, or Description)
-              if (jobContent.includes(skill)) {
-                  skillMatches += 1;
-                  score += 15;
-              }
-          });
-
-          // 🚀 STEP 3: DEEP PROFILE MATCHING (The Magic)
-          // Kya job ke tags (e.g., 'React', 'Node') user ke past experience ya projects mein use hue hain?
-          (job.tags || []).forEach((tag: string) => {
-              if (userDeepProfileText.includes(tag.toLowerCase())) {
-                  score += 10; // Extra points for proven experience!
-              }
-          });
-
-          // Kya job ki category (e.g., 'Design') user ke bio mein hai?
-          if (job.category && userDeepProfileText.includes(job.category.toLowerCase())) {
-              score += 5;
-          }
-
-          // 🛑 Agar Location theek hai lekin Skills/Role/Experience kuch bhi match nai karta toh reject
-          if (skillMatches === 0 && (!userRole || !job.title.toLowerCase().includes(userRole))) {
-              score = 0;
-          }
-
-          return { ...job, matchScore: score };
-      });
-
-      // Filter (Score > 0), Sort (Highest First), Limit (Top 3)
-      const topMatches = scoredJobs
-          .filter(job => job.matchScore > 0)
-          .sort((a, b) => b.matchScore - a.matchScore)
-          .slice(0, 3);
-
-      setFeaturedJobs(topMatches);
-  };
-  
  async function fetchJobs(pageNumber = 0, reset = false, isExact = false) {
     if (reset) { setLoading(true); setHasMore(true); } else { setLoadingMore(true); }
     
@@ -1125,54 +982,6 @@ return (
               Feedback
           </span>
       </button>
-      {showPopup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
-            <div className="relative bg-white dark:bg-[#151b2d] rounded-3xl shadow-2xl max-w-lg w-full p-8 border border-slate-200 dark:border-slate-700 animate-in zoom-in-95 duration-300">
-                <button 
-                    onClick={() => setShowPopup(false)} 
-                    className="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                >
-                    <X size={20} className="text-slate-500" />
-                </button>
-
-                <div className="text-center space-y-6">
-                    <div className="inline-flex items-center justify-center p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-full mb-2">
-                        <Rocket size={40} className="text-indigo-600 dark:text-indigo-400" />
-                    </div>
-                    
-                    <div className="space-y-2">
-                        <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-                            Join the Elite.
-                        </h2>
-                        <p className="text-slate-500 dark:text-slate-400 text-lg">
-                            Create your free profile to unlock exclusive features.
-                        </p>
-                    </div>
-
-                    <div className="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-2xl text-left space-y-3 border border-slate-100 dark:border-slate-800">
-                        <div className="flex items-center gap-3">
-                            <CheckCircle size={20} className="text-green-500 flex-shrink-0" />
-                            <span className="font-medium">Save Jobs & Apply Later</span>
-                        </div>
-                        <div className="flex items-center gap-3">
-    <CheckCircle size={20} className="text-green-500 flex-shrink-0" />
-    <span className="font-medium">Instant skill-matched alerts on <span className="font-bold text-indigo-600 dark:text-indigo-400">Telegram</span></span>
-</div>
-                    </div>
-
-                    <div className="space-y-3">
-                        <Link href="/login?view=signup" className="block w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 transition transform hover:-translate-y-1">
-                            Create Free Account
-                        </Link>
-                        <button onClick={() => setShowPopup(false)} className="block w-full py-3 text-slate-500 hover:text-slate-900 dark:hover:text-white font-bold transition">
-                            Maybe Later
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-      )}
-
       {currentUser ? (
         // 🚀 RESTORED & CLEAN LOGGED-IN DASHBOARD HEADER
         <header className="relative pt-24 pb-8 md:pt-28 md:pb-12 px-4 text-center md:text-left bg-white dark:bg-[#0B0F19] overflow-visible">
@@ -1308,13 +1117,9 @@ return (
                                 </button>
 
                                 {/* Animated Dropdown Menu */}
-                                <AnimatePresence>
+                                <>
                                     {showJobTypeDropdown && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                            transition={{ duration: 0.2 }}
+                                        <div
                                             className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[200px]"
                                         >
                                             {["Full-time", "Contract","Internship","Freelance", "Part-time"].map((type) => (
@@ -1335,9 +1140,9 @@ return (
      Clear Filter
  </button>
 )}
-                                        </motion.div>
+                                        </div>
                                     )}
-                                </AnimatePresence>
+                                </>
                             </div>
 
                            {/* CUSTOM FILTER 2: Date Posted */}
@@ -1359,13 +1164,9 @@ return (
                                 </button>
 
                                 {/* Animated Dropdown Menu */}
-                                <AnimatePresence>
+                                <>
                                     {showDateDropdown && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                            transition={{ duration: 0.2 }}
+                                        <div
                                             className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[200px]"
                                         >
                                             {[
@@ -1390,9 +1191,9 @@ return (
                                                  Clear Filter
                                              </button>
                                             )}
-                                        </motion.div>
+                                        </div>
                                     )}
-                                </AnimatePresence>
+                                </>
                             </div>
 
                             {/* CUSTOM FILTER 3: Location / Country (MOVED HERE & UPDATED WITH SEARCH) */}
@@ -1415,12 +1216,9 @@ return (
                                     <ChevronDown size={14} className={`text-slate-400 flex-shrink-0 transition-transform duration-300 ${showCountryDropdown ? 'rotate-180 text-emerald-500' : ''}`} strokeWidth={3} />
                                 </button>
 
-                                <AnimatePresence>
+                                <>
                                     {showCountryDropdown && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                                        <div
                                             className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl z-50 overflow-hidden min-w-[220px]"
                                         >
                                             {/* 🔍 SEARCH INPUT ADDED HERE */}
@@ -1479,9 +1277,9 @@ return (
             Clear Location
         </button>
     )}
-                                        </motion.div>
+                                        </div>
                                     )}
-                                </AnimatePresence>
+                                </>
                             </div>
 {/* CUSTOM FILTER 4: Experience Level (Logged In) */}
 <div className="relative w-full md:w-auto md:min-w-[200px]">
@@ -1500,13 +1298,9 @@ return (
         <ChevronDown size={14} className={`text-slate-400 flex-shrink-0 transition-transform duration-300 ${showExperienceDropdown ? 'rotate-180 text-amber-500' : ''}`} strokeWidth={3} />
     </button>
 
-    <AnimatePresence>
+    <>
         {showExperienceDropdown && (
-            <motion.div
-                initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                transition={{ duration: 0.2 }}
+            <div
                 className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[200px]"
             >
                 {["Entry-Level", "Mid-Level", "Senior-Level", "Lead/Manager"].map((exp) => (
@@ -1521,9 +1315,9 @@ return (
                 {filterExperience && (
                     <button onClick={() => { setFilterExperience(""); setShowExperienceDropdown(false); updateURLParams('experience', ''); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1">Clear Filter</button>
                 )}
-            </motion.div>
+            </div>
         )}
-    </AnimatePresence>
+    </>
 </div>
                         </div>
                     </div>
@@ -1568,7 +1362,7 @@ return (
                         )}
                          
                          {activeCategory !== 'All' && CATEGORIES.hasOwnProperty(activeCategory) && (
-    <motion.div ref={subTagsRef} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap justify-center gap-2 mt-6 p-4 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-800 relative z-10 w-full">
+    <div ref={subTagsRef} className="flex flex-wrap justify-center gap-2 mt-6 p-4 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-800 relative z-10 w-full">
         {/* 🚀 FIX: Yahan humne ?.sub?.map lagaya hai aur ( || [] ) ka fallback diya hai taake kabhi crash na ho! */}
         {((CATEGORIES as any)[activeCategory]?.sub || []).map((tag: any) => (
             <Link 
@@ -1584,7 +1378,7 @@ return (
                 {tag}
             </Link>
         ))}
-    </motion.div>
+    </div>
 )}
                     </div>
                 </div>
@@ -1605,39 +1399,34 @@ return (
             
             <div className="container mx-auto max-w-7xl px-4 relative z-20">
               {/* 🚀 FIX: items-end lagaya taake image neeche zameen par touch kare */}
-              <div className="flex flex-col lg:flex-row items-end gap-12 lg:gap-8">
+              <div className="flex flex-col">
                 
                 {/* --- LEFT COLUMN: TEXT & SEARCH --- */}
                 {/* 🚀 FIX: Isko pb-16 (padding-bottom) diya taake text upar rahay, lekin image neechay zameen touch karti rahay */}
-                <div className="w-full lg:w-[55%] flex flex-col items-start text-left space-y-6 md:space-y-8 z-30 pb-16 md:pb-24">
+                <div className="w-full flex flex-col items-start text-left space-y-6 md:space-y-8 z-30 pb-16 md:pb-24">
                   
                   {/* 1. USP BADGES ROW */}
 <div className="flex flex-wrap items-center gap-3">
     
     {/* Badge 1: Bright Solid Style (Primary Highlight) */}
-    <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
+    <div
         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-lg shadow-indigo-900/20 border border-white"
     >
         <ShieldCheck size={16} className="text-emerald-500" />
         <span className="text-xs md:text-sm font-extrabold text-slate-800">
             100% Manually Verified Remote Jobs
         </span>
-    </motion.div>
+    </div>
 
     {/* Badge 2: Premium Strong Glass Style (Secondary) */}
-    <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
+    <div
         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/25 border border-white/50 shadow-lg backdrop-blur-md"
     >
         <Sparkles size={16} className="text-yellow-300" />
         <span className="text-xs md:text-sm font-bold text-white drop-shadow-sm">
             Trusted by 5,000+ remote workers
         </span>
-    </motion.div>
+    </div>
 
 </div>
 
@@ -1679,32 +1468,6 @@ return (
 
                 </div>
 
-               {/* --- RIGHT COLUMN: HERO IMAGE (GROUNDED & DYNAMIC) --- */}
-                <div className="w-full lg:w-[50%] hidden lg:flex justify-end relative z-10">
-                   <div className="relative w-full max-w-[600px] h-[450px] md:h-[600px] lg:h-[650px] flex items-end justify-center">
-                       
-                       {/* 🚀 DYNAMIC BACKLIGHT GLOW (Hides the white edges by making them look like a light source) */}
-                       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-indigo-500/20 rounded-full blur-[80px] -z-10"></div>
-
-                       {isImageMounted && (
-                          
-<motion.div 
-    initial={{ opacity: 0, y: 30 }} 
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8, ease: "easeOut" }}
-    className="absolute inset-0 w-full h-full"
->
-    <img 
-        src={currentHeroImage} // Apni compressed WebP image ka path yahan rakho
-        alt="Remote Work Professional" 
-        fetchPriority="high" // 👈 Yeh Next.js ke `priority` ka HTML alternative hai
-        loading="eager" // 👈 Make sure lazy load na ho
-        className="w-full h-full object-contain object-bottom scale-110 lg:scale-[1.15] origin-bottom" 
-    />
-</motion.div>
-                       )}
-                   </div>
-                </div>
                 </div>
                 </div>
                 </div>
@@ -1714,36 +1477,6 @@ return (
           {/* ========================================= */}
           <div className="bg-slate-50 dark:bg-[#0B0F19]">
             
-            {/* --- 🚀 BRAND TRUST BANNER --- */}
-            <div className="w-full pt-10 md:pt-16 pb-8 relative z-20">
-                <p className="text-center text-[10px] md:text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-6 md:mb-8">
-                    Top Companies Hiring Remotely
-                </p>
-                <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16 lg:gap-24 px-4">
-                    {[
-                        { name: 'Supabase', domain: 'supabase.com' },
-                        { name: 'Stripe', domain: 'stripe.com' },
-                        { name: 'GitLab', domain: 'gitlab.com' },
-                        { name: 'Netflix', domain: 'netflix.com' },
-                        { name: 'Twilio', domain: 'twilio.com' },
-                        { name: 'ElevenLabs', domain: 'elevenlabs.io' },
-                        { name: 'Reddit', domain: 'reddit.com' },
-                    ].map((company, index) => (
-                        <div 
-                            key={company.domain}
-                            className={`opacity-50 hover:opacity-100 dark:opacity-90 dark:hover:opacity-100 grayscale dark:grayscale-0 hover:grayscale-0 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer flex items-center justify-center ${index === 4 ? 'hidden sm:flex' : 'flex'}`}
-                        >
-                            <Image 
-                                src={`https://img.logo.dev/${company.domain}?token=pk_aH9IPqwYQqW08DI-epK7yw&size=128&format=webp`} 
-                                alt={company.name} 
-                                width={180} 
-                                height={80} 
-                                className="h-10 md:h-12 lg:h-14 w-auto object-contain" 
-                            />
-                        </div>
-                    ))}
-                </div>
-            </div>
             {/* --- CATEGORIES SECTION (Bottom of Hero) --- */}
             <div className="w-full mt-16 md:mt-24 pt-8 border-t border-slate-200 dark:border-slate-800/50 relative z-10">
                <div className="flex flex-col items-center px-2 max-w-5xl mx-auto">
@@ -1773,7 +1506,7 @@ return (
                    )}
 
                    {activeCategory !== 'All' && CATEGORIES.hasOwnProperty(activeCategory) && (
-                       <motion.div ref={subTagsRef} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap justify-center gap-2 mt-6 p-4 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-800 relative z-10 w-full">
+                       <div ref={subTagsRef} className="flex flex-wrap justify-center gap-2 mt-6 p-4 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-800 relative z-10 w-full">
                            {((CATEGORIES as any)[activeCategory]?.sub || []).map((tag: any) => (
                                <Link key={tag} href={getTagUrl(tag)} scroll={false} onClick={() => { 
     const newTag = activeSubTag === tag ? '' : tag; 
@@ -1783,7 +1516,7 @@ return (
                                    {tag}
                                </Link>
                            ))}
-                       </motion.div>
+                       </div>
                    )}
                </div>
             </div>
@@ -1795,9 +1528,7 @@ return (
       {/* --- 🚀 ONBOARDING PROGRESS CARD --- */}
 {currentUser && (!userProfile?.is_onboarded || completedSteps < totalSteps) && (
   <div className="container mx-auto px-4 mt-8 max-w-5xl">
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+    <div
       className="relative overflow-hidden bg-white dark:bg-[#111625] border border-indigo-100 dark:border-indigo-900/30 rounded-3xl p-6 md:p-8 shadow-xl shadow-indigo-500/5"
     >
       {/* Background Decor */}
@@ -1841,7 +1572,7 @@ return (
           <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
-    </motion.div>
+    </div>
   </div>
 )}
       {/* WHY JOIN SECTION (Animated & Interactive) */}
@@ -1923,9 +1654,9 @@ return (
                     <span className="truncate">{filterJobType || "Job Type"}</span>
                     <ChevronDown size={12} className={`text-slate-400 flex-shrink-0 transition-transform ${showJobTypeDropdown ? 'rotate-180 text-indigo-500' : ''}`} strokeWidth={3} />
                 </button>
-                <AnimatePresence>
+                <>
                     {showJobTypeDropdown && (
-                        <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} transition={{ duration: 0.2 }} className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
+                        <div className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
                             {["Full-time", "Contract","Internship","Freelance", "Part-time"].map((type) => (
                                 <button key={type} onClick={() => { setFilterJobType(type); setShowJobTypeDropdown(false); updateURLParams('type', type); }} className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg transition-colors flex items-center justify-between group">
                                     {type} {filterJobType === type && <Check size={14} className="text-indigo-500" />}
@@ -1934,9 +1665,9 @@ return (
                             {filterJobType && (
                                 <button onClick={() => { setFilterJobType(""); setShowJobTypeDropdown(false); updateURLParams('type', ''); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1">Clear Filter</button>
                             )}
-                        </motion.div>
+                        </div>
                     )}
-                </AnimatePresence>
+                </>
             </div>
 
             {/* Filter 2: Date Posted */}
@@ -1951,9 +1682,9 @@ return (
                     <span className="truncate">{filterDate === "24h" ? "24h" : filterDate === "7d" ? "7 Days" : filterDate === "30d" ? "Month" : "Date"}</span>
                     <ChevronDown size={12} className={`text-slate-400 flex-shrink-0 transition-transform ${showDateDropdown ? 'rotate-180 text-pink-500' : ''}`} strokeWidth={3} />
                 </button>
-                <AnimatePresence>
+                <>
                     {showDateDropdown && (
-                        <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} transition={{ duration: 0.2 }} className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
+                        <div className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
                             {[{ val: "24h", label: "Last 24 Hours" }, { val: "7d", label: "Last 7 Days" }, { val: "30d", label: "Last Month" }].map((opt) => (
                                 <button key={opt.val} onClick={() => { setFilterDate(opt.val); fetchJobs(); setShowDateDropdown(false); updateURLParams('date', opt.val); }} className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-pink-900/30 hover:text-pink-600 dark:hover:text-pink-400 rounded-lg transition-colors flex items-center justify-between">
                                     {opt.label} {filterDate === opt.val && <Check size={14} className="text-pink-500" />}
@@ -1962,9 +1693,9 @@ return (
                             {filterDate && (
                                 <button onClick={() => { setFilterDate(""); setShowDateDropdown(false); updateURLParams('date', ''); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1">Clear Filter</button>
                             )}
-                        </motion.div>
+                        </div>
                     )}
-                </AnimatePresence>
+                </>
             </div>
 
             {/* Filter 3: Location */}
@@ -1979,9 +1710,9 @@ return (
                     <span className="truncate">{filterCountry || "Location"}</span>
                     <ChevronDown size={12} className={`text-slate-400 flex-shrink-0 transition-transform ${showCountryDropdown ? 'rotate-180 text-emerald-500' : ''}`} strokeWidth={3} />
                 </button>
-                <AnimatePresence>
+                <>
                     {showCountryDropdown && (
-                        <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} className="absolute top-full right-0 lg:left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl z-50 overflow-hidden min-w-[220px]">
+                        <div className="absolute top-full right-0 lg:left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl z-50 overflow-hidden min-w-[220px]">
                             <div className="p-2 border-b border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/20">
                                 <div className="relative">
                                     <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
@@ -2005,9 +1736,9 @@ return (
                             {filterCountry && (
                                 <button onClick={() => { setFilterCountry(""); setShowCountryDropdown(false); setCountrySearch(""); router.push(getLocationUrl(''), { scroll: false }); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg border-t border-slate-100 dark:border-slate-700 mt-1">Clear Location</button>
                             )}
-                        </motion.div>
+                        </div>
                     )}
-                </AnimatePresence>
+                </>
             </div>
             {/* CUSTOM FILTER 4: Experience Level (Logged Out) */}
 <div className="relative w-full">
@@ -2022,9 +1753,9 @@ return (
         <span className="truncate max-w-[80px] sm:max-w-[100px]">{filterExperience || "Experience"}</span>
         <ChevronDown size={12} className={`text-slate-400 flex-shrink-0 transition-transform ${showExperienceDropdown ? 'rotate-180 text-amber-500' : ''}`} strokeWidth={3} />
     </button>
-    <AnimatePresence>
+    <>
         {showExperienceDropdown && (
-            <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} transition={{ duration: 0.2 }} className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
+            <div className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
                 {["Entry-Level", "Mid-Level", "Senior-Level", "Lead/Manager"].map((exp) => (
                     <button key={exp} onClick={() => { setFilterExperience(exp); setShowExperienceDropdown(false); updateURLParams('experience', exp); }} className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/30 hover:text-amber-600 dark:hover:text-amber-400 rounded-lg transition-colors flex items-center justify-between group">
                         {exp} {filterExperience === exp && <Check size={14} className="text-amber-500" />}
@@ -2033,9 +1764,9 @@ return (
                 {filterExperience && (
                     <button onClick={() => { setFilterExperience(""); setShowExperienceDropdown(false); updateURLParams('experience', ''); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1">Clear Filter</button>
                 )}
-            </motion.div>
+            </div>
         )}
-    </AnimatePresence>
+    </>
 </div>
         </div>
     )}
@@ -2055,9 +1786,9 @@ return (
                     </span>
                     <ChevronDown size={14} className={`text-slate-400 transition-transform ${showSortDropdown ? 'rotate-180 text-indigo-500' : ''}`} strokeWidth={3} />
                 </button>
-                <AnimatePresence>
+                <>
                     {showSortDropdown && (
-                        <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} className={`absolute mt-2 w-56 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden z-50 p-2 ${currentUser ? 'left-0' : 'left-0 lg:right-0'}`}>
+                        <div className={`absolute mt-2 w-56 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden z-50 p-2 ${currentUser ? 'left-0' : 'left-0 lg:right-0'}`}>
                             <button onClick={() => { setSortOrder('new'); setShowSortDropdown(false); }} className={`w-full text-left px-4 py-3 rounded-xl flex items-center justify-between text-sm font-bold transition-colors ${sortOrder === 'new' ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}>
                                 <div className="flex items-center gap-2"><Sparkles size={16} /> Latest Opportunities</div>
                                 {sortOrder === 'new' && <Check size={14} />}
@@ -2066,9 +1797,9 @@ return (
                                 <div className="flex items-center gap-2"><TrendingUp size={16} /> Trending Jobs 🔥</div>
                                 {sortOrder === 'trending' && <Check size={14} />}
                             </button>
-                        </motion.div>
+                        </div>
                     )}
-                </AnimatePresence>
+                </>
             </div>
         ) : (
             <h2 className="text-sm font-bold text-slate-800 dark:text-white truncate">Search Results</h2>
@@ -2088,129 +1819,6 @@ return (
 
         <div className="space-y-4">
             {/* 🌟 VVIP FEATURED MATCHES (Only on default dashboard, Logged In) */}
-        {currentUser && !searchQuery && activeCategory === 'All' && featuredJobs.length > 0 && (
-            <div className="mb-8 space-y-4 animate-in fade-in slide-in-from-bottom-4">
-                <div className="flex items-center gap-2 mb-2">
-                    <Sparkles size={20} className="text-amber-500 animate-pulse" />
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
-                        Top Matches For You
-                    </h3>
-                </div>
-                
-                {featuredJobs.map((job) => {
-                    const smartLoc = getSmartLocationUI(job.location || "");
-                    const isApplied = appliedJobs.includes(job.id);
-                    const isSaved = savedJobIds.includes(job.id);
-                    const cleanSourceName = job.source ? job.source.trim().toLowerCase() : "";
-                    const companyLogoUrl = job.company_logo_url || companyLogos[cleanSourceName] || null; 
-                    
-                    // 🕒 Time Logic (Same as normal cards)
-                    const jobDate = new Date(job.date_posted);
-                    const now = new Date();
-                    const diffHrs = Math.floor((now.getTime() - jobDate.getTime()) / (1000 * 60 * 60));
-                    const diffDays = Math.floor(diffHrs / 24);
-                    
-                    return (
-                        <div key={`featured-${job.id}`} className="relative p-[2px] rounded-2xl md:rounded-3xl bg-gradient-to-r from-amber-300 via-orange-400 to-amber-500 shadow-xl shadow-amber-500/10 transition-transform duration-300 hover:-translate-y-1 hover:shadow-amber-500/20">
-                            {/* Glowing Background Effect */}
-                            <div className="absolute -inset-1 bg-gradient-to-r from-amber-400 to-orange-500 rounded-3xl blur opacity-20"></div>
-                            
-                            <div className="relative bg-white dark:bg-[#111625] rounded-[20px] md:rounded-[28px] p-4 md:p-6 flex flex-col hover:bg-amber-50/50 dark:hover:bg-[#151b2d] transition-colors">
-                                
-                                {/* 📍 Top Row: Location & Actual Time (EXACTLY like normal cards) */}
-                                <div className="flex justify-between items-center mb-3 md:mb-5">
-                                    <div className="flex items-center gap-2 md:gap-4">
-                                        <div className="inline-flex items-center gap-1.5 md:gap-2 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 overflow-hidden">
-                                            <div className="flex items-center gap-1.5">
-                                                {smartLoc.matched.slice(0, 2).map((locItem: any, index: number) => (
-                                                    <div key={index} className="flex items-center gap-1">
-                                                        {index > 0 && <span className="text-slate-300 dark:text-slate-600 mr-1">,</span>}
-                                                        {locItem.isImage ? (
-                                                            <Image 
-    src={`https://flagcdn.com/w40/${locItem.code.toLowerCase()}.png`} 
-    alt={locItem.name} 
-    width={20} 
-    height={15} 
-    className="w-4 md:w-5 h-auto object-cover rounded-[2px] shadow-sm flex-shrink-0" 
-    unoptimized={true} // <-- Ye add karo
-/>
-                                                        ) : (
-                                                            <span className="text-base leading-none">🌍</span>
-                                                        )}
-                                                        <span className="tracking-wide max-w-[80px] md:max-w-[120px] truncate">{locItem.name}</span>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                            {smartLoc.hasMore && smartLoc.totalCount > 2 && (
-                                                <span className="text-[9px] md:text-[10px] text-indigo-600 dark:text-indigo-400 font-black ml-0.5 bg-indigo-100 dark:bg-indigo-900/40 px-1.5 py-0.5 rounded-md whitespace-nowrap">+{smartLoc.totalCount - 2} More</span>
-                                            )}
-                                        </div>
-                                        <div className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-amber-600/80 dark:text-amber-500/80">
-                                            <Clock size={16} />
-                                            <span>{diffHrs < 1 ? 'Just now' : diffHrs < 24 ? `${diffHrs}h ago` : `${diffDays}d ago`}</span>
-                                        </div>
-                                    </div>
-                                    
-                                    {/* Top Match Badge */}
-                                    <div className="flex gap-2 items-center">
-                                        <span className="px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[10px] md:text-xs font-black uppercase bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md tracking-wider flex items-center gap-1">
-                                            <Award size={12} /> Top Match
-                                        </span> 
-                                    </div>
-                                </div>
-
-                                {/* 💼 Main Details */}
-                                <div className="flex items-start gap-3 md:gap-5 mb-4">
-                                    <div className="flex-shrink-0">
-                                        {companyLogoUrl ? (
-                                            <div className="h-12 w-12 md:h-16 md:w-16 rounded-xl md:rounded-2xl bg-white p-1 md:p-1.5 border border-amber-100 dark:border-slate-700 shadow-sm flex items-center justify-center">
-                                                <Image 
-    src={companyLogoUrl} 
-    alt={job.source || "Company Logo"} 
-    width={64} 
-    height={64} 
-    className="h-full w-full object-contain" 
-    unoptimized={true} // <-- Ye add karo
-/>
-                                            </div>
-                                        ) : (
-                                            <div className="h-12 w-12 md:h-16 md:w-16 rounded-xl md:rounded-2xl bg-amber-50 dark:bg-slate-800 flex items-center justify-center border border-amber-100 dark:border-slate-700">
-                                                <Briefcase size={24} className="text-amber-500" />
-                                            </div>
-                                        )}
-                                        
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <h3 className="text-base md:text-2xl font-black text-slate-900 dark:text-white leading-tight mb-1 md:mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{job.title}</h3>
-                                        <div className="flex flex-wrap items-center gap-2 md:gap-3 text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400">
-                                            <span className="text-slate-800 dark:text-slate-200 font-bold">{job.source}</span>
-                                            {job.is_verified && <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 text-blue-600 text-[10px] md:text-xs font-bold"><ShieldCheck size={10} /> Verified</span>}
-                                            <span className="md:hidden flex items-center gap-1 text-amber-500/80"> • {diffHrs < 1 ? 'Just now' : `${diffHrs}h ago`}</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* ⚡ Action Row */}
-                                <div className="mt-auto pt-3 md:pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 md:gap-5">
-                                    <div className="flex flex-wrap gap-2">
-                                        <div className="px-2 py-1 md:px-3 md:py-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-[10px] md:text-xs font-bold text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50">{job.category}</div>
-                                        {job.job_type && <div className="px-2 py-1 md:px-3 md:py-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-[10px] md:text-xs font-bold text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50">{job.job_type}</div>}
-                                    
-                                    </div>
-                                    <div className="flex items-center gap-2 md:gap-3 w-full sm:w-auto">
-                                        <button aria-label={isSaved ? "Remove from saved jobs" : "Save this job"} onClick={(e) => { e.preventDefault(); toggleSave(job.id); }} className={`p-2 md:p-3 rounded-xl border transition-all ${isSaved ? 'bg-red-50 border-red-200 text-red-500 dark:bg-red-900/20' : 'bg-transparent border-slate-200 text-slate-400 hover:text-red-500'}`}><Heart size={18} className={isSaved ? "fill-current" : ""} /></button>
-                                        <Link href={`/jobs/${createSlug(job.title, job.id)}`} className="flex-1 sm:flex-none px-6 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-bold rounded-xl hover:shadow-lg hover:shadow-amber-500/30 transition-all text-center">
-                                            {isApplied ? 'Applied ✓' : 'View Details'}
-                                        </Link>
-                                        
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
-        )}
           {loading ? (
             [1,2,3].map(i => <div key={i} className="h-32 rounded-2xl bg-slate-100 dark:bg-slate-800/50 animate-pulse" />)
           ) : jobs.length === 0 ? (
@@ -2487,48 +2095,6 @@ return (
                     </div>
                   </div>
 
-                  {/* 🔥 THE MAGIC: TEESRA CARD (TRENDING SEARCHES) */}
-                  {index === 2 && !searchQuery && (
-                    <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-700 to-indigo-800 rounded-2xl md:rounded-3xl p-6 md:p-10 my-2 shadow-2xl shadow-indigo-500/20 group">
-                      <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl pointer-events-none group-hover:scale-110 transition-transform duration-700"></div>
-                      <div className="absolute bottom-0 left-0 w-48 h-48 bg-indigo-400/20 rounded-full -ml-16 -mb-16 blur-2xl pointer-events-none"></div>
-
-                      <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-                        <div className="flex-1 text-center lg:text-left">
-                          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-white text-[10px] font-black uppercase tracking-widest mb-4">
-                            <TrendingUp size={14} /> Global Market Trend
-                          </div>
-                          <h3 className="text-2xl md:text-4xl font-black text-white leading-tight mb-3">
-                            Trending Remote <span className="text-indigo-200">Opportunities</span>
-                          </h3>
-                          <p className="text-indigo-100 text-sm md:text-lg font-medium opacity-90">
-                            Don't miss out! Top companies are hiring heavily for these specific roles right now.
-                          </p>
-                        </div>
-                        
-                        <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 w-full lg:w-[45%]">
-  {[
-    { name: "Finance Jobs", slug: "finance", icon: "📈" },
-    { name: "Global AI Jobs", slug: "global-work-ai", icon: "🌎" },
-    { name: "Data Entry Jobs", slug: "data-entry", icon: "👨🏻‍💻" },
-    { name: "HR Jobs", slug: "hr", icon: "👔" },
-    { name: "Support", slug: "customer-support", icon: "🎧" },
-    { name: "Software Engineer", slug: "software-engineer", icon: "</>" },
-    { name: "Netflix", slug: "netflix", icon: "🎬" }
-  ].map((trend) => (
-    <Link 
-      key={trend.name}
-      href={getCategoryUrl(trend.slug)} 
-      scroll={false}
-      className="flex items-center gap-2 px-4 py-3 bg-white hover:bg-indigo-50 text-indigo-900 rounded-xl text-sm font-black transition-all transform hover:-translate-y-1 hover:shadow-xl active:scale-95 shadow-lg"
-    >
-      <span>{trend.icon}</span> {trend.name}
-    </Link>
-  ))}
-</div>
-                      </div>
-                    </div>
-                  )}
                  {/* 📢 NATIVE IN-FEED AD (Exactly 3 times in the feed: 4th, 10th, & 16th position) */}
                   {[3, 9, 15].includes(index) && (
                       <div className="w-full flex justify-center py-4 relative z-10 mt-2">
@@ -2613,100 +2179,6 @@ return (
       </main>
      
 
-      {!currentUser && (
-        <div className="relative bg-white dark:bg-[#0B0F19] py-20 md:py-32 overflow-hidden border-y border-slate-100 dark:border-slate-800/50">
-          {/* Subtle Background Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-96 bg-indigo-500/5 dark:bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none"></div>
-
-          <div className="container mx-auto px-4 max-w-6xl relative z-10">
-
-            {/* Section Header */}
-            <div className="text-center mb-16 md:mb-24">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight mb-6">
-                Why create an account?
-              </h2>
-              <p className="text-slate-500 dark:text-slate-400 text-lg md:text-xl font-medium max-w-2xl mx-auto">
-                Join the elite circle of remote professionals. Get hired faster with tools designed for the modern freelancer.
-              </p>
-            </div>
-
-            {/* Grid Layout */}
-            {/* Purani Line ko is grid-cols-2 sm:grid-cols-4 wali line se replace karo: */}
-<div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full lg:flex lg:w-auto pb-2 lg:pb-0">
-
-              {/* Feature 1: Public Profile */}
-              <div className="group relative bg-slate-50/50 dark:bg-[#111625] rounded-[2rem] border border-slate-200/60 dark:border-slate-800/60 p-8 md:p-10 transition-all duration-500 hover:bg-white dark:hover:bg-[#151b2d] hover:shadow-[0_20px_40px_-15px_rgba(79,70,229,0.15)] hover:-translate-y-2 flex flex-col">
-                  
-                  {/* 📸 IMAGE PLACEHOLDER: Jab images ready hon, neeche wala div uncomment krna aur uske neeche wala 'Icon' div delete kr dena */}
-                  {/*
-                  <div className="relative w-full h-48 mb-8 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                      <Image src="/features/public-profile.png" alt="Public Profile" fill className="object-cover object-top" />
-                  </div>
-                  */}
-
-                  {/* Icon (Current Fallback) */}
-                  <div className="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-2xl flex items-center justify-center mb-8 shadow-sm border border-indigo-200/50 dark:border-indigo-800/50 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
-                      <IdCard size={28} />
-                  </div>
-
-                  <h3 className="font-black text-2xl mb-3 text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Public Profile</h3>
-                  <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                    Create a stunning, shareable professional portfolio. Let your work speak for itself and land clients directly.
-                  </p>
-              </div>
-
-              {/* Feature 2: Instant Alerts */}
-              <div className="group relative bg-slate-50/50 dark:bg-[#111625] rounded-[2rem] border border-slate-200/60 dark:border-slate-800/60 p-8 md:p-10 transition-all duration-500 hover:bg-white dark:hover:bg-[#151b2d] hover:shadow-[0_20px_40px_-15px_rgba(245,158,11,0.15)] hover:-translate-y-2 flex flex-col">
-                  
-                  {/* 📸 IMAGE PLACEHOLDER */}
-                  {/*
-                  <div className="relative w-full h-48 mb-8 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                      <Image src="/features/instant-alerts.png" alt="Instant Alerts" fill className="object-cover object-top" />
-                  </div>
-                  */}
-
-                  <div className="w-14 h-14 bg-amber-100 dark:bg-amber-900/30 text-amber-600 rounded-2xl flex items-center justify-center mb-8 shadow-sm border border-amber-200/50 dark:border-amber-800/50 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500">
-                      <Bell size={28} />
-                  </div>
-
-                  <h3 className="font-black text-2xl mb-3 text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors">Instant Alerts</h3>
-                  <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                    Beat the competition. Get notified via <strong className="text-slate-700 dark:text-slate-300">Telegram & WhatsApp</strong> the millisecond a new job drops.
-                  </p>
-              </div>
-
-              {/* Feature 3: Save Jobs */}
-              <div className="group relative bg-slate-50/50 dark:bg-[#111625] rounded-[2rem] border border-slate-200/60 dark:border-slate-800/60 p-8 md:p-10 transition-all duration-500 hover:bg-white dark:hover:bg-[#151b2d] hover:shadow-[0_20px_40px_-15px_rgba(239,68,68,0.15)] hover:-translate-y-2 flex flex-col">
-                   
-                   {/* 📸 IMAGE PLACEHOLDER */}
-                   {/*
-                  <div className="relative w-full h-48 mb-8 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                      <Image src="/features/save-jobs.png" alt="Save Jobs" fill className="object-cover object-top" />
-                  </div>
-                  */}
-
-                  <div className="w-14 h-14 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-2xl flex items-center justify-center mb-8 shadow-sm border border-red-200/50 dark:border-red-800/50 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
-                      <Bookmark size={28} className="fill-current" />
-                  </div>
-
-                  <h3 className="font-black text-2xl mb-3 text-slate-900 dark:text-white group-hover:text-red-500 transition-colors">Save Jobs</h3>
-                  <p className="text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                    Build your application pipeline. Bookmark interesting roles and apply when your resume is perfectly tailored.
-                  </p>
-              </div>
-
-            </div>
-
-            {/* Call to Action */}
-            <div className="text-center mt-16 md:mt-24">
-              <Link href="/login?view=signup" className="inline-flex items-center gap-3 px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-500 font-bold text-lg rounded-full shadow-lg transition-all transform hover:-translate-y-1 hover:shadow-indigo-500/25">
-                Create Free Account <ArrowRight size={20}/>
-              </Link>
-            </div>
-
-          </div>
-        </div>
-      )}
     </div>
   );
 }

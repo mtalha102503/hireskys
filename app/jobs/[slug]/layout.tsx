@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createSlug } from '@/lib/utils';
 import { typesenseSearchClient } from '@/lib/typesenseClient';
+import { toAnnualRange } from '@/lib/salary';
 
 export const revalidate = 86400;
 
@@ -468,9 +469,12 @@ export default async function Layout({ children, params }: { children: React.Rea
     ]
   };
 
-  const salaryNumbers = job.salary_range?.match(/\d+/g)?.map(Number);
-  const minSalary = salaryNumbers ? salaryNumbers[0] : null;
-  const maxSalary = salaryNumbers && salaryNumbers[1] ? salaryNumbers[1] : null;
+  // baseSalary sirf tab jab salary pehle se annual ho (lib/salary.ts ka
+  // rule: hourly/daily/monthly ya bina-unit rate ko kabhi /yr na banao).
+  // "PHP 142,000-$143,997" jaisi string ka unit 'unknown' hai, is liye
+  // toAnnualRange null deta hai aur baseSalary poora omit hota hai —
+  // pehle wala bare-number regex yahan se "$142/year" bana deta tha.
+  const annualSalary = toAnnualRange(job.salary_range);
 
   // 🌟 SMART LOCATION EXTRACTION FOR SCHEMA
   const parsedSchemaLocations = parseLocationForSchema(job.location);
@@ -523,15 +527,15 @@ export default async function Layout({ children, params }: { children: React.Rea
       ...(exactWebsite && { sameAs: exactWebsite })
     },
     jobLocation: googleJobLocations.length > 0 ? googleJobLocations : undefined,
-    ...(minSalary && {
+    ...(annualSalary && {
       baseSalary: {
         '@type': 'MonetaryAmount',
-        currency: 'USD',
+        currency: annualSalary.currency === 'unknown' ? 'USD' : annualSalary.currency,
         value: {
           '@type': 'QuantitativeValue',
-          value: minSalary,
-          minValue: minSalary,
-          maxValue: maxSalary || minSalary,
+          value: annualSalary.min,
+          minValue: annualSalary.min,
+          maxValue: annualSalary.max,
           unitText: 'YEAR'
         }
       }

@@ -99,7 +99,7 @@ if (pageRaw > 0) {
 }
 
 // 🧱 Homepage skeleton — white page + spinner ki jagah, taake loading me bhi page jaisa lage
-function HomePageSkeleton() {
+export function HomePageSkeleton() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] animate-pulse">
       {/* Navbar placeholder */}
@@ -127,18 +127,11 @@ function HomePageSkeleton() {
   );
 }
 
-// 🚀 ASYNC MAIN PAGE COMPONENT (SERVER-SIDE FETCHING)
-export default async function Page({ searchParams }: Props) {
-  const resolvedParams = await searchParams || {};
-  
-  // 1. URL se page nikal lo (Default 0 rakho)
-  const pageParam = typeof resolvedParams?.page === 'string' ? parseInt(resolvedParams.page, 10) : 0;
+// 🚀 SHARED SERVER FETCH: homepage (/) aur /jobs dono isi query path se data lete hain
+// (Typesense 'jobs' collection: approved + active, optional category, 20/page,
+// sort featured_until:desc, date_posted_ts:desc — homepage wali query, bilkul same)
+export async function fetchJobFeed(pageParam: number, categoryRaw: string) {
   const LIMIT = 20;
-  const from = pageParam * LIMIT;
-  const to = from + LIMIT - 1;
-
-  // 2. 🚀 SERVER SIDE QUERY: Googlebot ko seedha render ho kar data milega
-const categoryRaw = typeof resolvedParams?.category === 'string' && resolvedParams.category !== 'All' ? resolvedParams.category : '';
 
   const filters: string[] = ['approved:=true', 'active:=true'];
   if (categoryRaw) filters.push(`category:=${categoryRaw}`);
@@ -161,6 +154,20 @@ const categoryRaw = typeof resolvedParams?.category === 'string' && resolvedPara
   } catch (err) {
       console.error("Typesense SSR fetch error:", err);
   }
+
+  return { initialJobs, count };
+}
+
+// 🚀 ASYNC MAIN PAGE COMPONENT (SERVER-SIDE FETCHING)
+export default async function Page({ searchParams }: Props) {
+  const resolvedParams = await searchParams || {};
+
+  // 1. URL se page nikal lo (Default 0 rakho)
+  const pageParam = typeof resolvedParams?.page === 'string' ? parseInt(resolvedParams.page, 10) : 0;
+
+  // 2. 🚀 SERVER SIDE QUERY: Googlebot ko seedha render ho kar data milega
+  const categoryRaw = typeof resolvedParams?.category === 'string' && resolvedParams.category !== 'All' ? resolvedParams.category : '';
+  const { initialJobs, count } = await fetchJobFeed(pageParam, categoryRaw);
 
   const websiteSchema = {
     "@context": "https://schema.org",

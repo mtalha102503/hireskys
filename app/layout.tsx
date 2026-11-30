@@ -6,19 +6,16 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Footer from "@/components/Footer";
 import AtsFooter from "@/components/AtsFooter";
 import NextTopLoader from 'nextjs-toploader';
-import ConsentBanner from "@/components/ConsentBanner";
 import AdsterraStickyFooter from "@/components/AdsterraStickyFooter";
 import AdsterraSkyrail from "@/components/AdsterraSkyrail";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
 
-// 🎨 VIEWPORT SETTINGS
+// 🎨 VIEWPORT SETTINGS — single light themeColor: the site no longer follows
+// the OS color scheme (see ThemeProvider below), so one value is enough.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0F19" },
-  ],
+  themeColor: "#f8fafc",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -177,8 +174,7 @@ export default function RootLayout({
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
           disableTransitionOnChange
         >
           <div className="flex flex-col min-h-screen pb-[60px] md:pb-[100px] relative">
@@ -192,7 +188,26 @@ export default function RootLayout({
               <AtsFooter />
             </div>
           </div>
-          <ConsentBanner />
+          {/* 🍪 MINIMAL COOKIE NOTICE — one line, no component, no extra JS
+              bundle. Replaces ConsentBanner (same 'site_consent' localStorage
+              key, so past decisions are honoured). Sits above the Adsterra
+              sticky footer (body has pb 60px mobile / 100px desktop).
+              NOTE: this is a disclosure, not enforcement — GA/Clarity/Adsterra
+              still load unconditionally in this layout; wiring real consent
+              gating (GA consent mode) is a separate follow-up. */}
+          <div id="cookie-notice" className="fixed inset-x-0 bottom-[60px] md:bottom-[100px] z-50 hidden px-3 pb-2">
+            <p className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-slate-200 bg-white/95 px-4 py-2 text-center text-xs text-slate-600 shadow-lg backdrop-blur">
+              We use cookies for analytics &amp; ads.
+              <a href="/cookie-policy" className="font-semibold text-indigo-600 hover:underline">Cookie Policy</a>
+              <button type="button" data-consent="accepted" className="rounded-full bg-indigo-600 px-3 py-1 font-bold text-white">Accept</button>
+              <button type="button" data-consent="rejected" className="rounded-full bg-slate-100 px-3 py-1 font-bold text-slate-600">Reject</button>
+            </p>
+          </div>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{var n=document.getElementById('cookie-notice');if(!n)return;if(localStorage.getItem('site_consent')){n.remove();return;}n.classList.remove('hidden');n.addEventListener('click',function(e){var b=e.target.closest('[data-consent]');if(!b)return;try{localStorage.setItem('site_consent',b.getAttribute('data-consent'));}catch(_){}n.remove();});}catch(_){}})();`,
+            }}
+          />
           <ConditionalChat />
           <div className="chrome-main">
             <AdsterraStickyFooter/>

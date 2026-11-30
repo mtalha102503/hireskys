@@ -11,7 +11,9 @@ import {
 } from 'lucide-react';
 import { User } from '@supabase/supabase-js';
 import Image from 'next/image';
-import OneSignal from 'react-onesignal';
+// OneSignal SDK is NOT statically imported: it is dynamically imported on
+// demand below, so push-notification code stays out of the Navbar chunk that
+// ships on every public page. Behaviour is unchanged (init + user login).
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -57,6 +59,8 @@ useEffect(() => {
     if (typeof window !== 'undefined') {
       const setupOneSignal = async () => {
         try {
+          // Dynamic import: keep the push SDK out of the initial bundle.
+          const { default: OneSignal } = await import('react-onesignal');
           // 1. Agar pehle se init hai toh dubara mat karo
           if (!window.hasOwnProperty('OneSignal') || !(OneSignal as any).initialized) {
             await OneSignal.init({

@@ -37,15 +37,13 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   const companyNameForSearch = job.company || 
     (!['reddit', 'hacker news', 'upwork'].some(s => job.source?.toLowerCase().includes(s)) ? job.source : null);
 
-  const { companyDetails, industryCompanies, companyJobs, relatedJobs } = 
+  const { companyDetails, relatedJobs } = 
     await getJobPageData(String(job.id), companyNameForSearch, job.category, job.location);
 
   return (
     <JobClient 
       initialJob={job}
       initialCompanyDetails={companyDetails}
-      initialIndustryCompanies={industryCompanies}
-      initialCompanyJobs={companyJobs}
       initialRelatedJobs={relatedJobs}
     />
   );

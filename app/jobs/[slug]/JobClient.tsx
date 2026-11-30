@@ -3,11 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { useParams, useRouter } from 'next/navigation';
 import { createSlug } from '@/lib/utils'; // 👈 Ye zaroori hai
+import { formatSalary } from '@/lib/salary';
 import Navbar from '@/components/Navbar';
 import ReportJob from '@/components/ReportJob';
-import JobFeedback from '@/components/JobFeedback';
-import VerifyMagicButton from '@/components/VerifyMagicButton';
-import { CATEGORIES } from '@/lib/categories';
 import SkillGapAnalyzer from '@/components/SkillGapAnalyzer';
 import { countryMap, COUNTRIES } from '@/lib/country';
 import GuestSkillAnalyzer from '@/components/GuestSkillAnalyzer';
@@ -15,7 +13,7 @@ import Link from 'next/link';
 import toast, { Toaster } from 'react-hot-toast';
 import { 
   ArrowLeft, ArrowRight, MapPin, Clock, DollarSign, 
-  Briefcase, ExternalLink, Share2, Heart, CheckCircle, Building, User, Mail, Globe,Loader2, ShieldCheck, ScanSearch, AlertTriangle, X, Bell, Star // 👈 Star add kiya
+  Briefcase, ExternalLink, Share2, Heart, CheckCircle, Building, User, Mail, Globe,Loader2, ShieldCheck, AlertTriangle, X, Star // 👈 Star add kiya
 } from 'lucide-react';
 // Baqi saaray upar wale imports idhar hain...
 import dynamic from 'next/dynamic';
@@ -24,7 +22,7 @@ const AdsterraSidebar = dynamic(() => import('@/components/AdsterraSidebar'), { 
 const AdsterraLeaderboard = dynamic(() => import('@/components/AdsterraLeaderboard'), { ssr: false });
 // 📝 CATEGORY CONTEXT BLURBS (HireSkys original editorial, per category)
 const CATEGORY_BLURBS: Record<string, string> = {
-  "Development": "Remote development roles on HireSkys cover frontend, backend, full-stack, DevOps, and QA work. Employers here usually name their exact stack in the description — compare the required tools against your own experience before applying, and use the Skill Gap Analyzer below to spot what to learn next.",
+  "Development": "Remote development roles on HireSkys cover frontend, backend, full-stack, DevOps, and QA work. Employers here usually name their exact stack in the description — compare the required tools against your own experience before applying.",
   "Mobile App": "Remote mobile roles on HireSkys cover native iOS and Android as well as cross-platform work with React Native and Flutter. Check whether the listing asks for store deployments or a specific framework, and compare it with your own shipped apps before applying.",
   "AI & Machine Learning": "Remote AI and machine learning roles on HireSkys range from AI engineering and NLP to computer vision and prompt engineering. Listings usually name their frameworks and models — match them against your own hands-on work before applying.",
   "Design & Creative": "Remote design roles on HireSkys cover UI/UX, graphic design, branding, and illustration. Most listings link a portfolio expectation — a small set of relevant pieces beats a large generic portfolio.",
@@ -95,281 +93,13 @@ const countryData = countryMap[cKey] || { code: null, flag: "🌍", name: item.c
         totalCount: uiElements.length
     };
 };
-// 🚀 GUEST JOB ALERT COMPONENT (Multi-Select Skills ke sath)
-const GuestJobAlert = () => {
-    // 1. State mein 'skill' ki jagah 'skills' array bana diya
-    const [formData, setFormData] = useState<{name: string, email: string, location: string, skills: string[]}>({ 
-        name: '', email: '', location: '', skills: [] 
-    });
-    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-
-    // 2. Add Skill Logic (Max 5 skills)
-    const addSkill = (e: any) => {
-        const selected = e.target.value;
-        if (selected && !formData.skills.includes(selected)) {
-            if (formData.skills.length >= 5) {
-                alert("You can select up to 5 skills for your alerts.");
-                return;
-            }
-            setFormData({ ...formData, skills: [...formData.skills, selected] });
-        }
-        e.target.value = ""; // Dropdown ko wapas reset kar do
-    };
-
-    // 3. Remove Skill Logic
-    const removeSkill = (skillToRemove: string) => {
-        setFormData({ ...formData, skills: formData.skills.filter(s => s !== skillToRemove) });
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        
-        // Validation: Kam az kam 1 skill select honi chahiye
-        if (formData.skills.length === 0) {
-            alert("Please select at least one skill.");
-            return;
-        }
-        
-        setStatus('loading');
-
-        // 4. Save Logic: Skills array ko string bana kar save kar rahe hain taake purana DB schema chalta rahe
-        const { error } = await supabase.from('guest_leads').insert([{
-            name: formData.name,
-            email: formData.email,
-            location: formData.location,
-            skill: formData.skills.join(', ') // Result: "React, Node.js, Python"
-        }]);
-
-        if (error) {
-            console.error("Lead Save Error:", error);
-            setStatus('error');
-        } else {
-            setStatus('success');
-        }
-    };
-
-    if (status === 'success') {
-        return (
-            <div className="bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-900/10 dark:to-green-900/10 p-6 rounded-2xl border border-emerald-100 dark:border-emerald-800/30 text-center animate-in zoom-in-95 duration-300 mb-6">
-                <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <CheckCircle className="text-emerald-600 dark:text-emerald-400" size={24} />
-                </div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-1">Alerts Set Successfully!</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400">We'll email you the best jobs for your selected skills.</p>
-            </div>
-        );
-    }
-
-    return (
-        <div className="bg-white dark:bg-[#111625] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6 relative overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/10 blur-[40px] rounded-full pointer-events-none"></div>
-            
-            <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl text-indigo-600 dark:text-indigo-400">
-                    <Bell size={20} className="animate-[wiggle_1s_ease-in-out_infinite]" />
-                </div>
-                <div>
-                    <h3 className="font-bold text-slate-900 dark:text-white">Get Instant Alerts</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Don't miss out on remote opportunities.</p>
-                </div>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-3 relative z-10">
-                <input 
-                    required type="text" placeholder="Your Name" 
-                    value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})}
-                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-xl px-4 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-white"
-                />
-                <input 
-                    required type="email" placeholder="Your Email" 
-                    value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})}
-                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-xl px-4 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-white"
-                />
-                <input 
-                    required type="text" placeholder="Location (e.g. Pakistan)" 
-                    value={formData.location} onChange={e => setFormData({...formData, location: e.target.value})}
-                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-xl px-4 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-white"
-                />
-                
-                {/* 🚀 UPDATED: Multi-Select Dropdown Logic */}
-                <div>
-                    <select 
-                        onChange={addSkill}
-                        className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-xl px-4 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-white appearance-none cursor-pointer"
-                    >
-                        <option value="">+ Add a skill (Max 5)...</option>
-                        {Object.entries(CATEGORIES).map(([catName, catData]: any) => (
-                            <optgroup key={catName} label={catName}>
-                                {catData.sub.map((skill: string) => (
-                                    <option key={skill} value={skill}>{skill}</option>
-                                ))}
-                            </optgroup>
-                        ))}
-                    </select>
-
-                    {/* 🏷️ Selected Skills Chips */}
-                    {formData.skills.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mt-2">
-                            {formData.skills.map((skill, index) => (
-                                <div key={index} className="flex items-center gap-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-lg text-xs font-bold animate-in zoom-in">
-                                    {skill}
-                                    <button type="button" onClick={() => removeSkill(skill)} className="hover:text-red-500 transition-colors ml-1">
-                                        <X size={12} />
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                </div>
-
-                <button 
-                    disabled={status === 'loading'} type="submit" 
-                    className="w-full mt-4 bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-700 text-white font-bold text-sm py-3 rounded-xl transition-all shadow-md active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-2"
-                >
-                    {status === 'loading' ? 'Saving...' : 'Set Free Alert'}
-                </button>
-                {status === 'error' && <p className="text-xs text-red-500 text-center mt-1">Something went wrong. Try again.</p>}
-            </form>
-        </div>
-    );
-};
-// 📱 MOBILE GUEST ALERT (Banner Button + Bottom Sheet Modal)
-const MobileGuestAlert = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [formData, setFormData] = useState<{name: string, email: string, location: string, skills: string[]}>({ 
-        name: '', email: '', location: '', skills: [] 
-    });
-    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-
-    const addSkill = (e: any) => {
-        const selected = e.target.value;
-        if (selected && !formData.skills.includes(selected)) {
-            if (formData.skills.length >= 5) {
-                alert("You can select up to 5 skills.");
-                return;
-            }
-            setFormData({ ...formData, skills: [...formData.skills, selected] });
-        }
-        e.target.value = ""; 
-    };
-
-    const removeSkill = (skillToRemove: string) => {
-        setFormData({ ...formData, skills: formData.skills.filter(s => s !== skillToRemove) });
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (formData.skills.length === 0) {
-            alert("Please select at least one skill.");
-            return;
-        }
-        setStatus('loading');
-        
-        const { error } = await supabase.from('guest_leads').insert([{
-            name: formData.name,
-            email: formData.email,
-            location: formData.location,
-            skill: formData.skills.join(', ')
-        }]);
-
-        if (error) {
-            console.error("Mobile Lead Error:", error);
-            setStatus('error');
-        } else {
-            setStatus('success');
-            // Modal khud hi band ho jayega aur success message button ki jagah aayega
-        }
-    };
-
-    return (
-        <div className="md:hidden w-full">
-            {/* 1. The Banner Button (Jo khali jagah par aayega) */}
-            {!isOpen && status !== 'success' && (
-                <button onClick={() => setIsOpen(true)} className="w-full h-[54px] bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-xl flex items-center justify-center gap-2.5 font-bold shadow-lg shadow-indigo-500/30 active:scale-95 transition-all">
-                    <Bell size={18} className="animate-[wiggle_1s_ease-in-out_infinite]" /> 
-                    Enable Instant Alerts
-                </button>
-            )}
-
-            {/* Success State in Banner */}
-            {status === 'success' && (
-                <div className="w-full h-[54px] bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center gap-2 font-bold">
-                    <CheckCircle size={18} /> Alerts Enabled!
-                </div>
-            )}
-
-            {/* 2. The Bottom Sheet Modal */}
-            {isOpen && status !== 'success' && (
-                <div className="fixed inset-0 z-[200] flex items-end justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-                    {/* Modal Box */}
-                    <div className="bg-white dark:bg-[#111625] w-full rounded-t-3xl p-6 shadow-2xl relative animate-in slide-in-from-bottom-10 max-h-[90vh] overflow-y-auto border-t border-slate-200 dark:border-slate-800">
-                        
-                        {/* Close Button */}
-                        <button onClick={() => setIsOpen(false)} className="absolute top-5 right-5 p-2 bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 hover:text-red-500 transition-colors">
-                            <X size={18} />
-                        </button>
-                        
-                        <div className="flex items-center gap-3 mb-6 mt-2">
-                            <div className="p-2.5 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl text-indigo-600 dark:text-indigo-400">
-                                <Bell size={24} />
-                            </div>
-                            <div>
-                                <h3 className="font-bold text-xl text-slate-900 dark:text-white">VIP Job Alerts</h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">Never miss a remote opportunity.</p>
-                            </div>
-                        </div>
-
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            <input required type="text" placeholder="Your Name" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-xl px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-white" />
-                            <input required type="email" placeholder="Your Email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-xl px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-white" />
-                            <input required type="text" placeholder="Location (e.g. Pakistan)" value={formData.location} onChange={e => setFormData({...formData, location: e.target.value})} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-xl px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-white" />
-                            
-                            <div>
-                                <select onChange={addSkill} className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-xl px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-900 dark:text-white appearance-none cursor-pointer">
-                                    <option value="">+ Add a skill (Max 5)...</option>
-                                    {Object.entries(CATEGORIES).map(([catName, catData]: any) => (
-                                        <optgroup key={catName} label={catName}>
-                                            {catData.sub.map((skill: string) => (
-                                                <option key={skill} value={skill}>{skill}</option>
-                                            ))}
-                                        </optgroup>
-                                    ))}
-                                </select>
-
-                                {formData.skills.length > 0 && (
-                                    <div className="flex flex-wrap gap-2 mt-3">
-                                        {formData.skills.map((skill, index) => (
-                                            <div key={index} className="flex items-center gap-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-lg text-xs font-bold animate-in zoom-in">
-                                                {skill}
-                                                <button type="button" onClick={() => removeSkill(skill)} className="hover:text-red-500 transition-colors ml-1"><X size={14} /></button>
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-
-                            <button disabled={status === 'loading'} type="submit" className="w-full mt-6 bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-700 text-white font-bold text-base py-4 rounded-xl transition-all shadow-xl active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-2">
-                                {status === 'loading' ? 'Saving...' : 'Set Free Alert'}
-                            </button>
-                            {status === 'error' && <p className="text-xs text-red-500 text-center mt-2">Error saving. Try again.</p>}
-                        </form>
-                    </div>
-                </div>
-            )}
-        </div>
-    );
-};
 export default function JobClient({ 
   initialJob, 
   initialCompanyDetails,
-  initialIndustryCompanies,
-  initialCompanyJobs,
   initialRelatedJobs
 }: { 
   initialJob: any; 
   initialCompanyDetails?: any;
-  initialIndustryCompanies?: any[];
-  initialCompanyJobs?: any[];
   initialRelatedJobs?: any[];
 }) {
   const params = useParams();
@@ -390,8 +120,6 @@ const [isReporting, setIsReporting] = useState(false);
 // 🌍 GEO-LOCATION STATES
   const [userCountry, setUserCountry] = useState<string | null>(null);
   const [showGeoWarning, setShowGeoWarning] = useState(false);
-const [companyJobs, setCompanyJobs] = useState<any[]>(initialCompanyJobs || []); 
-const [industryCompanies, setIndustryCompanies] = useState<any[]>(initialIndustryCompanies || []);
   // 👇 LOCATION DETECTION LOGIC (Auto Run)
 useEffect(() => {
     const detectLocation = async () => {
@@ -1073,7 +801,7 @@ const handleApply = async () => {
                                 <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md ${isHidden ? 'bg-slate-100 dark:bg-slate-800/80' : 'bg-emerald-50 dark:bg-emerald-500/10'}`}>
                                     <DollarSign size={14} className={isHidden ? 'text-slate-400' : 'text-emerald-500'}/> 
                                     <span className={`text-xs font-bold ${isHidden ? 'text-slate-500' : 'text-emerald-700 dark:text-emerald-400'}`}>
-                                        {isHidden ? "Not Disclosed" : job.salary_range}
+                                        {isHidden ? "Not Disclosed" : formatSalary(job.salary_range)}
                                     </span>
                                 </div>
                             );
@@ -1110,7 +838,6 @@ const handleApply = async () => {
                           <Share2 size={22} />
                       </button>
                     </div>
-                   {authLoaded && !user && <MobileGuestAlert />}
                   </div>
 
                   {/* 2. Apply Button & Counter (Right Side on Mobile) */}
@@ -1183,24 +910,7 @@ const handleApply = async () => {
         <div className="mb-6 w-full flex justify-center">
       <AdsterraLeaderboard />
     </div>
-        {(job.company || companyDetails?.name) && (
-          <a
-            href="https://visatalentusa.com/sponsors"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-blue-200 bg-blue-50 p-4 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-900/20 dark:hover:bg-blue-900/30 transition"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white font-bold text-sm">VT</div>
-              <div>
-                <p className="font-semibold text-slate-900 dark:text-white text-sm">Does {job.company || companyDetails?.name} sponsor H-1B visas?</p>
-                <p className="text-xs text-slate-600 dark:text-slate-400">Check real filing data, salaries & approval rates on VisaTalentUSA</p>
-              </div>
-            </div>
-            <span className="shrink-0 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white">View Data →</span>
-          </a>
-        )}
-        <div className="bg-white dark:bg-[#111625] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div className="bg-white dark:bg-[#111625] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             
             {/* 👇 Description Heading */}
             <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
@@ -1218,7 +928,7 @@ const handleApply = async () => {
             {/* 🚀 AI SKILL-GAP ANALYZER (Smart Routing: Logged-in vs Guest) */}
             <div className="mb-8">
               {(() => {
-                const rawJobSkills = job.skills || job.tags || []; 
+                const rawJobSkills = job.skills || []; 
                 
                 const filteredJobSkills = rawJobSkills.filter((tag: string) => {
                     const upperTag = tag.trim().toUpperCase();
@@ -1256,7 +966,6 @@ const handleApply = async () => {
                 dangerouslySetInnerHTML={{ __html: getCleanHTML(job.description) }}
             />
         </div>
-        <JobFeedback jobId={job.id} userId={user?.id} />
         <ReportJob jobId={job.id} />
                 {/* 📝 HOW APPLYING WORKS ON HIRESKYS */}
                 <div className="mt-12 border-t border-slate-200 dark:border-slate-800 pt-10">
@@ -1346,144 +1055,7 @@ const handleApply = async () => {
                   </div>
                 )}
 
-                {/* 🏢 SECTION 2: MORE OPENINGS (2x2 Grid) */}
-                {companyJobs.length > 0 && (
-                  <div className="mt-12 border-t border-slate-200 dark:border-slate-800 pt-10">
-                      <h3 className="text-xl md:text-2xl font-black mb-6 text-slate-900 dark:text-white flex items-center gap-2">
-                        <Building size={24} className="text-indigo-500" /> More Openings at {companyDetails?.name || job.company || job.source}
-                      </h3>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {companyJobs.map((cJob) => {
-    const cSmartLoc = getSmartLocationUI(cJob.location || "");
-    return (
-        <Link 
-    key={cJob.id} 
-    href={`/jobs/${createSlug(cJob.title, cJob.id)}`}
-    className="group flex flex-col h-full bg-white dark:bg-[#161C2D] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 md:p-7 hover:border-indigo-400 dark:hover:border-indigo-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-indigo-500/10 hover:-translate-y-1"
->
-    {/* 🚀 TOP: Logo */}
-            <div className="mb-4 md:mb-5">
-                <div className="h-14 w-14 md:h-16 md:w-16 bg-white dark:bg-[#1A2333] border border-slate-100 dark:border-slate-700/50 rounded-xl flex items-center justify-center p-1 shadow-sm transition-transform duration-300 group-hover:scale-105 overflow-hidden">
-                    {companyDetails?.logo_url ? (
-                        <img 
-                            src={companyDetails.logo_url} 
-                            alt={companyDetails.name || cJob.company} 
-                            className="w-full h-full object-contain scale-[1.15]" 
-                        />
-                    ) : (
-                        <Building size={28} className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
-                    )}
-                </div>
-            </div>
-    
-    {/* 🚀 MIDDLE: Title aur Company name khula aur clear */}
-    <div className="flex-1 min-w-0 mb-6">
-        <h4 className="font-extrabold text-lg md:text-[22px] text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2 leading-snug mb-2">
-            {cJob.title}
-        </h4>
-        <p className="font-medium text-sm md:text-base text-slate-500 dark:text-slate-400 truncate">
-            {companyDetails?.name || cJob.company || cJob.source || "Company"}
-        </p>
-    </div>
-    
-    {/* 🚀 BOTTOM: Location & Time (Same styling) */}
-    <div className="mt-auto pt-4 md:pt-5 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/60">
-        <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-[#1A2333] px-3 py-1.5 rounded-lg border border-slate-200/60 dark:border-slate-700/50 flex-1 min-w-0 overflow-hidden">
-            <MapPin size={16} className={(cJob.location || '').toLowerCase().includes('remote') ? "text-emerald-500 flex-shrink-0" : "text-indigo-500 flex-shrink-0"}/> 
-            
-            <div className="flex items-center gap-1 truncate">
-                {cSmartLoc.matched.slice(0, 2).map((locItem: any, idx: number) => (
-                    <span key={idx} className="flex items-center gap-1 text-xs md:text-sm font-semibold text-slate-700 dark:text-slate-300">
-                        {locItem.isImage ? (
-                            <img src={`https://flagcdn.com/w40/${locItem.code.toLowerCase()}.png`} alt={locItem.name} className="w-4 h-3 object-cover rounded-[2px] shadow-sm flex-shrink-0"/>
-                        ) : (
-                            <span className="text-[11px] leading-none flex-shrink-0">🌍</span>
-                        )}
-                        <span className="truncate max-w-[70px] md:max-w-[100px]">{locItem.name}</span>
-                    </span>
-                ))}
-            </div>
-            {cSmartLoc.hasMore && cSmartLoc.totalCount > 2 && (
-                <span className="text-[11px] font-bold text-indigo-500 ml-auto flex-shrink-0">+{cSmartLoc.totalCount - 2}</span>
-            )}
-        </div>
-        
-        <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 uppercase tracking-wider flex-shrink-0 whitespace-nowrap">
-            <Clock size={14} className="text-slate-300 dark:text-slate-500 flex-shrink-0"/> {getRelativeTime(cJob.date_posted)}
-        </span>
-    </div>
-</Link>
-    );
-})}
-                      </div>
-                  </div>
-                )}
-
-                {/* 🌟 SECTION 3: TOP COMPANIES (2x2 Grid) */}
-                {industryCompanies.length > 0 && (
-                  <div className="mt-12 border-t border-slate-200 dark:border-slate-800 pt-10">
-                      <h3 className="text-xl md:text-2xl font-black mb-2 text-slate-900 dark:text-white flex items-center gap-2">
-                        <Star size={24} className="text-amber-500" /> Explore Top Companies in this Space
-                      </h3>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {industryCompanies.map((comp) => (
-    <Link 
-    key={comp.slug}
-    href={`/companies/${comp.slug}`}
-    className="group flex flex-col h-full bg-white dark:bg-[#161C2D] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 md:p-7 hover:border-indigo-400 dark:hover:border-indigo-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-indigo-500/10 hover:-translate-y-1"
->
-    {/* 🚀 TOP: Logo */}
-    <div className="mb-4 md:mb-5">
-        <div className="h-14 w-14 md:h-16 md:w-16 bg-white dark:bg-[#1A2333] border border-slate-100 dark:border-slate-700/50 rounded-xl flex items-center justify-center p-1 shadow-sm transition-transform duration-300 group-hover:scale-105 overflow-hidden">
-            {comp.logo_url ? (
-                <img 
-                    src={comp.logo_url} 
-                    alt={comp.name} 
-                    className="w-full h-full object-contain scale-[1.15]" 
-                />
-            ) : (
-                <Building size={28} className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
-            )}
-        </div>
-    </div>
-    
-    {/* 🚀 MIDDLE: Company Name & Industry */}
-    <div className="flex-1 min-w-0 mb-6">
-        <div className="flex items-center gap-2 mb-2">
-            <h4 className="font-extrabold text-lg md:text-[22px] text-slate-900 dark:text-slate-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                {comp.name}
-            </h4>
-            {comp.verified && (
-                <div title="Verified Employer" className="text-blue-500 flex-shrink-0">
-                    <CheckCircle size={18} fill="currentColor" className="text-white dark:text-[#161C2D]" />
-                </div>
-            )}
-        </div>
-        <p className="text-sm md:text-base font-medium text-slate-500 dark:text-slate-400 truncate">
-            {comp.industry || 'Technology'}
-        </p>
-    </div>
-    
-    {/* 🚀 BOTTOM: Location & Tags */}
-    <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-5 border-t border-slate-100 dark:border-slate-800/60">
-        <span className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100/50 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold rounded-lg uppercase tracking-wide">
-            <MapPin size={14} /> {comp.location || 'Global Remote'}
-        </span>
-        
-        {comp.company_size && (
-            <span className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100/50 dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-400 text-xs font-semibold rounded-lg uppercase tracking-wide">
-                <User size={14} /> {comp.company_size}
-            </span>
-        )}
-    </div>
-</Link>
-))}
-                      </div>
-                  </div>
-                )}
-            </div>
+                            </div>
 
             {/* 🚀 THE FIX: lg:sticky aur lg:top-24 add kiya hai taake scroll karne par chipak jaye */}
         {/* 1. Main outer div se "lg:sticky", "lg:top-24", aur "self-start" HATA diya */}
@@ -1492,24 +1064,11 @@ const handleApply = async () => {
     {/* SMART AUTHOR SECTION */}
     {renderAuthorSection()}
     
-    {/* 🔥 DESKTOP GUEST ALERT BOX */}
-    {authLoaded && !user && (
-        <div className="hidden md:block">
-            <GuestJobAlert />
-        </div>
-    )}
     
     {/* 🏢 COMPANY PROFILE CARD */}
     {(job.company || companyDetails) && (
         <div className="bg-white dark:bg-[#111625] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6 relative overflow-hidden">
-            {/* Banner Background */}
-            {companyDetails?.banner_url && (
-                <div className="absolute top-0 left-0 w-full h-16 bg-slate-100">
-                    <img src={companyDetails.banner_url} className="w-full h-full object-cover opacity-50" alt="banner" />
-                </div>
-            )}
-
-            <div className={`relative flex items-center gap-4 mb-4 ${companyDetails?.banner_url ? 'mt-8' : ''}`}>
+            <div className="relative flex items-center gap-4 mb-4">
                 <div className="h-16 w-16 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center text-indigo-600 font-bold text-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                     {companyDetails?.logo_url ? (
                         <img src={companyDetails.logo_url} alt="logo" className="w-full h-full object-contain p-1" />
@@ -1529,7 +1088,7 @@ const handleApply = async () => {
             
             {/* Description */}
             <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">
-                {companyDetails?.description || (companyJobs.length > 0 ? `${companyDetails?.name || job.company || job.source} currently lists ${companyJobs.length} active remote opening${companyJobs.length === 1 ? '' : 's'} on HireSkys — see them all in "More Openings" above.` : `Explore remote openings from ${companyDetails?.name || job.company || job.source} on HireSkys.`)}
+                {companyDetails?.description || `Explore remote openings from ${companyDetails?.name || job.company || job.source} on HireSkys.`}
             </p>
         </div>
     )}

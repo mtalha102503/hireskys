@@ -1,4 +1,5 @@
 import { typesenseSearchClient } from '@/lib/typesenseClient';
+import { formatAnnualNumber } from '@/lib/salary';
 
 export const COMPANIES_COLLECTION = 'companies';
 
@@ -36,10 +37,11 @@ export type MappedCompany = {
 
 function mapCompanyDoc(doc: TypesenseCompanyDoc): MappedCompany {
   const activeJobsCount = doc.active_jobs_count || 0;
-  const avgSalaryStr =
-    doc.avg_salary_num && doc.avg_salary_num > 0
-      ? `$${Math.round(doc.avg_salary_num / 1000)}k/yr`
-      : 'Not Disclosed';
+  // Stored average ko annual figure tabhi dikhao jab woh plausible ho;
+  // implausibly low average (e.g. ~2000) "Not Disclosed" banta hai.
+  // NOTE: stored average khud is repo ke bahar compute hota hai — yahan
+  // sirf display theek ho raha hai, upstream average nahi.
+  const avgSalaryStr = formatAnnualNumber(doc.avg_salary_num);
 
   return {
     name: doc.name,

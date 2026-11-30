@@ -1,9 +1,8 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabaseClient';
-// Lightweight framer-motion shim (~100KB bundle saving, no visual breakage)
-const motion: any = { div: (props: any) => { const { initial, animate, exit, transition, ...rest } = props; return <div {...rest} />; } };
-const AnimatePresence = (props: any) => <>{props.children}</>;
+// NOTE: no animation library here — the modal renders as plain divs (no
+// enter/exit animation), keeping this shell chunk free of extra deps.
 import { X, Send, HeartHandshake, Loader2, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { usePathname } from 'next/navigation'; // 👈 1. Naya import add kiya
@@ -121,13 +120,10 @@ export default function PlatformFeedback() {
 
     // UI part waisa hi rahega
     return (
-        <AnimatePresence>
+        <>
             {isOpen && (
                 <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                    <div
                         className="relative w-full max-w-md bg-white dark:bg-[#151b2d] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8 overflow-hidden"
                     >
                         {/* Close Button sirf tab dikhao jab success na ho */}
@@ -140,14 +136,10 @@ export default function PlatformFeedback() {
                             </button>
                         )}
 
-                        <AnimatePresence mode="wait">
+                        <>
                             {isSuccess ? (
                                 /* 🎉 THE SUCCESS SCREEN 🎉 */
-                                <motion.div 
-                                    key="success"
-                                    initial={{ opacity: 0, scale: 0.8 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0 }}
+                                <div
                                     className="text-center py-8"
                                 >
                                     <div className="w-20 h-20 bg-green-100 dark:bg-green-900/30 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-500/20">
@@ -159,14 +151,10 @@ export default function PlatformFeedback() {
                                     <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
                                         Thank you for your feedback. We're working hard to make HireSkys better for you.
                                     </p>
-                                </motion.div>
+                                </div>
                             ) : (
                                 /* 📝 THE FORM SCREEN 📝 */
-                                <motion.div 
-                                    key="form"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
+                                <div
                                 >
                                     <div className="text-center mb-6">
                                         <div className="w-16 h-16 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -231,12 +219,12 @@ export default function PlatformFeedback() {
                                             <><Send size={18} /> <span>Submit Feedback</span></>
                                         )}
                                     </button>
-                                </motion.div>
+                                </div>
                             )}
-                        </AnimatePresence>
-                    </motion.div>
+                        </>
+                    </div>
                 </div>
             )}
-        </AnimatePresence>
+        </>
     );
 }

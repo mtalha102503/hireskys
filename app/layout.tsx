@@ -6,8 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Footer from "@/components/Footer";
 import AtsFooter from "@/components/AtsFooter";
 import NextTopLoader from 'nextjs-toploader';
-import AdsterraStickyFooter from "@/components/AdsterraStickyFooter";
-import AdsterraSkyrail from "@/components/AdsterraSkyrail";
+import { RevBidStickyFooter, RevBidSkyrail } from "@/components/RevBidAds";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
@@ -141,14 +140,15 @@ export default function RootLayout({
             __html: `if(window.location.hostname==='ats.hireskys.com'){document.documentElement.classList.add('ats-host')}`,
           }}
         />
-        {/* ⚡ AD SPEED: Adsterra ad server se pehle hi connection tayyar rakho,
+        {/* ⚡ AD SPEED: RevBid ad server se pehle hi connection tayyar rakho,
             taake ad scripts bina DNS/connection delay ke foran load hon */}
         {/* Jost font via Google Fonts <link> (next/font hata diya — bundle slim) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <link rel="preconnect" href="https://bauval.org" />
-        <link rel="dns-prefetch" href="https://bauval.org" />
+        <link rel="preconnect" href="https://prebid.revbid.net" />
+        <link rel="dns-prefetch" href="https://prebid.revbid.net" />
+        <Script src="https://prebid.revbid.net/20838/revbid.js" strategy="afterInteractive" />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
@@ -177,7 +177,7 @@ export default function RootLayout({
           defaultTheme="light"
           disableTransitionOnChange
         >
-          <div className="flex flex-col min-h-screen pb-[60px] md:pb-[100px] relative">
+          <div className="flex flex-col min-h-screen pb-[100px] relative">
             <main className="flex-grow">
               {children}
             </main>
@@ -190,12 +190,12 @@ export default function RootLayout({
           </div>
           {/* 🍪 MINIMAL COOKIE NOTICE — one line, no component, no extra JS
               bundle. Replaces ConsentBanner (same 'site_consent' localStorage
-              key, so past decisions are honoured). Sits above the Adsterra
-              sticky footer (body has pb 60px mobile / 100px desktop).
-              NOTE: this is a disclosure, not enforcement — GA/Clarity/Adsterra
+              key, so past decisions are honoured). Sits above the RevBid
+              sticky footer (body has pb 100px).
+              NOTE: this is a disclosure, not enforcement — GA/Clarity/RevBid
               still load unconditionally in this layout; wiring real consent
               gating (GA consent mode) is a separate follow-up. */}
-          <div id="cookie-notice" className="fixed inset-x-0 bottom-[60px] md:bottom-[100px] z-50 hidden px-3 pb-2">
+          <div id="cookie-notice" className="fixed inset-x-0 bottom-[100px] z-50 hidden px-3 pb-2">
             <p className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-slate-200 bg-white/95 px-4 py-2 text-center text-xs text-slate-600 shadow-lg backdrop-blur">
               We use cookies for analytics &amp; ads.
               <a href="/cookie-policy" className="font-semibold text-indigo-600 hover:underline">Cookie Policy</a>
@@ -210,10 +210,10 @@ export default function RootLayout({
           />
           <ConditionalChat />
           <div className="chrome-main">
-            <AdsterraStickyFooter/>
+            <RevBidStickyFooter />
           </div>
           <div className="chrome-main">
-            <AdsterraSkyrail />
+            <RevBidSkyrail />
           </div>
           <div className="chrome-main">
             <PlatformFeedback />

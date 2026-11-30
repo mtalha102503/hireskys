@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabaseClient';
 import Navbar from '@/components/Navbar';
 import { createSlug } from '@/lib/utils';
 import CategorySection from "@/components/CategorySection";
-import AdsterraInFeed from "@/components/AdsterraInFeed";
+import { RevBidInFeed, RevBidLeaderboard } from "@/components/RevBidAds";
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES } from '@/lib/categories'; 
 import { countryMap, COUNTRIES } from '@/lib/country';
@@ -20,7 +20,6 @@ import Link from 'next/link';
 import { User } from '@supabase/supabase-js';
 import Image from 'next/image';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
-import dynamic from 'next/dynamic';
 // 👇 File ke bilkul top pe, imports ke neeche add karo
 const safeStorage = {
   get: <T,>(key: string, defaultValue: T): T => {
@@ -50,9 +49,6 @@ const safeStorage = {
     }
   }
 };
-const AdsterraLeaderboard = dynamic(() => import('@/components/AdsterraLeaderboard'), { 
-  ssr: false 
-});
   // Baqi states wese hi rahengi...
 const JOBS_PER_PAGE = 20;
 
@@ -1634,7 +1630,7 @@ return (
                 </div>
             </div>
         )}
-<AdsterraLeaderboard />
+<RevBidLeaderboard />
 {/* 🎛️ THE ULTIMATE CONTROL BAR (Filters + Sort + Count) */}
 <div ref={dropdownRef} className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 relative z-30">
     
@@ -2107,7 +2103,7 @@ return (
                               
                               {/* Actual Ad Component */}
                               <div className="flex items-center justify-center min-h-[250px] min-w-[300px] overflow-hidden rounded-xl">
-                                  <AdsterraInFeed />
+                                  <RevBidInFeed />
                               </div>
                           </div>
                       </div>

@@ -4,7 +4,8 @@ import { supabase } from '@/lib/supabaseClient';
 import Navbar from '@/components/Navbar';
 import { createSlug } from '@/lib/utils';
 import CategorySection from "@/components/CategorySection";
-import { RevBidInFeed, RevBidLeaderboard } from "@/components/RevBidAds";
+import InFeedAd from "@/components/InFeedAd";
+import MoneytizerMegabanner from "@/components/MoneytizerMegabanner";
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES } from '@/lib/categories'; 
 import { countryMap, COUNTRIES } from '@/lib/country';
@@ -1630,7 +1631,7 @@ return (
                 </div>
             </div>
         )}
-<RevBidLeaderboard />
+<MoneytizerMegabanner />
 {/* 🎛️ THE ULTIMATE CONTROL BAR (Filters + Sort + Count) */}
 <div ref={dropdownRef} className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 relative z-30">
     
@@ -2103,7 +2104,7 @@ return (
                               
                               {/* Actual Ad Component */}
                               <div className="flex items-center justify-center min-h-[250px] min-w-[300px] overflow-hidden rounded-xl">
-                                  <RevBidInFeed />
+                                  <InFeedAd />
                               </div>
                           </div>
                       </div>

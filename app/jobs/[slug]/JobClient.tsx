@@ -16,7 +16,8 @@ import {
   Briefcase, ExternalLink, Share2, Heart, CheckCircle, Building, User, Mail, Globe,Loader2, ShieldCheck, AlertTriangle, X, Star // 👈 Star add kiya
 } from 'lucide-react';
 // Baqi saaray upar wale imports idhar hain...
-import { RevBidLeaderboard, RevBidSidebar, RevBidHalfPage } from '@/components/RevBidAds';
+import MoneytizerHalfPage from '@/components/MoneytizerHalfPage';
+import MoneytizerMegabanner from '@/components/MoneytizerMegabanner';
 // 📝 CATEGORY CONTEXT BLURBS (HireSkys original editorial, per category)
 const CATEGORY_BLURBS: Record<string, string> = {
   "Development": "Remote development roles on HireSkys cover frontend, backend, full-stack, DevOps, and QA work. Employers here usually name their exact stack in the description — compare the required tools against your own experience before applying.",
@@ -905,7 +906,7 @@ const handleApply = async () => {
       <div className="container mx-auto max-w-5xl px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
     <div className="lg:col-span-2 space-y-8">
         <div className="mb-6 w-full flex justify-center">
-      <RevBidLeaderboard />
+      <MoneytizerMegabanner />
     </div>
                 <div className="bg-white dark:bg-[#111625] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             
@@ -1109,8 +1110,7 @@ const handleApply = async () => {
 
     {/* 🚀 2. STICKY CLASSES KO YAHAN HALF-PAGE AD WALE WRAPPER PAR SHIFT KAR DIYA */}
     <div className="hidden lg:block lg:sticky lg:top-24 self-start">
-        <RevBidSidebar />
-        <RevBidHalfPage />
+        <MoneytizerHalfPage />
     </div>
 
 </div>

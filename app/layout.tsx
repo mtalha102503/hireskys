@@ -149,6 +149,18 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
         <link rel="preconnect" href="https://ads.themoneytizer.com" />
         <link rel="dns-prefetch" href="https://ads.themoneytizer.com" />
+        {/* EZOIC: privacy (CMP) scripts + header tag - Ezoic docs order:
+            privacy scripts in <head>, header code before </head>. Moneytizer
+            code is untouched. */}
+        <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
+        <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
+        <script async src="//www.ezojs.com/ezoic/sa.min.js" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];`,
+          }}
+        />
+        <script src="//ezoicanalytics.com/analytics.js" />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){

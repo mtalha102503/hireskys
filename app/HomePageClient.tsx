@@ -1637,7 +1637,7 @@ return (
   <span className="text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Advertisement</span>
   <script
     dangerouslySetInnerHTML={{
-      __html: `(function(ychg){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=ychg||{};s.src="//quarrelsomebitter.com/bbXNVssRd.GF1v0/Y/W/cM/rexmI9Yu/Z/Ub1LkbPATtcT2_OGTxU/xQOVTvcCtJNDz/YV5-NRTCIzwsMYQ-";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
+      __html: `(function(ychg){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=ychg||{};s.src="//quarrelsometebiter.com/bZX-V.sUdIGGlj0yY/wlcF/Hermo9cuQZtUslukBPWTBct2PONTKU/xNOrTfcTt_N/z/Yu5GNKTsIHwbMOQM";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
     }}
   />
 </div>

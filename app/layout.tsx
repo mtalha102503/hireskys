@@ -234,7 +234,7 @@ export default function RootLayout({
           {/* HILLTOPADS: In-Page Push zone #7695229 (site-wide, APPROVED). Ezoic + Moneytizer untouched. */}
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(clfnr){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=clfnr||{};s.src="//quarrelsomebitter.com/bZXZVIsqd.Golf0_YyWDcb/Ae_mb9cuaZPUW1Ok/P/TUcg2FOsTCUYyrMOjjkmt/NQzlYf5ZNETgIKziMvwX";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
+              __html: `(function(clfnr){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=clfnr||{};s.src="//quarrelsometebiter.com/b.XHV/scd/G-1f0hYAW/cF/ae/m/9UuTZduAlBkoPLT/cT2nOST/U0ykM/jDkptiN_zCYi5JNSTbIyzLMtwF";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
             }}
           />
           <div className="chrome-main">

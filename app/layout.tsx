@@ -161,6 +161,8 @@ export default function RootLayout({
           }}
         />
         <script src="//ezoicanalytics.com/analytics.js" />
+        {/* HILLTOPADS: site-ownership verification meta tag (publisher dashboard) */}
+        <meta name="865bb3c9488bfb3be71f8e6024e971c35397cec4" content="865bb3c9488bfb3be71f8e6024e971c35397cec4" />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){

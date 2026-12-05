@@ -9,8 +9,6 @@ import NextTopLoader from 'nextjs-toploader';
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
-import HilltopVideoSlider from '@/components/HilltopVideoSlider';
-
 // 🎨 VIEWPORT SETTINGS — single light themeColor: the site no longer follows
 // the OS color scheme (see ThemeProvider below), so one value is enough.
 export const viewport: Viewport = {
@@ -140,17 +138,13 @@ export default function RootLayout({
             __html: `if(window.location.hostname==='ats.hireskys.com'){document.documentElement.classList.add('ats-host')}`,
           }}
         />
-        {/* ⚡ AD SPEED: HilltopAds server se pehle hi connection tayyar rakho,
-            taake ad scripts bina DNS/connection delay ke foran load hon */}
         {/* Jost font via Google Fonts <link> (next/font hata diya — bundle slim) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <link rel="preconnect" href="https://quarrelsomebitter.com" />
-        <link rel="dns-prefetch" href="https://quarrelsomebitter.com" />
         {/* EZOIC: privacy (CMP) scripts + header tag - Ezoic docs order:
             privacy scripts in <head>, header code before </head>. Moneytizer
-            removed 5 Dec 2026 — HilltopAds is the live ad setup. */}
+            removed 5 Dec 2026. */}
         <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
         <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
         <script async src="//www.ezojs.com/ezoic/sa.min.js" />
@@ -160,10 +154,6 @@ export default function RootLayout({
           }}
         />
         <script src="//ezoicanalytics.com/analytics.js" />
-        {/* HILLTOPADS: site-ownership verification meta tag (publisher dashboard) */}
-        <meta name="865bb3c9488bfb3be71f8e6024e971c35397cec4" content="865bb3c9488bfb3be71f8e6024e971c35397cec4" />
-        {/* HILLTOPADS: referrer policy for ad statistics (publisher dashboard suggestion) */}
-        <meta name="referrer" content="no-referrer-when-downgrade" />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
@@ -206,9 +196,8 @@ export default function RootLayout({
           {/* 🍪 MINIMAL COOKIE NOTICE — one line, no component, no extra JS
               bundle. Replaces ConsentBanner (same 'site_consent' localStorage
               key, so past decisions are honoured). Sits above the page bottom
-              (the Moneytizer sticky-footer ad was removed 5 Dec 2026;
-              HilltopAds in-page push is used instead).
-              NOTE: this is a disclosure, not enforcement — GA/Clarity/HilltopAds
+              (the Moneytizer sticky-footer ad was removed 5 Dec 2026).
+              NOTE: this is a disclosure, not enforcement — GA/Clarity
               still load unconditionally in this layout; wiring real consent
               gating (GA consent mode) is a separate follow-up. */}
           <div id="cookie-notice" className="fixed inset-x-0 bottom-[100px] z-50 hidden px-3 pb-2">
@@ -225,14 +214,6 @@ export default function RootLayout({
             }}
           />
           <ConditionalChat />
-          {/* HILLTOPADS: In-Page Push zone #7695229 (site-wide, APPROVED). Ezoic untouched; Moneytizer removed. */}
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `(function(clfnr){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=clfnr||{};s.src="//quarrelsomebitter.com/bUXmV.sddaGvlf0yYkW/ce/NeXmB9SuWZxUZlSkSP/TAcf2eOzTzULyoMJjqk/tUNVz_YJ5oN/T/I/zyMEwx";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
-            }}
-          />
-          {/* HILLTOPADS: Video Slider (MultiTag Video Slider, site-wide). Renders its own floating player. */}
-          <HilltopVideoSlider />
           <div className="chrome-main">
             <PlatformFeedback />
           </div>

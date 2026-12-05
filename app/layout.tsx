@@ -9,6 +9,7 @@ import NextTopLoader from 'nextjs-toploader';
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
+import HilltopVideoSlider from '@/components/HilltopVideoSlider';
 
 // 🎨 VIEWPORT SETTINGS — single light themeColor: the site no longer follows
 // the OS color scheme (see ThemeProvider below), so one value is enough.
@@ -227,9 +228,11 @@ export default function RootLayout({
           {/* HILLTOPADS: In-Page Push zone #7695229 (site-wide, APPROVED). Ezoic untouched; Moneytizer removed. */}
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(clfnr){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=clfnr||{};s.src="//quarrelsomebitter.com/bZXZVIsqd.Golf0_YyWDcb/Ae_mb9cuaZPUW1Ok/P/TUcg2FOsTCUYyrMOjjkmt/NQzlYf5ZNETgIKziMvwX";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
+              __html: `(function(clfnr){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=clfnr||{};s.src="//quarrelsomebitter.com/bUXmV.sddaGvlf0yYkW/ce/NeXmB9SuWZxUZlSkSP/TAcf2eOzTzULyoMJjqk/tUNVz_YJ5oN/T/I/zyMEwx";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
             }}
           />
+          {/* HILLTOPADS: Video Slider (MultiTag Video Slider, site-wide). Renders its own floating player. */}
+          <HilltopVideoSlider />
           <div className="chrome-main">
             <PlatformFeedback />
           </div>

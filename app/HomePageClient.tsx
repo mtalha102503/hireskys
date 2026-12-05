@@ -4,8 +4,7 @@ import { supabase } from '@/lib/supabaseClient';
 import Navbar from '@/components/Navbar';
 import { createSlug } from '@/lib/utils';
 import CategorySection from "@/components/CategorySection";
-import InFeedAd from "@/components/InFeedAd";
-import MoneytizerMegabanner from "@/components/MoneytizerMegabanner";
+import HilltopBanner from "@/components/HilltopBanner";
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES } from '@/lib/categories'; 
 import { countryMap, COUNTRIES } from '@/lib/country';
@@ -1631,15 +1630,10 @@ return (
                 </div>
             </div>
         )}
-<MoneytizerMegabanner />
 {/* HILLTOPADS: Banner 300x250 zone #7695197 (APPROVED) — above the job listings */}
 <div className="my-4 flex flex-col items-center">
   <span className="text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Advertisement</span>
-  <script
-    dangerouslySetInnerHTML={{
-      __html: `(function(ychg){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=ychg||{};s.src="//quarrelsometebiter.com/bZX-V.sUdIGGlj0yY/wlcF/Hermo9cuQZtUslukBPWTBct2PONTKU/xNOrTfcTt_N/z/Yu5GNKTsIHwbMOQM";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
-    }}
-  />
+  <HilltopBanner />
 </div>
 {/* 🎛️ THE ULTIMATE CONTROL BAR (Filters + Sort + Count) */}
 <div ref={dropdownRef} className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 relative z-30">
@@ -2113,7 +2107,7 @@ return (
                               
                               {/* Actual Ad Component */}
                               <div className="flex items-center justify-center min-h-[250px] min-w-[300px] overflow-hidden rounded-xl">
-                                  <InFeedAd />
+                                  <HilltopBanner />
                               </div>
                           </div>
                       </div>

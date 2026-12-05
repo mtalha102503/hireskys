@@ -6,8 +6,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Footer from "@/components/Footer";
 import AtsFooter from "@/components/AtsFooter";
 import NextTopLoader from 'nextjs-toploader';
-import MoneytizerStickyFooter from "@/components/MoneytizerStickyFooter";
-import MoneytizerSkyrail from "@/components/MoneytizerSkyrail";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
@@ -141,17 +139,17 @@ export default function RootLayout({
             __html: `if(window.location.hostname==='ats.hireskys.com'){document.documentElement.classList.add('ats-host')}`,
           }}
         />
-        {/* ⚡ AD SPEED: Moneytizer ad server se pehle hi connection tayyar rakho,
+        {/* ⚡ AD SPEED: HilltopAds server se pehle hi connection tayyar rakho,
             taake ad scripts bina DNS/connection delay ke foran load hon */}
         {/* Jost font via Google Fonts <link> (next/font hata diya — bundle slim) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <link rel="preconnect" href="https://ads.themoneytizer.com" />
-        <link rel="dns-prefetch" href="https://ads.themoneytizer.com" />
+        <link rel="preconnect" href="https://quarrelsomebitter.com" />
+        <link rel="dns-prefetch" href="https://quarrelsomebitter.com" />
         {/* EZOIC: privacy (CMP) scripts + header tag - Ezoic docs order:
             privacy scripts in <head>, header code before </head>. Moneytizer
-            code is untouched. */}
+            removed 5 Dec 2026 — HilltopAds is the live ad setup. */}
         <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
         <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
         <script async src="//www.ezojs.com/ezoic/sa.min.js" />
@@ -206,9 +204,10 @@ export default function RootLayout({
           </div>
           {/* 🍪 MINIMAL COOKIE NOTICE — one line, no component, no extra JS
               bundle. Replaces ConsentBanner (same 'site_consent' localStorage
-              key, so past decisions are honoured). Sits above the Moneytizer
-              sticky footer (body has pb 100px).
-              NOTE: this is a disclosure, not enforcement — GA/Clarity/Moneytizer
+              key, so past decisions are honoured). Sits above the page bottom
+              (the Moneytizer sticky-footer ad was removed 5 Dec 2026;
+              HilltopAds in-page push is used instead).
+              NOTE: this is a disclosure, not enforcement — GA/Clarity/HilltopAds
               still load unconditionally in this layout; wiring real consent
               gating (GA consent mode) is a separate follow-up. */}
           <div id="cookie-notice" className="fixed inset-x-0 bottom-[100px] z-50 hidden px-3 pb-2">
@@ -225,16 +224,10 @@ export default function RootLayout({
             }}
           />
           <ConditionalChat />
-          <div className="chrome-main">
-            <MoneytizerStickyFooter />
-          </div>
-          <div className="chrome-main">
-            <MoneytizerSkyrail />
-          </div>
-          {/* HILLTOPADS: In-Page Push zone #7695229 (site-wide, APPROVED). Ezoic + Moneytizer untouched. */}
+          {/* HILLTOPADS: In-Page Push zone #7695229 (site-wide, APPROVED). Ezoic untouched; Moneytizer removed. */}
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(clfnr){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=clfnr||{};s.src="//quarrelsometebiter.com/b.XHV/scd/G-1f0hYAW/cF/ae/m/9UuTZduAlBkoPLT/cT2nOST/U0ykM/jDkptiN_zCYi5JNSTbIyzLMtwF";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
+              __html: `(function(clfnr){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=clfnr||{};s.src="//quarrelsomebitter.com/bZXZVIsqd.Golf0_YyWDcb/Ae_mb9cuaZPUW1Ok/P/TUcg2FOsTCUYyrMOjjkmt/NQzlYf5ZNETgIKziMvwX";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
             }}
           />
           <div className="chrome-main">

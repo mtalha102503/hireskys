@@ -163,6 +163,8 @@ export default function RootLayout({
         <script src="//ezoicanalytics.com/analytics.js" />
         {/* HILLTOPADS: site-ownership verification meta tag (publisher dashboard) */}
         <meta name="865bb3c9488bfb3be71f8e6024e971c35397cec4" content="865bb3c9488bfb3be71f8e6024e971c35397cec4" />
+        {/* HILLTOPADS: referrer policy for ad statistics (publisher dashboard suggestion) */}
+        <meta name="referrer" content="no-referrer-when-downgrade" />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
@@ -229,6 +231,12 @@ export default function RootLayout({
           <div className="chrome-main">
             <MoneytizerSkyrail />
           </div>
+          {/* HILLTOPADS: In-Page Push zone #7695229 (site-wide, APPROVED). Ezoic + Moneytizer untouched. */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(clfnr){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=clfnr||{};s.src="//quarrelsomebitter.com/bZXZVIsqd.Golf0_YyWDcb/Ae_mb9cuaZPUW1Ok/P/TUcg2FOsTCUYyrMOjjkmt/NQzlYf5ZNETgIKziMvwX";s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({})`,
+            }}
+          />
           <div className="chrome-main">
             <PlatformFeedback />
           </div>

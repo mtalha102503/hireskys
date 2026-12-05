@@ -6,9 +6,12 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Footer from "@/components/Footer";
 import AtsFooter from "@/components/AtsFooter";
 import NextTopLoader from 'nextjs-toploader';
+import MoneytizerStickyFooter from "@/components/MoneytizerStickyFooter";
+import MoneytizerSkyrail from "@/components/MoneytizerSkyrail";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import PlatformFeedback from '@/components/PlatformFeedback';
+
 // 🎨 VIEWPORT SETTINGS — single light themeColor: the site no longer follows
 // the OS color scheme (see ThemeProvider below), so one value is enough.
 export const viewport: Viewport = {
@@ -138,13 +141,17 @@ export default function RootLayout({
             __html: `if(window.location.hostname==='ats.hireskys.com'){document.documentElement.classList.add('ats-host')}`,
           }}
         />
+        {/* ⚡ AD SPEED: Moneytizer ad server se pehle hi connection tayyar rakho,
+            taake ad scripts bina DNS/connection delay ke foran load hon */}
         {/* Jost font via Google Fonts <link> (next/font hata diya — bundle slim) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://ads.themoneytizer.com" />
+        <link rel="dns-prefetch" href="https://ads.themoneytizer.com" />
         {/* EZOIC: privacy (CMP) scripts + header tag - Ezoic docs order:
             privacy scripts in <head>, header code before </head>. Moneytizer
-            removed 5 Dec 2026. */}
+            code is untouched. */}
         <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
         <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
         <script async src="//www.ezojs.com/ezoic/sa.min.js" />
@@ -195,9 +202,9 @@ export default function RootLayout({
           </div>
           {/* 🍪 MINIMAL COOKIE NOTICE — one line, no component, no extra JS
               bundle. Replaces ConsentBanner (same 'site_consent' localStorage
-              key, so past decisions are honoured). Sits above the page bottom
-              (the Moneytizer sticky-footer ad was removed 5 Dec 2026).
-              NOTE: this is a disclosure, not enforcement — GA/Clarity
+              key, so past decisions are honoured). Sits above the Moneytizer
+              sticky footer (body has pb 100px).
+              NOTE: this is a disclosure, not enforcement — GA/Clarity/Moneytizer
               still load unconditionally in this layout; wiring real consent
               gating (GA consent mode) is a separate follow-up. */}
           <div id="cookie-notice" className="fixed inset-x-0 bottom-[100px] z-50 hidden px-3 pb-2">
@@ -214,6 +221,12 @@ export default function RootLayout({
             }}
           />
           <ConditionalChat />
+          <div className="chrome-main">
+            <MoneytizerStickyFooter />
+          </div>
+          <div className="chrome-main">
+            <MoneytizerSkyrail />
+          </div>
           <div className="chrome-main">
             <PlatformFeedback />
           </div>

@@ -146,10 +146,10 @@ useEffect(() => {
         try {
             const params = new URLSearchParams();
             if (job?.title) params.append('q', job.title);
-            params.append('limit', '4');
+            params.append('limit', '2');
             const res = await fetch(`/api/lensa-jobs?${params.toString()}`);
             const data = await res.json();
-            setLensaJobs(Array.isArray(data?.jobs) ? data.jobs.slice(0, 4) : []);
+            setLensaJobs(Array.isArray(data?.jobs) ? data.jobs.slice(0, 2) : []);
         } catch (err) {
             console.error("Lensa job fetch error:", err);
             setLensaJobs([]);

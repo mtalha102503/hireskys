@@ -220,6 +220,8 @@ const visibleCategories = showAll ? categoryEntries : categoryEntries.slice(0, 5
 
 // 1. State for Sponsored Jobs (Ab array hoga)
 const [sponsoredJobs, setSponsoredJobs] = useState<any[]>([]);
+// Lensa Connect backfill (native "Sponsored jobs" section below organic results)
+const [lensaJobs, setLensaJobs] = useState<any[]>([]);
 // ⏱️ DWELL TIME TRACKER LOGIC (For Homepage)
   const entryTime = useRef(Date.now());
 
@@ -317,6 +319,30 @@ useEffect(() => {
 
     return () => clearTimeout(timer);
 }, [isAuthChecking, currentUser, userProfile, searchQuery, activeCategory, activeSubTag, filterCountry]);
+// Lensa Connect backfill — fetch in parallel with the organic search,
+// passing the user's current search query as q. Fail soft: empty on error.
+useEffect(() => {
+    const fetchLensaJobs = async () => {
+        try {
+            const activeSearchTerm = searchQuery.trim() || activeSubTag || (activeCategory !== 'All' ? activeCategory : '');
+            const params = new URLSearchParams();
+            if (activeSearchTerm) params.append('q', activeSearchTerm);
+            params.append('limit', '8');
+            const res = await fetch(`/api/lensa-jobs?${params.toString()}`);
+            const data = await res.json();
+            setLensaJobs(Array.isArray(data?.jobs) ? data.jobs.slice(0, 8) : []);
+        } catch (err) {
+            console.error("Lensa job fetch error:", err);
+            setLensaJobs([]);
+        }
+    };
+
+    const lensaTimer = setTimeout(() => {
+        fetchLensaJobs();
+    }, 500);
+
+    return () => clearTimeout(lensaTimer);
+}, [searchQuery, activeCategory, activeSubTag]);
   useEffect(() => {
       if (typeof window !== 'undefined') {
           sessionStorage.setItem('categories_expanded', showAll.toString());
@@ -963,6 +989,52 @@ const progressPercentage = (completedSteps / totalSteps) * 100;
           Showing latest job opportunities related to your top skill <span className="text-slate-900 dark:text-white font-black">{topSkill}</span>.
       </>
   );
+
+// Lensa Connect backfill section — native look, clearly labelled "Sponsored jobs"
+const lensaSection = lensaJobs.length > 0 ? (
+  <div className="pt-6">
+    <div className="flex items-center justify-between mb-4 px-1">
+      <h3 className="text-sm font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center gap-2">
+        <Sparkles size={14} className="text-indigo-500" /> Sponsored Jobs
+      </h3>
+      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sponsored</span>
+    </div>
+    <div className="space-y-4">
+      {lensaJobs.map((lensaJob: any) => (
+        <a
+          key={lensaJob.id}
+          href={lensaJob.url}
+          target="_blank"
+          rel="sponsored noopener"
+          className="group relative flex flex-col bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-2xl md:rounded-3xl p-4 md:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/10"
+        >
+          <div className="flex justify-between items-center mb-3 relative z-10">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span className="text-base leading-none">🌍</span>
+              <span className="tracking-wide">Remote{lensaJob.city && lensaJob.city !== 'Remote' ? ` · ${lensaJob.city}` : ''}</span>
+            </div>
+            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 tracking-wider">Sponsored</span>
+          </div>
+          <h3 className="text-base md:text-xl font-black text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            {lensaJob.title}
+          </h3>
+          <p className="text-sm font-bold text-slate-800 dark:text-slate-200 mb-2">{lensaJob.company}</p>
+          {lensaJob.description && (
+            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 mb-4">
+              {lensaJob.description}
+            </p>
+          )}
+          <div className="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+            <span className="px-6 py-2.5 text-sm font-bold rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 group-hover:bg-indigo-600 dark:group-hover:bg-slate-200 transition-all flex items-center gap-2">
+              Apply Now <ArrowRight size={16} />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+) : null;
+
 return (
     <div className="min-h-screen font-sans text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-[#0B0F19] overflow-x-hidden">
       <Navbar />
@@ -1819,11 +1891,15 @@ return (
           {loading ? (
             [1,2,3].map(i => <div key={i} className="h-32 rounded-2xl bg-slate-100 dark:bg-slate-800/50 animate-pulse" />)
           ) : jobs.length === 0 ? (
+            <>
             <div className="text-center py-24 bg-white dark:bg-[#111625] rounded-3xl border border-dashed border-slate-200 dark:border-slate-800">
               <Search className="mx-auto h-16 w-16 text-slate-300 mb-4" />
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">No jobs found</h3>
               <p className="text-slate-500">Try adjusting your search filters.</p>
             </div>
+            {/* Lensa backfill: empty search still shows partner jobs */}
+            {lensaSection}
+            </>
             
           ) : (
           jobs.map((job, index) => {
@@ -2115,6 +2191,9 @@ return (
             );
           })
         )}
+
+{/* Lensa Connect backfill — Sponsored jobs below the organic list */}
+{!loading && jobs.length > 0 && lensaSection}
           
 {/* 🔗 SEO Friendly Pagination Links */}
           {/* 🔗 SEO Friendly Pagination Links */}

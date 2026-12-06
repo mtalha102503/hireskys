@@ -18,6 +18,7 @@ import {
 // Baqi saaray upar wale imports idhar hain...
 import MoneytizerHalfPage from '@/components/MoneytizerHalfPage';
 import MoneytizerMegabanner from '@/components/MoneytizerMegabanner';
+import LensaSponsoredJobs from '@/components/LensaSponsoredJobs';
 // 📝 CATEGORY CONTEXT BLURBS (HireSkys original editorial, per category)
 const CATEGORY_BLURBS: Record<string, string> = {
   "Development": "Remote development roles on HireSkys cover frontend, backend, full-stack, DevOps, and QA work. Employers here usually name their exact stack in the description — compare the required tools against your own experience before applying.",
@@ -109,7 +110,9 @@ export default function JobClient({
   const [saved, setSaved] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [authLoaded, setAuthLoaded] = useState(false);
-  const [relatedJobs, setRelatedJobs] = useState<any[]>(initialRelatedJobs || []); 
+  const [relatedJobs, setRelatedJobs] = useState<any[]>(initialRelatedJobs || []);
+  // Lensa Connect backfill — Sponsored jobs below the job header
+  const [lensaJobs, setLensaJobs] = useState<any[]>([]); 
   const [companyDetails, setCompanyDetails] = useState<any>(initialCompanyDetails || null);
   const [userProfile, setUserProfile] = useState<any>(null);
 const [applyCount, setApplyCount] = useState(job.application_count || 0);
@@ -136,6 +139,29 @@ useEffect(() => {
     };
     if (authLoaded) detectLocation();  // 👈 authLoaded hone ka wait karo
 }, [authLoaded, user]);  // 👈 Ye dependency add karo
+// Lensa Connect backfill — fetch partner jobs matching this job's title.
+// Same pattern as the homepage (500ms debounce, fail soft: empty on error).
+useEffect(() => {
+    const fetchLensaJobs = async () => {
+        try {
+            const params = new URLSearchParams();
+            if (job?.title) params.append('q', job.title);
+            params.append('limit', '4');
+            const res = await fetch(`/api/lensa-jobs?${params.toString()}`);
+            const data = await res.json();
+            setLensaJobs(Array.isArray(data?.jobs) ? data.jobs.slice(0, 4) : []);
+        } catch (err) {
+            console.error("Lensa job fetch error:", err);
+            setLensaJobs([]);
+        }
+    };
+
+    const lensaTimer = setTimeout(() => {
+        fetchLensaJobs();
+    }, 500);
+
+    return () => clearTimeout(lensaTimer);
+}, [job?.title]);
 // ⏱️ THE SMART DWELL TIME TRACKER (For Job Details Page)
   // ⏱️ THE SMART DWELL TIME & SCROLL DEPTH TRACKER (For Job Details Page)
   const entryTime = useRef(Date.now());
@@ -905,6 +931,8 @@ const handleApply = async () => {
       </div> 
       <div className="container mx-auto max-w-5xl px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
     <div className="lg:col-span-2 space-y-8">
+        {/* Lensa Connect backfill — Sponsored jobs right below the job header */}
+        <LensaSponsoredJobs jobs={lensaJobs} />
         <div className="mb-6 w-full flex justify-center">
       <MoneytizerMegabanner />
     </div>

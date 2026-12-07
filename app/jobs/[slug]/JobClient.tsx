@@ -16,8 +16,7 @@ import {
   Briefcase, ExternalLink, Share2, Heart, CheckCircle, Building, User, Mail, Globe,Loader2, ShieldCheck, AlertTriangle, X, Star // 👈 Star add kiya
 } from 'lucide-react';
 // Baqi saaray upar wale imports idhar hain...
-import MoneytizerHalfPage from '@/components/MoneytizerHalfPage';
-import MoneytizerMegabanner from '@/components/MoneytizerMegabanner';
+import PixFutureLeaderboard from '@/components/PixFutureLeaderboard';
 import LensaSponsoredJobs from '@/components/LensaSponsoredJobs';
 // 📝 CATEGORY CONTEXT BLURBS (HireSkys original editorial, per category)
 const CATEGORY_BLURBS: Record<string, string> = {
@@ -934,7 +933,7 @@ const handleApply = async () => {
         {/* Lensa Connect backfill — Sponsored jobs right below the job header */}
         <LensaSponsoredJobs jobs={lensaJobs} />
         <div className="mb-6 w-full flex justify-center">
-      <MoneytizerMegabanner />
+      <PixFutureLeaderboard />
     </div>
                 <div className="bg-white dark:bg-[#111625] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             
@@ -1134,11 +1133,6 @@ const handleApply = async () => {
         >
             Learn More <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
         </Link>
-    </div>
-
-    {/* 🚀 2. STICKY CLASSES KO YAHAN HALF-PAGE AD WALE WRAPPER PAR SHIFT KAR DIYA */}
-    <div className="hidden lg:block lg:sticky lg:top-24 self-start">
-        <MoneytizerHalfPage />
     </div>
 
 </div>

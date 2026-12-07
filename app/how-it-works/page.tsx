@@ -178,7 +178,7 @@ export default function HowItWorks() {
                                   </div>
                                   <div className="w-full h-3 bg-slate-800 rounded-full flex">
                                       <div className="w-full h-3 bg-red-500/50 rounded-full flex items-center justify-center relative overflow-hidden">
-                                        <div className="absolute inset-0 bg-[url('/stripe-pattern.svg')] opacity-20 mix-blend-overlay"></div>
+                                        <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: "url(/stripe-pattern.svg)" }}></div>
                                       </div>
                                   </div>
                                   <p className="text-xs text-slate-500 mt-1">Ghost jobs with fake "New" tags.</p>
@@ -205,7 +205,7 @@ export default function HowItWorks() {
       {/* --- CTA SECTION --- */}
       <div className="py-20 px-4 text-center">
           <div className="max-w-3xl mx-auto bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-3xl p-10 md:p-16 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-full bg-[url('/pattern.svg')] opacity-10" />
+              <div className="absolute top-0 left-0 w-full h-full opacity-10" style={{ backgroundImage: "url(/pattern.svg)" }} />
               
               <div className="relative z-10 space-y-6">
                   <h2 className="text-3xl md:text-4xl font-black">Ready to apply to real jobs?</h2>

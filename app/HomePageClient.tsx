@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import { createSlug } from '@/lib/utils';
 import CategorySection from "@/components/CategorySection";
 import PixFutureLeaderboard from "@/components/PixFutureLeaderboard";
+import PixFutureAd from "@/components/PixFutureAd";
 import LensaSponsoredJobs from "@/components/LensaSponsoredJobs";
 import { typesenseSearchClient } from '@/lib/typesenseClient';
 import { CATEGORIES } from '@/lib/categories'; 
@@ -2128,6 +2129,13 @@ return (
 
                 </div>
                 
+                {/* 📢 PIXFUTURE IN-FEED DISPLAY AD (300x250) — after 4th, 10th, 16th job */}
+                {[3, 9, 15].includes(index) && (
+                  <div className="flex flex-col items-center bg-white dark:bg-[#111625] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 mb-4">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
+                    <PixFutureAd size="300x250" slot={index === 3 ? "ADSLOT1" : index === 9 ? "ADSLOT2" : "ADSLOT3"} />
+                  </div>
+                )}
               </React.Fragment>
             );
           })

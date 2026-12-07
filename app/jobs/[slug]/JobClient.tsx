@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 // Baqi saaray upar wale imports idhar hain...
 import PixFutureLeaderboard from '@/components/PixFutureLeaderboard';
+import PixFutureAd from '@/components/PixFutureAd';
 import LensaSponsoredJobs from '@/components/LensaSponsoredJobs';
 // 📝 CATEGORY CONTEXT BLURBS (HireSkys original editorial, per category)
 const CATEGORY_BLURBS: Record<string, string> = {
@@ -1133,6 +1134,14 @@ const handleApply = async () => {
         >
             Learn More <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
         </Link>
+    </div>
+
+    {/* 📢 PIXFUTURE SIDEBAR DISPLAY AD (300x250) — sticky while scrolling */}
+    <div className="hidden lg:block lg:sticky lg:top-24">
+        <div className="bg-white dark:bg-[#111625] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span className="block text-center text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
+            <PixFutureAd size="300x250" slot="ADSLOT1" />
+        </div>
     </div>
 
 </div>

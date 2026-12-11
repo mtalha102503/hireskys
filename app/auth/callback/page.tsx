@@ -169,10 +169,10 @@ export default function AuthCallbackPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#0B0F19] text-white">
-      <Loader2 className="animate-spin text-indigo-500 mb-4" size={40} />
-      <h2 className="text-xl font-bold">Verifying Profile...</h2>
-      <p className="text-slate-400">Please wait while we direct you.</p>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-white text-black">
+      <Loader2 className="animate-spin text-[#0000cc] mb-4" size={40} />
+      <h2 className="text-xl font-bold text-black">Verifying Profile...</h2>
+      <p className="text-[#777777]">Please wait while we direct you.</p>
     </div>
   );
 }

@@ -126,11 +126,11 @@ export default function OnboardingPage() {
   const headerInfo = getStepHeader();
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50 via-slate-50 to-white dark:from-[#0f172a] dark:via-[#0B0F19] dark:to-[#0B0F19] text-slate-900 dark:text-white flex flex-col items-center selection:bg-indigo-500/30">
+    <div className="min-h-screen bg-white text-black flex flex-col items-center">
       
       {/* 🔵 NAVBAR */}
-      <nav className="w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0B0F19]/80 backdrop-blur-xl shadow-sm sticky top-0 z-50 transition-all duration-300">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-5xl">
+      <nav className="w-full border-b border-[#dddddd] bg-white/80 sticky top-0 z-50">
+        <div className="h-16 flex items-center justify-between hs-wrap">
           
           <Link href="/" className="flex items-center gap-5 md:gap-5 pointer-events-none">
             <Image 
@@ -144,15 +144,15 @@ export default function OnboardingPage() {
             />
 
             <div className="flex flex-col">
-              <span className="text-xl md:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-none">
+              <span className="text-xl md:text-2xl font-bold tracking-tight text-black leading-none">
                 HireSkys
               </span>
-              <div className="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800 w-fit">
+              <div className="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-[#eef4fb] border border-[#999999] w-fit">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-indigo-500"></span>
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-[#5cb85c] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#5cb85c]"></span>
                 </span>
-                <span className="text-[8px] md:text-[9px] font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-widest leading-none">
+                <span className="text-[8px] md:text-[9px] font-bold text-[#0000cc] uppercase tracking-widest leading-none">
                   Onboarding
                 </span>
               </div>
@@ -167,12 +167,12 @@ export default function OnboardingPage() {
               router.push('/login');
             }}
             disabled={isSigningOut} // Button ko disable kar do taake double click na ho
-            className="group flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-red-600 transition-all bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-900/20 px-4 py-2 rounded-full border border-transparent hover:border-red-200 dark:hover:border-red-900/50 disabled:opacity-70 disabled:cursor-not-allowed"
+            className="group flex items-center gap-2 text-sm font-bold text-[#555555] hover:text-red-600 bg-white hover:bg-red-50 px-4 py-2 rounded-full border border-transparent hover:border-red-200 disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isSigningOut ? (
               <Loader2 size={16} className="animate-spin text-red-500" />
             ) : (
-              <LogOut size={16} className="group-hover:-translate-x-1 transition-transform" /> 
+              <LogOut size={16} className="group-hover:-translate-x-1" /> 
             )}
             <span className="hidden sm:inline">
               {isSigningOut ? 'Signing out...' : 'Sign Out'}
@@ -190,10 +190,10 @@ export default function OnboardingPage() {
             key={currentStep}
             className="text-center mb-10 space-y-2"
         >
-            <h1 className="text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400">
+            <h1 className="hs-h1">
                 {headerInfo.title}
             </h1>
-            <p className="text-slate-500 dark:text-slate-400 text-sm md:text-base max-w-md mx-auto">
+            <p className="text-[#555555] text-sm md:text-base max-w-md mx-auto">
                 {headerInfo.sub}
             </p>
         </div>
@@ -201,10 +201,10 @@ export default function OnboardingPage() {
         {/* Progress Bar */}
         <div className="w-full max-w-3xl mb-12">
           <div className="flex items-center justify-between relative px-2">
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1.5 bg-slate-200 dark:bg-slate-800 -z-10 rounded-full mx-2"></div>
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1.5 bg-[#eef4fb] -z-10 rounded-full mx-2"></div>
             
             <div
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-1.5 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full shadow-[0_0_15px_rgba(99,102,241,0.5)] mx-2 transition-all duration-500 ease-in-out"
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-1.5 rounded-full mx-2"
               style={{ width: `${((currentStep - 1) / 3) * 100}%` }}
             ></div>
 
@@ -216,22 +216,21 @@ export default function OnboardingPage() {
             ].map((step) => (
               <div key={step.id} className="flex flex-col items-center gap-3 relative group cursor-default">
                 <div
-                    className={`w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-bold border-4 transition-colors duration-300 z-10 text-sm md:text-base relative
-                    ${(step.completed || step.id === 1) 
-                        ? 'border-green-500 bg-green-500 text-white shadow-lg shadow-green-500/20' 
+                    className={`w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center font-bold border-4 z-10 text-sm md:text-base relative${(step.completed || step.id === 1) 
+                        ? 'border-green-500 bg-green-500 text-white' 
                         : currentStep === step.id 
-                          ? 'border-indigo-600 bg-indigo-600 scale-[1.15] text-white shadow-lg shadow-indigo-600/30 ring-4 ring-indigo-100 dark:ring-indigo-900/30'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400'
+                          ? 'border-[#999999] bg-[#5cb85c] scale-[1.15] text-white'
+                          : 'bg-white border-[#dddddd] text-[#777777]'
                     }`}
                 >
                   {(step.completed || step.id === 1) ? <Check size={20} strokeWidth={3} /> : step.id}
                   
                   {currentStep === step.id && (
-                    <span className="absolute inset-0 rounded-full animate-ping bg-indigo-500 opacity-20"></span>
+                    <span className="absolute inset-0 rounded-full bg-[#5cb85c] opacity-20"></span>
                   )}
                 </div>
 
-                <span className={`text-[10px] md:text-xs font-bold tracking-wider uppercase transition-colors duration-300 ${currentStep >= step.id ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`}>
+                <span className={`text-[10px] md:text-xs font-bold tracking-wider uppercase${currentStep >= step.id ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
                   {step.label}
                 </span>
               </div>

@@ -36,20 +36,14 @@ const PremiumInput = ({
   disabled = false,
   className = ""
 }: any) => (
-  <div className={`group relative ${className}`}>
-    <label className="text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1.5 flex items-center gap-1.5 transition-colors group-focus-within:text-indigo-500">
+  <div className={`group relative${className}`}>
+    <label className="text-[11px] uppercase tracking-wider font-bold text-[#777777] mb-1.5 flex items-center gap-1.5 group-focus-within:text-indigo-500">
       {label}
     </label>
-    <div className={`
-      relative flex items-center bg-white dark:bg-[#0F1218] 
-      border border-slate-200 dark:border-slate-800 rounded-xl 
-      transition-all duration-300 ease-out
-      group-focus-within:border-indigo-500 group-focus-within:ring-4 group-focus-within:ring-indigo-500/10 
-      group-hover:border-slate-300 dark:group-hover:border-slate-600
-      ${disabled ? 'opacity-60 cursor-not-allowed bg-slate-50 dark:bg-slate-900' : 'shadow-sm'}
+    <div className={`relative flex items-center bg-white border border-[#dddddd] rounded group-focus-within:border-indigo-500 group-focus-within:ring-4 group-focus-within:ring-indigo-500/10 group-hover:border-slate-300${disabled ? 'opacity-60 cursor-not-allowed bg-white' : ''}
     `}>
       {Icon && (
-        <div className="pl-3.5 text-slate-400 group-focus-within:text-indigo-500 transition-colors">
+        <div className="pl-3.5 text-[#777777] group-focus-within:text-indigo-500">
           <Icon size={16} />
         </div>
       )}
@@ -58,10 +52,7 @@ const PremiumInput = ({
         value={value} 
         onChange={onChange} 
         disabled={disabled}
-        className={`
-          w-full bg-transparent p-3 text-sm font-medium text-slate-900 dark:text-slate-100 
-          placeholder:text-slate-400 outline-none
-          ${!Icon ? 'pl-3.5' : 'pl-2.5'}
+        className={`w-full bg-transparent p-3 text-sm font-medium text-black placeholder:text-[#777777] outline-none${!Icon ? 'pl-3.5' : 'pl-2.5'}
         `}
         placeholder={placeholder} 
       />
@@ -71,13 +62,13 @@ const PremiumInput = ({
 
 // --- HELPER COMPONENT: SECTION HEADER ---
 const SectionHeader = ({ title, subtitle, icon: Icon, action }: any) => (
-  <div className="flex justify-between items-end mb-6 pb-4 border-b border-slate-100 dark:border-slate-800/50">
+  <div className="flex justify-between items-end mb-6 pb-4 border-b border-[#dddddd]">
     <div>
-      <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2.5">
-        {Icon && <span className="p-2 bg-indigo-50 dark:bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400"><Icon size={20}/></span>}
+      <h2 className="text-xl font-bold text-black">
+        {Icon && <span className="p-2 bg-[#eef4fb] rounded-lg text-[#0000cc]"><Icon size={20}/></span>}
         {title}
       </h2>
-      {subtitle && <p className="text-sm text-slate-500 mt-1 pl-[3.25rem]">{subtitle}</p>}
+      {subtitle && <p className="text-sm text-[#555555] mt-1 pl-[3.25rem]">{subtitle}</p>}
     </div>
     {action && <div>{action}</div>}
   </div>
@@ -364,37 +355,30 @@ useEffect(() => {
 }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F19] font-sans text-slate-900 dark:text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-600">
+    <div className="min-h-screen bg-white font-sans text-black">
       <Navbar />
 
       {/* --- BACKGROUND DECORATION --- */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[600px] bg-indigo-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 dark:bg-indigo-500/10 mix-blend-multiply dark:mix-blend-screen" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 dark:bg-blue-500/10 mix-blend-multiply dark:mix-blend-screen" />
       </div>
 
-      <div className="container mx-auto px-4 py-8 lg:py-12 max-w-7xl relative z-10">
+      <div className="py-8 lg:py-12 hs-wrap relative z-10">
         
         {/* --- 1. HEADER AREA (PREMIUM) --- */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
             <div>
-                <h1 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-2">
+                <h1 className="hs-h1 mb-2">
                     Studio Settings
                 </h1>
-                <p className="text-lg text-slate-500 dark:text-slate-400 font-medium flex items-center gap-2">
-                    <Sparkles size={18} className="text-yellow-500"/>
+                <p className="text-lg text-[#555555] font-medium flex items-center gap-2">
+                    <Sparkles size={18} className="text-[#333333]"/>
                     Manage your professional presence and portfolio.
                 </p>
             </div>
             <div className="flex flex-wrap gap-3">
                 <Link 
                     href={`/p/${formData.username}`} 
-                    className="
-                        group relative overflow-hidden px-6 py-3 bg-white dark:bg-[#151b2d] 
-                        border border-slate-200 dark:border-slate-700 rounded-xl 
-                        text-slate-700 dark:text-slate-200 font-bold text-sm
-                        transition-all hover:border-indigo-500 hover:shadow-lg hover:shadow-indigo-500/10
-                    "
+                    className="group relative overflow-hidden px-6 py-3 bg-white border border-[#dddddd] rounded text-[#333333] font-bold text-sm"
                 >
                     <span className="relative z-10 flex items-center gap-2">
                         <ExternalLink size={18} /> View Public Profile
@@ -403,11 +387,7 @@ useEffect(() => {
                 
                 <button 
                     onClick={async () => { await supabase.auth.signOut(); router.push('/'); }} 
-                    className="
-                        px-6 py-3 bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30
-                        text-red-600 dark:text-red-400 rounded-xl font-bold text-sm
-                        hover:bg-red-100 dark:hover:bg-red-900/20 transition-all flex items-center gap-2
-                    "
+                    className="px-6 py-3 bg-[#eef4fb] border border-red-100 text-red-600 rounded font-bold text-sm hover:bg-red-100 flex items-center gap-2"
                 >
                     <LogOut size={18}/> Sign Out
                 </button>
@@ -420,48 +400,37 @@ useEffect(() => {
             <div className="lg:col-span-4 space-y-8">
                 
                 {/* IDENTITY CARD */}
-                <div className="
-                    bg-white dark:bg-[#111625] rounded-3xl p-8 
-                    border border-slate-200/60 dark:border-slate-800 
-                    shadow-xl shadow-slate-200/40 dark:shadow-black/20
-                    relative overflow-hidden
-                ">
-                    <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
+                <div className="bg-white rounded p-8 border border-slate-200/60 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-full h-2" />
                     
                     {/* AVATAR UPLOADER */}
                     <div className="flex flex-col items-center mb-8">
                         <div className="relative group mb-4">
-                            <div className="w-36 h-36 rounded-full p-1 bg-gradient-to-tr from-slate-200 to-slate-100 dark:from-slate-700 dark:to-slate-800 shadow-inner">
+                            <div className="w-36 h-36 rounded-full p-1">
                                 {formData.avatar_url ? (
-                                    <img src={formData.avatar_url} alt="Profile" className="w-full h-full rounded-full object-cover border-4 border-white dark:border-[#111625] shadow-sm" />
+                                    <img src={formData.avatar_url} alt="Profile" className="w-full h-full rounded-full object-cover border-4 border-white" />
                                 ) : (
-                                    <div className="w-full h-full rounded-full bg-slate-100 dark:bg-[#0B0F19] flex items-center justify-center text-slate-300 dark:text-slate-600">
+                                    <div className="w-full h-full rounded-full bg-white flex items-center justify-center text-[#777777]">
                                         <User size={48} />
                                     </div>
                                 )}
                             </div>
                             
                             {/* Upload Button Overlay */}
-                            <label className="
-                                absolute bottom-1 right-1 bg-indigo-600 text-white p-3 rounded-full 
-                                shadow-lg shadow-indigo-600/30 cursor-pointer 
-                                transition-all transform hover:scale-110 hover:rotate-12 hover:bg-indigo-500
-                            ">
+                            <label className="absolute bottom-1 right-1 bg-[#5cb85c] text-white p-3 rounded-full cursor-pointer transform hover:rotate-12 hover:bg-[#4cae4c]">
                                 <Upload size={18} />
                                 <input type="file" accept="image/*" className="hidden" onChange={uploadAvatar} disabled={uploading} />
                             </label>
                         </div>
 
                         {/* Status Toggle */}
-                        <div className="bg-slate-50 dark:bg-[#0F1218] p-1.5 rounded-full border border-slate-200 dark:border-slate-800 flex items-center gap-3 pr-4">
-                            <div className={`
-                                w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition-all
-                                ${formData.is_available ? 'bg-green-500 text-white' : 'bg-slate-300 dark:bg-slate-700 text-slate-500'}
+                        <div className="bg-white p-1.5 rounded-full border border-[#dddddd] flex items-center gap-3 pr-4">
+                            <div className={`w-8 h-8 rounded-full flex items-center justify-center${formData.is_available ? 'bg-green-500 text-white' : 'bg-[#eef4fb] text-[#555555]'}
                             `}>
                                 {formData.is_available ? <CheckCircle size={16} /> : <X size={16} />}
                             </div>
                             <label className="flex items-center cursor-pointer select-none">
-                                <span className={`text-xs font-bold uppercase tracking-wide mr-2 ${formData.is_available ? 'text-green-600 dark:text-green-400' : 'text-slate-400'}`}>
+                                <span className={`text-xs font-bold uppercase tracking-wide mr-2${formData.is_available ? 'text-[#008000]' : 'text-[#777777]'}`}>
                                     {formData.is_available ? 'Available' : 'Unavailable'}
                                 </span>
                                 <input 
@@ -527,8 +496,8 @@ useEffect(() => {
                     </div>
 
                     {/* ADDRESS SECTION */}
-                    <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
-                        <label className="text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-3 flex items-center gap-2">
+                    <div className="mt-8 pt-6 border-t border-[#dddddd]">
+                        <label className="text-[11px] uppercase tracking-wider font-bold text-[#777777] mb-3 flex items-center gap-2">
                            <MapPin size={12}/> Location Details
                         </label>
                         
@@ -556,41 +525,36 @@ useEffect(() => {
                 </div>
 
                 {/* RESUME CARD */}
-                <div className="bg-white dark:bg-[#111625] rounded-3xl p-6 border border-slate-200/60 dark:border-slate-800 shadow-lg relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <FileText size={80} className="text-indigo-500 transform rotate-12"/>
+                <div className="bg-white rounded p-6 border border-slate-200/60 relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20">
+                        <FileText size={80} className="text-[#0000cc] transform rotate-12"/>
                     </div>
                     
-                    <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
-                        <FileText size={20} className="text-indigo-500"/> Resume / CV
+                    <h3 className="font-bold text-black mb-4">
+                        <FileText size={20} className="text-[#0000cc]"/> Resume / CV
                     </h3>
                     
                     {formData.resume_url ? (
-                        <div className="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 rounded-xl p-4 flex items-center justify-between">
+                        <div className="bg-[#eef4fb] border border-[#999999] rounded p-4 flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="p-2 bg-white dark:bg-indigo-500/20 rounded-lg text-indigo-600 dark:text-indigo-400">
+                                <div className="p-2 bg-white rounded-lg text-[#0000cc]">
                                     <FileText size={20} />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-bold text-indigo-900 dark:text-indigo-100">Resume Uploaded</p>
-                                    <p className="text-xs text-indigo-600/70 dark:text-indigo-300/70">Ready for employers</p>
+                                    <p className="text-sm font-bold text-indigo-900">Resume Uploaded</p>
+                                    <p className="text-xs text-indigo-600/70">Ready for employers</p>
                                 </div>
                             </div>
-                            <button onClick={() => setFormData({...formData, resume_url: ''})} className="p-2 hover:bg-white/50 rounded-full text-red-500 transition">
+                            <button onClick={() => setFormData({...formData, resume_url: ''})} className="p-2 hover:bg-white/50 rounded-full text-red-500">
                                 <Trash2 size={18}/>
                             </button>
                         </div>
                     ) : (
-                        <label className="
-                            flex flex-col items-center justify-center w-full h-32 
-                            border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl 
-                            cursor-pointer hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 
-                            transition-all group-hover:shadow-inner
-                        ">
-                            <div className="bg-slate-100 dark:bg-slate-800 p-3 rounded-full mb-2 text-slate-400 group-hover:text-indigo-500 transition-colors">
+                        <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[#dddddd] rounded cursor-pointer hover:bg-[#eef4fb]">
+                            <div className="bg-white p-3 rounded-full mb-2 text-[#777777] group-hover:text-indigo-500">
                                 <Upload size={20}/>
                             </div>
-                            <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">
+                            <span className="text-sm font-semibold text-[#555555]">
                                 {resumeUploading ? "Processing..." : "Drop PDF here or Browse"}
                             </span>
                             <input type="file" accept=".pdf" className="hidden" onChange={uploadResume} disabled={resumeUploading} />
@@ -603,14 +567,7 @@ useEffect(() => {
                     <button 
                         onClick={updateProfile} 
                         disabled={saving} 
-                        className="
-                            w-full py-4 bg-gradient-to-r from-indigo-600 to-violet-600 
-                            hover:from-indigo-700 hover:to-violet-700 
-                            text-white font-bold rounded-2xl shadow-xl shadow-indigo-500/25 
-                            transition-all transform hover:scale-[1.02] active:scale-[0.98]
-                            flex items-center justify-center gap-2
-                            disabled:opacity-70 disabled:cursor-not-allowed
-                        "
+                        className="w-full py-4 hover:from-indigo-700 hover:to-violet-700 text-black font-bold rounded transform active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                         {saving ? (
                             <>
@@ -631,20 +588,17 @@ useEffect(() => {
             <div className="lg:col-span-8 space-y-8">
                 
                 {/* MODERN TAB NAVIGATION */}
-                <div className="sticky top-0 z-20 bg-[#F8FAFC]/90 dark:bg-[#0B0F19]/90 backdrop-blur-md pt-2 pb-2">
-                    <div className="flex p-1.5 bg-white dark:bg-[#111625] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-x-auto no-scrollbar">
+                <div className="sticky top-0 z-20 bg-[#F8FAFC]/90 pt-2 pb-2">
+                    <div className="flex p-1.5 bg-white rounded border border-[#dddddd] overflow-x-auto no-scrollbar">
                         {['details', 'portfolio', 'experience', 'saved'].map((tab) => {
                             const isActive = activeTab === tab;
                             return (
                                 <button 
                                     key={tab}
                                     onClick={() => setActiveTab(tab as any)}
-                                    className={`
-                                        flex-1 px-6 py-3 rounded-xl text-sm font-bold capitalize whitespace-nowrap transition-all
-                                        flex items-center justify-center gap-2
-                                        ${isActive 
-                                            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' 
-                                            : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200'
+                                    className={`flex-1 px-6 py-3 rounded text-sm font-bold capitalize whitespace-nowrap flex items-center justify-center gap-2${isActive 
+                                            ? 'bg-[#5cb85c] text-white' 
+                                            : 'text-[#555555] hover:bg-[#eef4fb] hover:text-slate-900'
                                         }
                                     `}
                                 >
@@ -661,10 +615,10 @@ useEffect(() => {
 
                 {/* --- TAB CONTENT: DETAILS --- */}
                 {activeTab === 'details' && (
-                    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4">
                         
                         {/* BIO SECTION */}
-                        <div className="bg-white dark:bg-[#111625] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="bg-white p-8 rounded border border-[#dddddd]">
                             <SectionHeader title="Professional Bio" subtitle="Your elevator pitch to the world." icon={Sparkles} />
                             <div className="relative">
                                 <textarea 
@@ -672,19 +626,11 @@ useEffect(() => {
                                     maxLength={500} // 🛠️ FIX: Added Max Length
                                     value={formData.bio} 
                                     onChange={(e) => setFormData({...formData, bio: e.target.value})} 
-                                    className="
-                                        w-full p-5 rounded-2xl bg-slate-50 dark:bg-[#0F1218] 
-                                        border border-slate-200 dark:border-slate-800 
-                                        outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 
-                                        text-slate-700 dark:text-slate-200 leading-relaxed
-                                        transition-all resize-y
-                                    "
+                                    className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black text-[#333333] leading-relaxed resize-y"
                                     placeholder="I am a passionate developer with 5+ years of experience in..." 
                                 />
                                 {/* 🛠️ FIX: Character Counter Logic */}
-                                <div className={`
-                                    absolute bottom-4 right-4 text-xs font-medium px-2 py-1 rounded-md backdrop-blur
-                                    ${formData.bio.length > 450 ? 'text-red-500 bg-red-100 dark:bg-red-900/30' : 'text-slate-400 bg-white/50 dark:bg-black/20'}
+                                <div className={`absolute bottom-4 right-4 text-xs font-medium px-2 py-1 rounded-md${formData.bio.length > 450 ? 'text-red-500 bg-[#eef4fb]' : 'text-[#777777] bg-white/50'}
                                 `}>
                                     {formData.bio.length} / 500
                                 </div>
@@ -692,12 +638,12 @@ useEffect(() => {
                         </div>
 
                         {/* EDUCATION SECTION */}
-                        <div className="bg-white dark:bg-[#111625] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="bg-white p-8 rounded border border-[#dddddd]">
                             <SectionHeader 
                                 title="Education History" 
                                 icon={GraduationCap} 
                                 action={
-                                    <button onClick={() => addItem('education', { school: '', degree: '', year: '' })} className="text-indigo-600 font-bold text-sm hover:underline flex items-center gap-1">
+                                    <button onClick={() => addItem('education', { school: '', degree: '', year: '' })} className="text-[#0000cc] font-bold text-sm hover:underline flex items-center gap-1">
                                         <Plus size={16}/> Add School
                                     </button>
                                 }
@@ -705,8 +651,8 @@ useEffect(() => {
                             
                             <div className="space-y-4">
                                 {formData.education.map((edu, i) => (
-                                    <div key={i} className="group relative p-6 bg-slate-50 dark:bg-[#0F1218] rounded-2xl border border-slate-200 dark:border-slate-800 transition-all hover:border-indigo-300 dark:hover:border-indigo-800">
-                                        <button onClick={() => removeItem('education', i)} className="absolute top-4 right-4 text-slate-300 hover:text-red-500 transition"><Trash2 size={16}/></button>
+                                    <div key={i} className="group relative p-6 bg-white rounded border border-[#dddddd]">
+                                        <button onClick={() => removeItem('education', i)} className="absolute top-4 right-4 text-[#777777] hover:text-red-500"><Trash2 size={16}/></button>
                                         
                                         <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                                             <div className="md:col-span-6">
@@ -714,7 +660,7 @@ useEffect(() => {
                                                     label="School / University" 
                                                     value={edu.school} 
                                                     onChange={(e: any) => updateItem('education', i, 'school', e.target.value)}
-                                                    className="bg-white dark:bg-black"
+                                                    className="bg-white"
                                                 />
                                             </div>
                                             <div className="md:col-span-4">
@@ -735,7 +681,7 @@ useEffect(() => {
                                     </div>
                                 ))}
                                 {formData.education.length === 0 && (
-                                    <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl text-slate-400">
+                                    <div className="text-center py-8 border-2 border-dashed border-[#dddddd] rounded text-[#777777]">
                                         <GraduationCap size={32} className="mx-auto mb-2 opacity-50"/>
                                         <p className="text-sm">No education added yet.</p>
                                     </div>
@@ -744,8 +690,7 @@ useEffect(() => {
                         </div>
 
                         {/* UNIFIED SKILLS & CERTIFICATES HUB (Merged & Fixed) */}
-                        <div className="bg-white dark:bg-[#111625] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
-                             <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+                        <div className="bg-white p-8 rounded border border-[#dddddd] relative overflow-hidden">
                              
                              <SectionHeader 
                                 title="Skills & Achievements" 
@@ -756,23 +701,23 @@ useEffect(() => {
                              {/* ACTIVE SKILLS LIST (Cards) */}
                              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
                                 {formData.skills.length === 0 && (
-                                    <div className="col-span-2 text-center py-12 bg-slate-50 dark:bg-[#0F1218] rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800">
-                                        <Award size={40} className="mx-auto text-slate-300 mb-3"/>
-                                        <h3 className="text-slate-900 dark:text-white font-bold">No Skills Added</h3>
-                                        <p className="text-slate-500 text-sm">Select from the categories below to showcase your talent.</p>
+                                    <div className="col-span-2 text-center py-12 bg-white rounded border-2 border-dashed border-[#dddddd]">
+                                        <Award size={40} className="mx-auto text-[#777777] mb-3"/>
+                                        <h3 className="font-bold text-black">No Skills Added</h3>
+                                        <p className="text-[#555555] text-sm">Select from the categories below to showcase your talent.</p>
                                     </div>
                                 )}
                                 
                                 {formData.skills.map(skill => (
-  <div key={skill} className="group relative p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151b2d] transition-all duration-300 hover:border-indigo-400 hover:shadow-md">
+  <div key={skill} className="group relative p-5 rounded border border-[#dddddd] bg-white">
     <div className="flex justify-between items-center">
       
       {/* Skill Name & Icon */}
       <div className="flex items-center gap-3">
-        <div className="p-2 bg-indigo-50 dark:bg-indigo-500/10 rounded-lg text-indigo-600 dark:text-indigo-400">
+        <div className="p-2 bg-[#eef4fb] rounded-lg text-[#0000cc]">
           <Zap size={18} />
         </div>
-        <h3 className="font-bold text-slate-900 dark:text-white">
+        <h3 className="font-bold text-black">
           {skill}
         </h3>
       </div>
@@ -780,7 +725,7 @@ useEffect(() => {
       {/* Remove Button */}
       <button 
         onClick={() => toggleSkill(skill)} 
-        className="text-slate-300 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
+        className="text-[#777777] hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50"
       >
         <X size={18}/>
       </button>
@@ -791,19 +736,19 @@ useEffect(() => {
                              </div>
 
                              {/* CATEGORY SELECTOR (Updated with Search & Filter) */}
-                             <div className="border-t border-slate-100 dark:border-slate-800 pt-8">
+                             <div className="border-t border-[#dddddd] pt-8">
                                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
-                                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Browse Skills Directory</h4>
+                                    <h4 className="text-xs font-bold text-[#777777] uppercase tracking-wider">Browse Skills Directory</h4>
                                     
                                     {/* 👇 SEARCH INPUT */}
                                     <div className="relative group w-full sm:w-auto">
-                                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors"/>
+                                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#777777] group-focus-within:text-indigo-500"/>
                                         <input 
                                             type="text" 
                                             placeholder="Find a category..." 
                                             value={skillSearch}
                                             onChange={(e) => setSkillSearch(e.target.value)}
-                                            className="bg-slate-100 dark:bg-[#0F1218] border border-transparent focus:border-indigo-500 text-xs font-medium px-3 pl-9 py-2 rounded-lg outline-none w-full sm:w-48 transition-all"
+                                            className="hs-input text-xs font-medium pl-9 w-full sm:w-48"
                                         />
                                     </div>
                                 </div>
@@ -819,11 +764,9 @@ useEffect(() => {
                                                 <button 
                                                     key={catName} 
                                                     onClick={() => setOpenCategory(isActive ? null : catName)}
-                                                    className={`
-                                                        flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all border
-                                                        ${isActive 
-                                                            ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent shadow-lg transform scale-105' 
-                                                            : 'bg-white dark:bg-[#151b2d] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-500'
+                                                    className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border${isActive 
+                                                            ? 'bg-white text-black border-transparent transform scale-105' 
+                                                            : 'bg-white text-[#555555] border-[#dddddd] hover:text-[#0000cc]'
                                                         }
                                                     `}
                                                 >
@@ -835,17 +778,17 @@ useEffect(() => {
                                     }
                                     {/* Empty State */}
                                     {Object.entries(CATEGORIES).filter(([catName]) => catName.toLowerCase().includes(skillSearch.toLowerCase())).length === 0 && (
-                                        <p className="text-sm text-slate-400 italic">No categories found matching "{skillSearch}"</p>
+                                        <p className="text-sm text-[#777777] italic">No categories found matching "{skillSearch}"</p>
                                     )}
                                 </div>
 
                                 {openCategory && (
-                                    <div className="bg-slate-50 dark:bg-[#0F1218] p-6 rounded-2xl border border-indigo-100 dark:border-slate-800 animate-in fade-in zoom-in-95">
+                                    <div className="bg-white p-6 rounded border border-[#999999] animate-in fade-in zoom-in-95">
                                         <div className="flex justify-between items-center mb-4">
-                                            <h5 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                                                <span className="text-indigo-500">Add</span> {openCategory} Skills
+                                            <h5 className="font-bold text-black flex items-center gap-2">
+                                                <span className="text-[#0000cc]">Add</span> {openCategory} Skills
                                             </h5>
-                                            <button onClick={() => setOpenCategory(null)} className="text-xs text-slate-400 hover:text-slate-600"><X size={14}/></button>
+                                            <button onClick={() => setOpenCategory(null)} className="text-xs text-[#777777] hover:text-slate-600"><X size={14}/></button>
                                         </div>
                                         <div className="flex flex-wrap gap-2">
                                             {((CATEGORIES as any)[openCategory]?.sub || []).map((skill: string) => {
@@ -855,11 +798,9 @@ useEffect(() => {
                                                         key={skill} 
                                                         onClick={() => toggleSkill(skill)}
                                                         disabled={isSelected}
-                                                        className={`
-                                                            px-4 py-2 text-sm rounded-lg border transition-all flex items-center gap-2 font-medium
-                                                            ${isSelected
-                                                                ? 'bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800 cursor-default'
-                                                                : 'bg-white dark:bg-[#151b2d] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:text-indigo-600 hover:shadow-md'
+                                                        className={`px-4 py-2 text-sm rounded-lg border flex items-center gap-2 font-medium${isSelected
+                                                                ? 'bg-[#eef4fb] text-[#008000] border-green-200 cursor-default'
+                                                                : 'bg-white text-[#555555] border-[#dddddd] hover:text-[#0000cc]'
                                                             }
                                                         `}
                                                     >
@@ -879,14 +820,14 @@ useEffect(() => {
 
                 {/* --- TAB CONTENT: PORTFOLIO --- */}
                 {activeTab === 'portfolio' && (
-                    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                        <div className="bg-white dark:bg-[#111625] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
+                        <div className="bg-white p-8 rounded border border-[#dddddd]">
                             <SectionHeader 
                                 title="Project Portfolio" 
                                 subtitle="Showcase your best work. Add live links or GitHub repos." 
                                 icon={FolderGit}
                                 action={
-                                    <button onClick={() => addItem('projects', { title: '', desc: '', link: '', role: '' })} className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:opacity-90 transition">
+                                    <button onClick={() => addItem('projects', { title: '', desc: '', link: '', role: '' })} className="bg-white text-black px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:opacity-90">
                                         <Plus size={16}/> New Project
                                     </button>
                                 }
@@ -894,8 +835,8 @@ useEffect(() => {
 
                             <div className="grid grid-cols-1 gap-6">
                                 {formData.projects.map((proj, i) => (
-                                    <div key={i} className="group p-6 bg-slate-50 dark:bg-[#0F1218] rounded-2xl border border-slate-200 dark:border-slate-800 transition-all hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/5 relative">
-                                        <button onClick={() => removeItem('projects', i)} className="absolute top-4 right-4 text-slate-300 hover:text-red-500 transition opacity-0 group-hover:opacity-100"><Trash2 size={18}/></button>
+                                    <div key={i} className="group p-6 bg-white rounded border border-[#dddddd] relative">
+                                        <button onClick={() => removeItem('projects', i)} className="absolute top-4 right-4 text-[#777777] hover:text-red-500 opacity-0 group-hover:opacity-100"><Trash2 size={18}/></button>
                                         
                                         <div className="space-y-4">
                                             <input 
@@ -903,7 +844,7 @@ useEffect(() => {
                                                 placeholder="Project Title" 
                                                 value={proj.title} 
                                                 onChange={(e) => updateItem('projects', i, 'title', e.target.value)} 
-                                                className="w-full bg-transparent text-xl font-bold placeholder:text-slate-300 dark:placeholder:text-slate-700 outline-none border-b border-transparent focus:border-indigo-500 transition-colors" 
+                                                className="hs-input w-full font-bold placeholder:text-[#777777]" 
                                             />
                                             
                                             <textarea 
@@ -911,7 +852,7 @@ useEffect(() => {
                                                 placeholder="Describe what you built..." 
                                                 value={proj.desc} 
                                                 onChange={(e) => updateItem('projects', i, 'desc', e.target.value)} 
-                                                className="w-full bg-white dark:bg-[#151b2d] p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500 transition-colors" 
+                                                className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black" 
                                             />
                                             
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -920,7 +861,7 @@ useEffect(() => {
         icon={User}
         value={proj.role} 
         onChange={(e: any) => updateItem('projects', i, 'role', e.target.value)}
-        className="bg-white dark:bg-black"
+        className="bg-white"
     />
     <PremiumInput 
         label="Project Link" 
@@ -939,28 +880,28 @@ useEffect(() => {
 
                 {/* --- TAB CONTENT: EXPERIENCE --- */}
                 {activeTab === 'experience' && (
-                    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                        <div className="bg-white dark:bg-[#111625] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
+                        <div className="bg-white p-8 rounded border border-[#dddddd]">
                             <SectionHeader 
                                 title="Work Experience" 
                                 subtitle="Your career timeline and roles." 
                                 icon={Briefcase}
                                 action={
-                                    <button onClick={() => addItem('experience', { company: '', role: '', year: '', desc: '' })} className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:opacity-90 transition">
+                                    <button onClick={() => addItem('experience', { company: '', role: '', year: '', desc: '' })} className="bg-white text-black px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:opacity-90">
                                         <Plus size={16}/> Add Role
                                     </button>
                                 }
                             />
 
                             {/* TIMELINE VIEW */}
-                            <div className="space-y-8 pl-4 relative border-l-2 border-slate-200 dark:border-slate-800 ml-4">
+                            <div className="space-y-8 pl-4 relative border-l-2 border-[#dddddd] ml-4">
                                 {formData.experience.map((exp, i) => (
                                     <div key={i} className="relative pl-8">
                                         {/* Timeline Dot */}
-                                        <div className="absolute top-6 -left-[9px] w-4 h-4 rounded-full bg-indigo-600 border-4 border-white dark:border-[#111625]" />
+                                        <div className="absolute top-6 -left-[9px] w-4 h-4 rounded-full bg-[#5cb85c] border-4 border-white" />
                                         
-                                        <div className="group p-6 bg-slate-50 dark:bg-[#0F1218] rounded-2xl border border-slate-200 dark:border-slate-800 transition-all hover:border-indigo-500/30 hover:shadow-lg relative">
-                                            <button onClick={() => removeItem('experience', i)} className="absolute top-4 right-4 text-slate-300 hover:text-red-500 transition"><Trash2 size={18}/></button>
+                                        <div className="group p-6 bg-white rounded border border-[#dddddd] relative">
+                                            <button onClick={() => removeItem('experience', i)} className="absolute top-4 right-4 text-[#777777] hover:text-red-500"><Trash2 size={18}/></button>
                                             
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                                 <PremiumInput 
@@ -992,7 +933,7 @@ useEffect(() => {
                                                 placeholder="Key responsibilities and achievements..." 
                                                 value={exp.desc} 
                                                 onChange={(e) => updateItem('experience', i, 'desc', e.target.value)} 
-                                                className="w-full bg-white dark:bg-[#151b2d] p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500 transition-colors" 
+                                                className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black" 
                                             />
                                         </div>
                                     </div>
@@ -1001,17 +942,17 @@ useEffect(() => {
                         </div>
 
                         {/* CUSTOM LINKS */}
-                        <div className="bg-white dark:bg-[#111625] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div className="bg-white p-8 rounded border border-[#dddddd]">
                              <SectionHeader 
                                 title="Social & External Links" 
                                 icon={Globe} 
                                 action={
-                                    <button onClick={() => addItem('custom_links', { label: '', url: '' })} className="p-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 rounded-lg hover:bg-indigo-100 transition"><Plus size={18}/></button>
+                                    <button onClick={() => addItem('custom_links', { label: '', url: '' })} className="p-2 bg-[#eef4fb] text-[#0000cc] rounded-lg hover:bg-[#eef4fb]"><Plus size={18}/></button>
                                 }
                              />
                              <div className="space-y-4">
                                 {formData.custom_links.map((link, i) => (
-                                    <div key={i} className="flex flex-col sm:flex-row gap-3 items-end bg-slate-50 dark:bg-[#0F1218] p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <div key={i} className="flex flex-col sm:flex-row gap-3 items-end bg-white p-3 rounded border border-[#dddddd]">
     <div className="w-full sm:w-1/3">
         <PremiumInput value={link.label} placeholder="Label (e.g. GitHub)" onChange={(e: any) => updateItem('custom_links', i, 'label', e.target.value)} />
     </div>
@@ -1019,7 +960,7 @@ useEffect(() => {
         <div className="flex-1">
             <PremiumInput value={link.url} placeholder="https://..." icon={LinkIcon} onChange={(e: any) => updateItem('custom_links', i, 'url', e.target.value)} />
         </div>
-        <button onClick={() => removeItem('custom_links', i)} className="mb-[3px] p-3 text-slate-400 hover:text-red-500 transition bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm">
+        <button onClick={() => removeItem('custom_links', i)} className="mb-[3px] p-3 text-[#777777] hover:text-red-500 bg-white border border-[#dddddd] rounded">
             <Trash2 size={18}/>
         </button>
     </div>
@@ -1032,41 +973,41 @@ useEffect(() => {
 
                 {/* --- TAB CONTENT: SAVED JOBS --- */}
                 {activeTab === 'saved' && (
-                    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
                         <SectionHeader title="Saved Opportunities" subtitle="Jobs you have bookmarked for later." icon={Heart} />
                         
                         {savedJobs.length === 0 ? (
-                            <div className="text-center py-20 bg-white dark:bg-[#111625] rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
-                                <div className="w-20 h-20 bg-slate-50 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6">
-                                    <Heart className="h-10 w-10 text-slate-300 dark:text-slate-600" />
+                            <div className="text-center py-20 bg-white rounded border border-dashed border-[#dddddd]">
+                                <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <Heart className="h-10 w-10 text-[#777777]" />
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No jobs saved yet</h3>
-                                <p className="text-slate-500 font-medium mb-6">Go back to the feed and find your next role.</p>
-                                <Link href="/" className="inline-block px-8 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-500/20 transition-all hover:-translate-y-1">
+                                <h3 className="font-bold text-black mb-2">No jobs saved yet</h3>
+                                <p className="text-[#555555] font-medium mb-6">Go back to the feed and find your next role.</p>
+                                <Link href="/" className="hs-btn-green">
                                     Browse Jobs
                                 </Link>
                             </div>
                         ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {savedJobs.map((job) => (
-                                    <div key={job.id} className="bg-white dark:bg-[#111625] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all group relative">
+                                    <div key={job.id} className="bg-white p-6 rounded border border-[#dddddd] group relative">
                                         <div className="flex justify-between items-start mb-4">
-                                            <div className="p-3 bg-slate-50 dark:bg-[#0F1218] rounded-xl">
-                                                <Briefcase size={24} className="text-indigo-600"/>
+                                            <div className="p-3 bg-white rounded">
+                                                <Briefcase size={24} className="text-[#0000cc]"/>
                                             </div>
-                                            <button onClick={() => unsaveJob(job.id)} className="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition">
+                                            <button onClick={() => unsaveJob(job.id)} className="p-2 text-[#777777] hover:text-red-500 hover:bg-red-50 rounded-lg">
                                                 <Heart size={20} className="fill-current"/>
                                             </button>
                                         </div>
                                         
-                                        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1 line-clamp-1">{job.title}</h3>
-                                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">
+                                        <h3 className="font-bold text-black mb-1">{job.title}</h3>
+                                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#555555] mb-4">
                                             <span>{job.category}</span>
                                             <span>•</span>
                                             <span>{job.source}</span>
                                         </div>
                                         
-                                        <a href={job.link} target="_blank" rel="noopener noreferrer" className="block w-full py-2.5 text-center bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-sm hover:opacity-90 transition">
+                                        <a href={job.link} target="_blank" rel="noopener noreferrer" className="block w-full py-2.5 text-center bg-white text-black rounded font-bold text-sm hover:opacity-90">
                                             Apply Now
                                         </a>
                                     </div>
@@ -1081,10 +1022,10 @@ useEffect(() => {
 
         {/* TOAST NOTIFICATION (Premium) */}
         {msg && (
-            <div className="fixed bottom-8 right-8 z-50 animate-in slide-in-from-bottom-5 fade-in duration-300">
-                <div className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4">
+            <div className="fixed bottom-8 right-8 z-50 animate-in slide-in-from-bottom-5 fade-in">
+                <div className="bg-white text-black px-6 py-4 rounded flex items-center gap-4">
                     <div className="bg-green-500 rounded-full p-1">
-                        <CheckCircle size={16} className="text-white"/>
+                        <CheckCircle size={16} className="text-black"/>
                     </div>
                     <div>
                         <p className="font-bold text-sm">Success</p>
@@ -1102,9 +1043,9 @@ useEffect(() => {
 export default function Profile() {
   return (
     <Suspense fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0B0F19]">
+        <div className="min-h-screen flex items-center justify-center bg-white">
              <div className="flex flex-col items-center gap-4">
-                <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-[#999999] border-t-transparent rounded-full animate-spin"></div>
             </div>
         </div>
     }>

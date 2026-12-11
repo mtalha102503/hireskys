@@ -71,29 +71,29 @@ export default function RoleSelection() {
   // Jab tak session check ho raha hai loader dikhao
   if (checkingSession) {
     return (
-      <div className="min-h-screen bg-[#0B0F19] flex flex-col items-center justify-center text-white">
-        <Loader2 className="animate-spin text-indigo-500 mb-4" size={40} />
-        <h2 className="text-xl font-bold">Checking session...</h2>
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center text-black">
+        <Loader2 className="animate-spin text-[#0000cc] mb-4" size={40} />
+        <h2 className="text-xl font-bold text-black">Checking session...</h2>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] flex flex-col justify-center items-center p-6 font-sans">
+    <div className="min-h-screen bg-white flex flex-col justify-center items-center p-6 font-sans">
       
       {/* LOGO */}
-      <div className="flex items-center gap-3 mb-10 animate-fade-in">
-        <Image src="/logo2.png" alt="HireSkys Logo" width={50} height={50} className="rounded-2xl shadow-lg" />
-        <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">HireSkys</h1>
+      <div className="flex items-center gap-3 mb-10">
+        <Image src="/logo2.png" alt="HireSkys Logo" width={50} height={50} className="rounded" />
+        <h1 className="hs-h1">HireSkys</h1>
       </div>
 
-      <div className="max-w-2xl w-full bg-white dark:bg-[#111625] rounded-3xl p-8 md:p-12 shadow-2xl border border-slate-200 dark:border-slate-800 text-center space-y-8 animate-scale-up">
+      <div className="max-w-2xl w-full bg-white rounded p-8 md:p-12 border border-[#dddddd] text-center space-y-8 animate-scale-up">
         
         <div className="space-y-2">
-          <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-xl font-bold text-black">
             Welcome! Tell us about yourself
           </h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm md:text-base">
+          <p className="text-[#555555] text-sm md:text-base">
             How do you plan to use HireSkys? Select your account type below.
           </p>
         </div>
@@ -105,18 +105,18 @@ export default function RoleSelection() {
           <button
             onClick={() => handleRoleSelection('seeker')}
             disabled={loading !== null}
-            className="group flex flex-col items-center justify-center p-8 border-2 border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#161B2C] hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 text-center space-y-4 disabled:opacity-50 relative overflow-hidden"
+            className="group flex flex-col items-center justify-center p-8 border-2 border-[#dddddd] rounded bg-white text-center space-y-4 disabled:opacity-50 relative overflow-hidden"
           >
-            <div className="p-4 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+            <div className="p-4 bg-[#eef4fb] text-[#0000cc] rounded">
               <UserCheck size={32} />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">I'm a Job Seeker</h3>
-              <p className="text-xs text-slate-400 mt-1">I want to find verified remote & freelance opportunities.</p>
+              <h3 className="font-bold text-black">I'm a Job Seeker</h3>
+              <p className="text-xs text-[#777777] mt-1">I want to find verified remote & freelance opportunities.</p>
             </div>
             {loading === 'seeker' && (
-              <div className="absolute inset-0 bg-white/80 dark:bg-[#111625]/80 flex items-center justify-center">
-                <Loader2 className="animate-spin text-indigo-500" size={24} />
+              <div className="absolute inset-0 bg-white/80 flex items-center justify-center">
+                <Loader2 className="animate-spin text-[#0000cc]" size={24} />
               </div>
             )}
           </button>
@@ -125,25 +125,25 @@ export default function RoleSelection() {
           <button
             onClick={() => handleRoleSelection('employer')}
             disabled={loading !== null}
-            className="group flex flex-col items-center justify-center p-8 border-2 border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-[#161B2C] hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 text-center space-y-4 disabled:opacity-50 relative overflow-hidden"
+            className="group flex flex-col items-center justify-center p-8 border-2 border-[#dddddd] rounded bg-white text-center space-y-4 disabled:opacity-50 relative overflow-hidden"
           >
-            <div className="p-4 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+            <div className="p-4 bg-[#eef4fb] text-[#008000] rounded">
               <Briefcase size={32} />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">I'm an Employer</h3>
-              <p className="text-xs text-slate-400 mt-1">I want to post remote roles and utilize the Free ATS.</p>
+              <h3 className="font-bold text-black">I'm an Employer</h3>
+              <p className="text-xs text-[#777777] mt-1">I want to post remote roles and utilize the Free ATS.</p>
             </div>
             {loading === 'employer' && (
-              <div className="absolute inset-0 bg-white/80 dark:bg-[#111625]/80 flex items-center justify-center">
-                <Loader2 className="animate-spin text-emerald-500" size={24} />
+              <div className="absolute inset-0 bg-white/80 flex items-center justify-center">
+                <Loader2 className="animate-spin text-[#008000]" size={24} />
               </div>
             )}
           </button>
 
         </div>
 
-        <p className="text-xs text-slate-400 dark:text-slate-500">
+        <p className="text-xs text-[#777777]">
           Don't worry, you can access features or manage preferences later from your profile.
         </p>
 

@@ -148,20 +148,20 @@ export default function AdminDashboard() {
       }
   }
 
-  if (loading && jobs.length === 0) return <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B0F19]"><Loader2 className="animate-spin text-indigo-600"/></div>;
+  if (loading && jobs.length === 0) return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="animate-spin text-[#0000cc]"/></div>;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-white font-sans text-black">
       
       {/* HEADER */}
-      <nav className="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0B0F19]/80 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-5xl">
-          <div className="flex items-center gap-2 text-red-600 dark:text-red-500">
+      <nav className="sticky top-0 z-50 w-full border-b border-[#dddddd] bg-white/80">
+        <div className="h-16 flex items-center justify-between hs-wrap">
+          <div className="flex items-center gap-2 text-red-600">
             <ShieldAlert size={24} />
             <span className="text-xl font-bold tracking-tight">Admin Console</span>
           </div>
           <div className="flex gap-4">
-            <Link href="/" className="text-sm font-medium text-slate-500 hover:text-indigo-500 flex items-center gap-1">
+            <Link href="/" className="text-sm font-medium text-[#555555] hover:text-[#0000cc] flex items-center gap-1">
                 <LogOut size={16}/> Exit
             </Link>
             <ThemeToggle />
@@ -169,18 +169,18 @@ export default function AdminDashboard() {
         </div>
       </nav>
 
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <div className="py-8 hs-wrap">
         
         {/* --- 🧹 MAINTENANCE PANEL (New) --- */}
-        <div className="mb-8 p-6 bg-white dark:bg-[#111625] rounded-xl border border-red-100 dark:border-red-900/30 shadow-sm">
-            <h2 className="text-lg font-bold flex items-center gap-2 mb-4 text-slate-800 dark:text-white">
+        <div className="mb-8 p-6 bg-white rounded border border-red-100">
+            <h2 className="text-xl font-bold text-black mb-4">
                 <CalendarClock className="text-red-500"/> System Maintenance
             </h2>
             <div className="flex flex-wrap gap-4">
                 <button 
                     onClick={() => cleanOldJobs(30)} 
                     disabled={cleaning}
-                    className="px-4 py-2 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 rounded-lg text-sm font-bold flex items-center gap-2 transition"
+                    className="px-4 py-2 bg-[#eef4fb] hover:bg-red-100 text-red-600 border border-red-200 rounded-lg text-sm font-bold flex items-center gap-2"
                 >
                     {cleaning ? <Loader2 className="animate-spin" size={16}/> : <Trash2 size={16}/>}
                     Delete Jobs &gt; 30 Days Old
@@ -188,41 +188,41 @@ export default function AdminDashboard() {
                 <button 
                     onClick={() => cleanOldJobs(60)} 
                     disabled={cleaning}
-                    className="px-4 py-2 bg-orange-50 hover:bg-orange-100 dark:bg-orange-900/20 dark:hover:bg-orange-900/40 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-800 rounded-lg text-sm font-bold flex items-center gap-2 transition"
+                    className="px-4 py-2 bg-[#eef4fb] hover:bg-orange-100 text-[#333333] border border-orange-200 rounded-lg text-sm font-bold flex items-center gap-2"
                 >
                     {cleaning ? <Loader2 className="animate-spin" size={16}/> : <Trash2 size={16}/>}
                     Delete Jobs &gt; 60 Days Old
                 </button>
             </div>
-            <p className="text-xs text-slate-400 mt-3">
+            <p className="text-xs text-[#777777] mt-3">
                 * Note: This action is irreversible. It helps keep the database fast.
             </p>
         </div>
 
         {/* TABS HEADER */}
         <div className="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
-            <h1 className="text-3xl font-extrabold flex items-center gap-3">
-                <LayoutDashboard className="text-indigo-500"/> Dashboard
+            <h1 className="hs-h1">
+                <LayoutDashboard className="text-[#0000cc]"/> Dashboard
             </h1>
             
             {/* TAB BUTTONS */}
-            <div className="flex bg-white dark:bg-[#111625] p-1 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex bg-white p-1 rounded border border-[#dddddd]">
                 <button 
                     onClick={() => setActiveTab('pending')}
-                    className={`flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-sm transition ${
+                    className={`flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-sm${
                         activeTab === 'pending' 
-                        ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300' 
-                        : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        ? 'bg-[#eef4fb] text-[#0000cc]' 
+                        : 'text-[#555555] hover:bg-[#eef4fb]'
                     }`}
                 >
                     <Layers size={16}/> Pending
                 </button>
                 <button 
                     onClick={() => setActiveTab('active')}
-                    className={`flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-sm transition ${
+                    className={`flex items-center gap-2 px-6 py-2 rounded-lg font-bold text-sm${
                         activeTab === 'active' 
-                        ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300' 
-                        : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        ? 'bg-[#eef4fb] text-[#008000]' 
+                        : 'text-[#555555] hover:bg-[#eef4fb]'
                     }`}
                 >
                     <Activity size={16}/> Active / Live
@@ -233,33 +233,33 @@ export default function AdminDashboard() {
         {/* JOBS LIST */}
         <div className="space-y-4">
             {jobs.length === 0 ? (
-                <div className="text-center py-20 bg-white dark:bg-[#111625] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-                    <CheckCircle className="mx-auto h-16 w-16 text-slate-300 mb-4" />
-                    <h2 className="text-xl font-bold">No {activeTab} jobs</h2>
-                    <p className="text-slate-500">Everything looks clean here.</p>
+                <div className="text-center py-20 bg-white rounded border border-dashed border-[#dddddd]">
+                    <CheckCircle className="mx-auto h-16 w-16 text-[#777777] mb-4" />
+                    <h2 className="text-xl font-bold text-black">No {activeTab} jobs</h2>
+                    <p className="text-[#555555]">Everything looks clean here.</p>
                 </div>
             ) : (
                 jobs.map((job) => (
-                    <div key={job.id} className="bg-white dark:bg-[#111625] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-6 items-start md:items-center justify-between group hover:border-indigo-500 transition">
+                    <div key={job.id} className="bg-white p-6 rounded border border-[#dddddd] flex flex-col md:flex-row gap-6 items-start md:items-center justify-between group">
                         
                         <div className="flex-1 space-y-2">
                             <div className="flex items-center gap-2">
-                                <span className={`text-xs font-bold uppercase px-2 py-1 rounded ${
-                                    job.approved ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                                <span className={`text-xs font-bold uppercase px-2 py-1 rounded${
+                                    job.approved ? 'bg-[#eef4fb] text-[#008000]' : 'bg-[#eef4fb] text-[#333333]'
                                 }`}>
                                     {job.approved ? 'Live' : 'Pending'}
                                 </span>
-                                <span className="text-xs font-bold uppercase bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded text-slate-500">{job.category}</span>
-                                <span className="text-xs text-slate-400 font-mono">
+                                <span className="text-xs font-bold uppercase bg-white px-2 py-1 rounded text-[#555555]">{job.category}</span>
+                                <span className="text-xs text-[#777777] font-mono">
                                     {new Date(job.date_posted).toLocaleDateString()}
                                 </span>
                             </div>
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                            <h3 className="font-bold text-black">
                                 <a href={job.link} target="_blank" className="hover:underline flex items-center gap-2">
-                                    {job.title} <ExternalLink size={14} className="text-slate-400"/>
+                                    {job.title} <ExternalLink size={14} className="text-[#777777]"/>
                                 </a>
                             </h3>
-                            <p className="text-sm text-slate-500 font-medium">@{job.source}</p>
+                            <p className="text-sm text-[#555555] font-medium">@{job.source}</p>
                         </div>
 
                         {/* ACTIONS */}
@@ -267,7 +267,7 @@ export default function AdminDashboard() {
                             <button 
                                 onClick={() => deleteJob(job.id)}
                                 disabled={actionLoading === job.id}
-                                className="px-4 py-2 border border-red-200 dark:border-red-900 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition"
+                                className="px-4 py-2 border border-red-200 text-red-600 hover:bg-red-50 rounded-lg font-bold text-sm flex items-center justify-center gap-2"
                             >
                                 {actionLoading === job.id ? <Loader2 className="animate-spin" size={16}/> : <Trash2 size={16}/>}
                                 Delete
@@ -277,7 +277,7 @@ export default function AdminDashboard() {
                                 <button 
                                     onClick={() => approveJob(job.id)}
                                     disabled={actionLoading === job.id}
-                                    className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-500/20 transition"
+                                    className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-bold text-sm flex items-center justify-center gap-2"
                                 >
                                     Approve
                                 </button>
@@ -285,7 +285,7 @@ export default function AdminDashboard() {
                                 <button 
                                     onClick={() => unapproveJob(job.id)}
                                     disabled={actionLoading === job.id}
-                                    className="px-6 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg font-bold text-sm transition"
+                                    className="px-6 py-2 border border-[#dddddd] text-[#555555] hover:bg-[#eef4fb] rounded-lg font-bold text-sm"
                                 >
                                     Hide (Unapprove)
                                 </button>

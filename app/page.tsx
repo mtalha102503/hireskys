@@ -101,24 +101,17 @@ if (pageRaw > 0) {
 // 🧱 Homepage skeleton — white page + spinner ki jagah, taake loading me bhi page jaisa lage
 export function HomePageSkeleton() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] animate-pulse">
-      {/* Navbar placeholder */}
-      <div className="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" />
-      {/* Hero/search placeholder */}
-      <div className="max-w-5xl mx-auto px-4 pt-10">
-        <div className="h-8 w-2/3 mx-auto bg-slate-200 dark:bg-slate-800 rounded-lg" />
-        <div className="h-4 w-1/2 mx-auto mt-3 bg-slate-200 dark:bg-slate-800 rounded" />
-        <div className="h-14 mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl" />
-        {/* Job card skeletons */}
-        <div className="mt-8 space-y-4">
+    <div className="bg-white">
+      <div className="hs-wrap pt-10">
+        <div className="h-8 w-2/3 mx-auto bg-slate-100" />
+        <div className="h-4 w-1/2 mx-auto mt-3 bg-slate-100" />
+        <div className="h-10 mt-6 border border-slate-200" />
+        <div className="mt-8 space-y-6">
           {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-28 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
-              <div className="h-5 w-1/3 bg-slate-200 dark:bg-slate-800 rounded" />
-              <div className="h-4 w-1/4 mt-2 bg-slate-200 dark:bg-slate-800 rounded" />
-              <div className="flex gap-2 mt-3">
-                <div className="h-6 w-16 bg-slate-200 dark:bg-slate-800 rounded-full" />
-                <div className="h-6 w-20 bg-slate-200 dark:bg-slate-800 rounded-full" />
-              </div>
+            <div key={i}>
+              <div className="h-5 w-1/3 bg-slate-100" />
+              <div className="h-4 w-1/4 mt-2 bg-slate-100" />
+              <div className="h-4 w-2/3 mt-2 bg-slate-100" />
             </div>
           ))}
         </div>
@@ -146,6 +139,8 @@ export async function fetchJobFeed(pageParam: number, categoryRaw: string) {
           filter_by: filters.join(' && '),
           sort_by: 'featured_until:desc,date_posted_ts:desc',
           per_page: LIMIT,
+          // Typesense trim: sirf job-row fields (HomePageClient JOB_FIELDS se sync rakho)
+          include_fields: 'id,title,source,company,location,category,job_type,salary_range,date_posted,featured_until,tags,platform',
           page: pageParam + 1, // Typesense 1-indexed
       });
 

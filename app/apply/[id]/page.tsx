@@ -140,7 +140,7 @@ export default function ApplyPage() {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-[60vh]">
-        <Loader2 className="animate-spin text-indigo-600 w-10 h-10" />
+        <Loader2 className="animate-spin text-[#0000cc] w-10 h-10" />
       </div>
     );
   }
@@ -149,11 +149,11 @@ export default function ApplyPage() {
 
   if (success) {
     return (
-      <div className="max-w-2xl mx-auto mt-20 text-center space-y-4 animate-in fade-in zoom-in duration-500">
-        <div className="flex justify-center"><CheckCircle2 size={80} className="text-emerald-500" /></div>
-        <h1 className="text-4xl font-black text-slate-900 dark:text-white">Application Sent!</h1>
-        <p className="text-slate-500 dark:text-slate-400">Your application has been delivered to the employer's HireSkys ATS.</p>
-        <Link href="/history" className="inline-block mt-4 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all">
+      <div className="max-w-2xl mx-auto mt-20 text-center space-y-4 animate-in fade-in zoom-in">
+        <div className="flex justify-center"><CheckCircle2 size={80} className="text-[#008000]" /></div>
+        <h1 className="hs-h1">Application Sent!</h1>
+        <p className="text-[#555555]">Your application has been delivered to the employer's HireSkys ATS.</p>
+        <Link href="/history" className="hs-btn-green mt-4">
           View Application History
         </Link>
       </div>
@@ -161,15 +161,15 @@ export default function ApplyPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 font-sans animate-in fade-in duration-500">
+    <div className="max-w-3xl mx-auto px-4 py-12 font-sans animate-in fade-in">
       
       {/* 📌 Header: Job Info */}
       <div className="mb-8">
-        <Link href={`/jobs/${job.id}`} className="text-sm font-bold text-indigo-600 hover:underline mb-2 inline-block">&larr; Back to Job</Link>
-        <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+        <Link href={`/jobs/${job.id}`} className="text-sm font-bold text-[#0000cc] hover:underline mb-2 inline-block">&larr; Back to Job</Link>
+        <h1 className="hs-h1">
           Apply for {job.title}
         </h1>
-        <div className="flex items-center gap-4 mt-3 text-sm font-medium text-slate-500">
+        <div className="flex items-center gap-4 mt-3 text-sm font-medium text-[#555555]">
           <span className="flex items-center gap-1"><Briefcase size={16} /> {job.company_name || 'Company'}</span>
           <span className="flex items-center gap-1"><MapPin size={16} /> {job.location}</span>
         </div>
@@ -177,11 +177,11 @@ export default function ApplyPage() {
 
       {/* ⚠️ TUMHARA MASTER IDEA: Country Mismatch Warning */}
       {countryMismatch && (
-        <div className="mb-8 p-4 bg-orange-50 dark:bg-orange-500/10 border-l-4 border-orange-500 rounded-r-xl flex items-start gap-3">
-          <AlertTriangle className="text-orange-500 shrink-0 mt-0.5" size={20} />
+        <div className="mb-8 p-4 bg-[#eef4fb] border-l-4 border-orange-500 rounded-r-xl flex items-start gap-3">
+          <AlertTriangle className="text-[#333333] shrink-0 mt-0.5" size={20} />
           <div>
-            <h3 className="font-bold text-orange-800 dark:text-orange-400">Location Mismatch Detected</h3>
-            <p className="text-sm text-orange-700 dark:text-orange-300 mt-1">
+            <h3 className="font-bold text-black">Location Mismatch Detected</h3>
+            <p className="text-sm text-[#333333] mt-1">
               This job requires candidates from <strong>{job.location}</strong>, but your profile indicates you are located elsewhere. You can still apply, but the employer may prioritize local candidates.
             </p>
           </div>
@@ -189,20 +189,20 @@ export default function ApplyPage() {
       )}
 
       {/* 📌 Application Form */}
-      <div className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 shadow-sm">
+      <div className="bg-white border border-[#dddddd] rounded p-6 md:p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Resume URL (Google Drive / Dropbox link for now, UI simple rakhne k liye) */}
             <div>
-              <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
-                <LinkIcon size={16} className="text-indigo-500" /> Resume / CV Link
+              <label className="block text-sm font-bold text-[#333333] mb-2 flex items-center gap-2">
+                <LinkIcon size={16} className="text-[#0000cc]" /> Resume / CV Link
               </label>
               <input 
                 type="url" 
                 required
                 placeholder="Google Drive, Dropbox, or Notion link..." 
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 dark:text-white transition-colors"
+                className="hs-input w-full"
                 value={formData.resumeUrl}
                 onChange={(e) => setFormData({...formData, resumeUrl: e.target.value})}
               />
@@ -210,14 +210,14 @@ export default function ApplyPage() {
 
             {/* Timezone */}
             <div>
-              <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
-                <Clock size={16} className="text-indigo-500" /> Your Timezone
+              <label className="block text-sm font-bold text-[#333333] mb-2 flex items-center gap-2">
+                <Clock size={16} className="text-[#0000cc]" /> Your Timezone
               </label>
               <input 
                 type="text" 
                 required
                 placeholder="e.g. GMT+5 (Pakistan)" 
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 dark:text-white transition-colors"
+                className="hs-input w-full"
                 value={formData.timezone}
                 onChange={(e) => setFormData({...formData, timezone: e.target.value})}
               />
@@ -226,11 +226,11 @@ export default function ApplyPage() {
 
           {/* Portfolio/GitHub Link */}
           <div>
-            <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Portfolio / GitHub Link (Optional)</label>
+            <label className="block text-sm font-bold text-[#333333] mb-2">Portfolio / GitHub Link (Optional)</label>
             <input 
               type="url" 
               placeholder="https://github.com/yourusername" 
-              className="w-full px-4 py-3 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 dark:text-white transition-colors"
+              className="hs-input w-full"
               value={formData.portfolioLink}
               onChange={(e) => setFormData({...formData, portfolioLink: e.target.value})}
             />
@@ -238,12 +238,12 @@ export default function ApplyPage() {
 
           {/* Cover Letter */}
           <div>
-            <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Cover Letter / Note to Employer</label>
+            <label className="block text-sm font-bold text-[#333333] mb-2">Cover Letter / Note to Employer</label>
             <textarea 
               rows={5} 
               required
               placeholder="Tell the employer why you are a great fit for this remote role..." 
-              className="w-full px-4 py-3 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 dark:text-white transition-colors resize-none"
+              className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black resize-none"
               value={formData.coverLetter}
               onChange={(e) => setFormData({...formData, coverLetter: e.target.value})}
             ></textarea>
@@ -252,7 +252,7 @@ export default function ApplyPage() {
           <button 
             type="submit" 
             disabled={submitting}
-            className="w-full flex justify-center items-center gap-2 px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-500/30 text-lg"
+            className="hs-btn-green w-full flex justify-center items-center gap-2 disabled:bg-[#cccccc]"
           >
             {submitting ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} />}
             {submitting ? 'Submitting...' : 'Submit Application'}

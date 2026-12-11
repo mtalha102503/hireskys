@@ -160,18 +160,18 @@ export default function HistoryPage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] transition-colors duration-300 font-sans">
+    <div className="min-h-screen bg-white font-sans">
       <Navbar />
 
-      <div className="container mx-auto px-4 pt-8 pb-12 max-w-5xl">
+      <div className="pt-8 pb-12 hs-wrap">
         
         {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-10">
             <div>
-                <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+                <h1 className="hs-h1 mb-2">
                     Application History
                 </h1>
-                <p className="text-slate-500 dark:text-slate-400 font-medium">
+                <p className="text-[#555555] font-medium">
                     Manage your job applications history.
                 </p>
             </div>
@@ -179,13 +179,13 @@ export default function HistoryPage() {
             {!loading && history.length > 0 && (
                 <div className="flex items-center gap-3">
                     {/* Stats Card */}
-                    <div className="bg-white dark:bg-[#151B2B] border border-slate-200 dark:border-slate-800 px-5 py-3 rounded-2xl flex items-center gap-4 shadow-sm">
-                        <div className="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg text-indigo-600">
+                    <div className="bg-white border border-[#dddddd] px-5 py-3 rounded flex items-center gap-4">
+                        <div className="p-2 bg-[#eef4fb] rounded-lg text-[#0000cc]">
                             <TrendingUp size={20} />
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Applied</p>
-                            <p className="text-2xl font-black text-slate-900 dark:text-white leading-none">{history.length}</p>
+                            <p className="text-xs font-bold text-[#777777] uppercase tracking-wider">Total Applied</p>
+                            <p className="text-2xl font-bold text-black leading-none">{history.length}</p>
                         </div>
                     </div>
 
@@ -193,31 +193,31 @@ export default function HistoryPage() {
                     <div className="relative" ref={menuRef}>
                         <button 
                             onClick={() => setShowMenu(!showMenu)}
-                            className={`p-3.5 rounded-2xl border transition-all ${showMenu 
-                                ? 'bg-indigo-50 dark:bg-indigo-900/30 border-indigo-200 dark:border-indigo-700 text-indigo-600' 
-                                : 'bg-white dark:bg-[#151B2B] border-slate-200 dark:border-slate-800 text-slate-500 hover:border-indigo-300 dark:hover:border-indigo-700'}`}
+                            className={`p-3.5 rounded border${showMenu 
+                                ? 'bg-[#eef4fb] border-[#999999] text-[#0000cc]' 
+                                : 'bg-white border-[#dddddd] text-[#555555]'}`}
                         >
                             <Settings size={22} className={showMenu ? 'animate-spin-slow' : ''} />
                         </button>
 
                         {/* Dropdown Content */}
                         {showMenu && (
-                            <div className="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-[#1E2536] border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2">
-                                <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-700/50 bg-slate-50 dark:bg-slate-800/50">
-                                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Manage History</p>
+                            <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-[#dddddd] rounded z-50 overflow-hidden animate-in fade-in slide-in-from-top-2">
+                                <div className="px-4 py-3 border-b border-[#dddddd] bg-white">
+                                    <p className="text-xs font-bold text-[#555555] uppercase tracking-wider">Manage History</p>
                                 </div>
                                 <div className="p-1">
-                                    <button onClick={() => handleBulkDelete('24h')} className="w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-xl transition-colors">
-                                        <Clock size={16} className="text-indigo-500" /> Delete last 24 hours
+                                    <button onClick={() => handleBulkDelete('24h')} className="w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-[#555555] hover:bg-[#eef4fb] rounded">
+                                        <Clock size={16} className="text-[#0000cc]" /> Delete last 24 hours
                                     </button>
-                                    <button onClick={() => handleBulkDelete('7d')} className="w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-xl transition-colors">
-                                        <Calendar size={16} className="text-indigo-500" /> Delete last 7 days
+                                    <button onClick={() => handleBulkDelete('7d')} className="w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-[#555555] hover:bg-[#eef4fb] rounded">
+                                        <Calendar size={16} className="text-[#0000cc]" /> Delete last 7 days
                                     </button>
-                                    <button onClick={() => handleBulkDelete('30d')} className="w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 rounded-xl transition-colors">
-                                        <History size={16} className="text-indigo-500" /> Delete last 30 days
+                                    <button onClick={() => handleBulkDelete('30d')} className="w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-[#555555] hover:bg-[#eef4fb] rounded">
+                                        <History size={16} className="text-[#0000cc]" /> Delete last 30 days
                                     </button>
-                                    <div className="h-px bg-slate-100 dark:bg-slate-700/50 my-1 mx-2"></div>
-                                    <button onClick={() => handleBulkDelete('all')} className="w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl transition-colors">
+                                    <div className="h-px bg-white my-1 mx-2"></div>
+                                    <button onClick={() => handleBulkDelete('all')} className="w-full text-left flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-red-600 hover:bg-red-50 rounded">
                                         <Trash2 size={16} /> Clear All History
                                     </button>
                                 </div>
@@ -231,13 +231,13 @@ export default function HistoryPage() {
         {/* Search Bar */}
         {!loading && history.length > 0 && (
             <div className="relative mb-8">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={20} />
                 <input 
                     type="text" 
                     placeholder="Search history..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-white dark:bg-[#151B2B] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-2xl pl-12 pr-4 py-4 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all shadow-sm"
+                    className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full pr-4"
                 />
             </div>
         )}
@@ -245,20 +245,20 @@ export default function HistoryPage() {
         {/* Loading State */}
         {loading && (
           <div className="flex flex-col items-center justify-center py-32">
-            <Loader2 className="animate-spin text-indigo-600 mb-4" size={48} />
-            <p className="text-slate-500 font-medium animate-pulse">Fetching your records...</p>
+            <Loader2 className="animate-spin text-[#0000cc] mb-4" size={48} />
+            <p className="text-[#555555] font-medium animate-pulse">Fetching your records...</p>
           </div>
         )}
 
         {/* Empty State */}
         {!loading && history.length === 0 && (
-          <div className="bg-white dark:bg-[#151B2B] border border-slate-200 dark:border-slate-800 rounded-3xl p-16 text-center shadow-sm">
-            <div className="w-24 h-24 bg-slate-50 dark:bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-6">
-              <History size={48} className="text-slate-300 dark:text-slate-600" />
+          <div className="bg-white border border-[#dddddd] rounded p-16 text-center">
+            <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-6">
+              <History size={48} className="text-[#777777]" />
             </div>
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">No applications yet</h2>
+            <h2 className="text-xl font-bold text-black mb-3">No applications yet</h2>
             <Link href="/">
-              <button className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-8 rounded-xl transition-all shadow-lg hover:-translate-y-1">
+              <button className="hs-btn-green">
                 Explore Jobs
               </button>
             </Link>
@@ -270,13 +270,13 @@ export default function HistoryPage() {
           {filteredHistory.map((item) => (
             <div 
               key={item.id} 
-              className="group bg-white dark:bg-[#151B2B] border border-slate-200 dark:border-slate-800 p-5 rounded-2xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-all hover:shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6"
+              className="group bg-white border border-[#dddddd] p-5 rounded flex flex-col md:flex-row md:items-center justify-between gap-6"
             >
               <div className="flex items-start gap-4 flex-1">
                 {/* Logo Section */}
                 <div className="shrink-0">
                     {item.logo_url ? (
-                        <div className="w-12 h-12 rounded-xl bg-white border border-slate-100 dark:border-slate-700 p-1 flex items-center justify-center shadow-sm">
+                        <div className="w-12 h-12 rounded bg-white border border-[#dddddd] p-1 flex items-center justify-center">
                             <img 
                                 src={item.logo_url} 
                                 alt={item.company_name} 
@@ -284,23 +284,23 @@ export default function HistoryPage() {
                             />
                         </div>
                     ) : (
-                        <div className={`w-12 h-12 ${getLogoColor(item.company_name)} rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-sm`}>
+                        <div className={`w-12 h-12${getLogoColor(item.company_name)}rounded flex items-center justify-center text-black font-bold text-xl`}>
                             {item.company_name ? item.company_name.charAt(0).toUpperCase() : "C"}
                         </div>
                     )}
                 </div>
 
                 <div className="min-w-0">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 transition-colors line-clamp-1">
+                  <h3 className="font-bold text-black">
                     {item.job_title}
                   </h3>
                   
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-1.5 text-sm font-medium text-slate-500 dark:text-slate-400">
-                    <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
-                        <Building2 size={14} className="text-indigo-500" />
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-1.5 text-sm font-medium text-[#555555]">
+                    <span className="flex items-center gap-1.5 text-[#333333]">
+                        <Building2 size={14} className="text-[#0000cc]" />
                         {item.company_name || "Unknown Company"}
                     </span>
-                    <span className="hidden md:inline text-slate-300 dark:text-slate-700">•</span>
+                    <span className="hidden md:inline text-[#777777]">•</span>
                     <span className="flex items-center gap-1.5">
                         <Calendar size={14} />
                         {new Date(item.applied_at).toLocaleDateString()}
@@ -310,19 +310,19 @@ export default function HistoryPage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-between md:justify-end gap-3 border-t md:border-t-0 border-slate-100 dark:border-slate-800 pt-4 md:pt-0 w-full md:w-auto">
+              <div className="flex items-center justify-between md:justify-end gap-3 border-t md:border-t-0 border-[#dddddd] pt-4 md:pt-0 w-full md:w-auto">
                 <div className="flex flex-col items-end mr-2 md:mr-4">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400 px-2 py-1 rounded-md uppercase tracking-wide">
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#008000] bg-[#eef4fb] px-2 py-1 rounded-md uppercase tracking-wide">
                         <CheckCircle2 size={12} /> Applied
                     </span>
-                    <span className="text-xs text-slate-400 mt-1 flex items-center gap-1">
+                    <span className="text-xs text-[#777777] mt-1 flex items-center gap-1">
                         <Clock size={10} /> {getRelativeTime(item.applied_at)}
                     </span>
                 </div>
 
                 {/* View Button */}
                 <Link href={`/jobs/${item.job_id}`}>
-                  <button className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-200 font-semibold py-2.5 px-4 rounded-xl transition-all border border-slate-200 dark:border-slate-700 hover:border-indigo-600">
+                  <button className="flex items-center gap-2 bg-white hover:bg-[#4cae4c] hover:text-white text-[#333333] font-semibold py-2.5 px-4 rounded border border-[#dddddd]">
                     <ExternalLink size={16} />
                   </button>
                 </Link>
@@ -330,7 +330,7 @@ export default function HistoryPage() {
                 {/* DELETE BUTTON */}
                 <button 
                   onClick={() => handleDelete(item.id)}
-                  className="flex items-center justify-center p-2.5 bg-red-50 dark:bg-red-900/10 hover:bg-red-500 hover:text-white text-red-500 dark:text-red-400 rounded-xl transition-all border border-red-100 dark:border-red-800 hover:border-red-500"
+                  className="flex items-center justify-center p-2.5 bg-[#eef4fb] hover:bg-red-500 hover:text-white text-red-500 rounded border border-red-100 hover:border-red-500"
                   title="Delete Application"
                 >
                     <Trash2 size={18} />

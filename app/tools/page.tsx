@@ -148,13 +148,13 @@ export default async function ToolsDirectory({
 
       <Navbar />
 
-      <div className="min-h-screen bg-[#f8f9fc] dark:bg-[#0b0f19] text-gray-900 dark:text-gray-100 py-16 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-white text-black py-16 px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
-        <div className="max-w-7xl mx-auto mb-12 text-center md:text-left">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-[#4F46E5] dark:text-[#6366f1] mb-4">
+        <div className="hs-wrap mb-12 text-center md:text-left">
+          <h1 className="hs-h1 mb-4">
             {category ? `Best ${category} Tools for Remote Workers` : 'Perks & Tools for Remote Workers'}
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl">
+          <p className="text-lg text-[#555555] max-w-2xl">
             The best software, AI tools, and productivity apps curated
             specifically for remote developers, designers, and marketers.
           </p>
@@ -162,11 +162,11 @@ export default async function ToolsDirectory({
 
         {/* Error State */}
         {error && (
-          <div className="max-w-7xl mx-auto text-center py-20">
+          <div className="hs-wrap text-center py-20">
             <p className="text-lg font-semibold text-red-500">
               Something went wrong while loading tools.
             </p>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-[#555555] mt-2">
               Please refresh the page or try again shortly.
             </p>
           </div>
@@ -174,11 +174,11 @@ export default async function ToolsDirectory({
 
         {/* Empty State */}
         {!error && (!tools || tools.length === 0) && (
-          <div className="max-w-7xl mx-auto text-center py-20">
-            <p className="text-lg font-semibold text-gray-600 dark:text-gray-400">
+          <div className="hs-wrap text-center py-20">
+            <p className="text-lg font-semibold text-[#555555]">
               No tools available right now.
             </p>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-[#555555] mt-2">
               Check back soon — we're adding new tools regularly.
             </p>
           </div>

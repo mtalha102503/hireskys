@@ -12,15 +12,8 @@ import { CATEGORIES } from '@/lib/categories';
 import { countryMap, COUNTRIES } from '@/lib/country';
 
 import React from 'react';
-import { 
-  Search, Globe, Briefcase, ShieldCheck, 
-  Video, Code, PenTool, Layout, Layers, DollarSign,ArrowRight, Clock,
-  User as UserIcon, Smartphone, Cpu, Edit3, X, Zap, Facebook, Linkedin,
-  Heart, ChevronDown, Filter, Users, CheckCircle, Loader2, Sparkles, TrendingUp, ChevronUp, Check, MapPin, Eye, MessageCircle, Send, AlertTriangle
-} from 'lucide-react';
 import Link from 'next/link';
 import { User } from '@supabase/supabase-js';
-import Image from 'next/image';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 // 👇 File ke bilkul top pe, imports ke neeche add karo
 const safeStorage = {
@@ -53,38 +46,26 @@ const safeStorage = {
 };
   // Baqi states wese hi rahengi...
 const JOBS_PER_PAGE = 20;
+// Typesense trim: sirf wohi fields jo job rows render karte hain
+// (description/company_logo_url/brand_color/is_verified nahi mangwate).
+// app/page.tsx fetchJobFeed mein bhi yehi list hai — dono sync rakho.
+const JOB_FIELDS =
+  'id,title,source,company,location,category,job_type,salary_range,date_posted,featured_until,tags,platform';
 
-// --- PLATFORM ICONS ---
-const getPlatformIcon = (platform: string) => {
-  const p = platform || 'Web'; 
-  switch(p) {
-    case 'X': return <X size={14} className="text-sky-500" />;
-    case 'Facebook': return <Facebook size={14} className="text-blue-600" />;
-    case 'LinkedIn': return <Linkedin size={14} className="text-blue-700" />;
-    default: return <Globe size={14} className="text-slate-400" />;
-  }
-};
 
 type Job = {
   id: number;
   title: string;
   source: string;
-  link: string;
+  company?: string;
   category: string;
   date_posted: string;
-  is_verified: boolean;
-  approved: boolean;
-  active: boolean;
   tags?: string[];
   platform?: string;
   job_type?: string;
-  country?: string; 
   location?: string;
-  company_logo_url?: string;
   featured_until?: string;
-  brand_color?: string;
-  application_count?: number;
-  salary_range?: string; // 👈 NAYI LINE YAHAN ADD KARNI HAI
+  salary_range?: string;
 };
 
 
@@ -162,11 +143,8 @@ export default function Home({
   const searchParams = useSearchParams(); 
   const pathname = usePathname();       
 
-  const [showJobTypeDropdown, setShowJobTypeDropdown] = useState(false);
   const [forceExact, setForceExact] = useState(false);
   const [suggestedTerm, setSuggestedTerm] = useState('');
-  const [showDateDropdown, setShowDateDropdown] = useState(false);
-  const dropdownRef = useRef(null);
 
   // 🚀 👇 YAHAN MAGIC HAI: State ko seedha server ke data se initialize kiya
   const [jobs, setJobs] = useState<Job[]>(serverJobs);
@@ -177,7 +155,6 @@ export default function Home({
   const [isAuthChecking, setIsAuthChecking] = useState(true);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<any>(null);
-  const [countrySearch, setCountrySearch] = useState("");
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [searchType, setSearchType] = useState<'jobs' | 'talent'>('jobs');
   const [activeCategory, setActiveCategory] = useState(seoCategory || searchParams.get('category') || 'All');
@@ -186,24 +163,36 @@ export default function Home({
   const [isFallback, setIsFallback] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   // 🟢 VIP JADOO: Sort Dropdown State & Ref
-  const [showSortDropdown, setShowSortDropdown] = useState(false);
-  const sortDropdownRef = useRef(null);
   const [hasMore, setHasMore] = useState(true);
   const [savedJobIds, setSavedJobIds] = useState<number[]>([]);
   const [filterJobType, setFilterJobType] = useState(searchParams.get('type') || ''); 
   const [filterExperience, setFilterExperience] = useState(searchParams.get('experience') || '');
-  const [showExperienceDropdown, setShowExperienceDropdown] = useState(false);
   const [filterDate, setFilterDate] = useState('');
   const [sortOrder, setSortOrder] = useState<'new' | 'trending'>('new');
   const categoryEntries = Object.entries(CATEGORIES);
   const subTagsRef = useRef<HTMLDivElement>(null);
   const [filterCountry, setFilterCountry] = useState(seoLocation || searchParams.get('location') || '');
-  const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+  const [locText, setLocText] = useState('');
+  useEffect(() => { setLocText(filterCountry); }, [filterCountry]);
+  // Location input commit: sirf exact country / Worldwide / khaali par
+  // wahi navigation jo purana country dropdown karta tha (getLocationUrl).
+  const commitLocation = (value: string) => {
+      const v = value.trim();
+      if (v === filterCountry) return;
+      if (v === '') {
+          setFilterCountry('');
+          router.push(getLocationUrl(''), { scroll: false });
+      } else if (v === 'Worldwide' || COUNTRIES.some((c) => c.name === v)) {
+          setFilterCountry(v);
+          trackActivity('filter', { filter_type: 'location', filter_value: v });
+          router.push(getLocationUrl(v), { scroll: false });
+      } else {
+          setLocText(filterCountry);
+      }
+  };
    const hyrizonUrl = searchQuery.trim() 
     ? `/hyrizon?q=${encodeURIComponent(searchQuery)}` 
     : '/hyrizon';
-  // 🏢 COMPANY LOGOS STATE
-  const [companyLogos, setCompanyLogos] = useState<Record<string, string>>({});
 // 🟢 NAYA: Seen aur Applied Jobs ke states
 const pageParam = searchParams.get('page') || '0';
   const [seenJobs, setSeenJobs] = useState<number[]>([]);
@@ -430,23 +419,6 @@ useEffect(() => {
     setAppliedJobs(safeStorage.get<number[]>('appliedJobs', []));
 }, []);
 
-  useEffect(() => {
-    function handleClickOutside(event: any) {
-      if (dropdownRef.current && !(dropdownRef.current as any).contains(event.target)) {
-        setShowJobTypeDropdown(false);
-        setShowDateDropdown(false);
-        setShowCountryDropdown(false);
-        setShowExperienceDropdown(false);
-      }
-      // 👇 Sort Dropdown ko bhi bahar click hone par band karo
-      if (sortDropdownRef.current && !(sortDropdownRef.current as any).contains(event.target)) {
-        setShowSortDropdown(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   useEffect(() => {
     // 🧠 Profile Fetcher: Smart Redirect ke sath
@@ -532,6 +504,7 @@ useEffect(() => {
         query_by: 'title',
         filter_by: 'approved:=true && active:=true',
         per_page: 1, // sirf count chahiye, docs nahi
+        include_fields: 'id',
       });
       
       const count = results.found || 0;
@@ -805,6 +778,7 @@ console.log("🔍 FETCHING FROM:", "TYPESENSE", { filters, searchQuery });
                 ? 'application_count:desc,date_posted_ts:desc'
                 : 'featured_until:desc,date_posted_ts:desc',
             per_page: JOBS_PER_PAGE,
+            include_fields: JOB_FIELDS,
             page: pageNumber + 1, // Typesense 1-indexed hota hai
             num_typos: (forceExact || isExact) ? 0 : 2,
         });
@@ -818,7 +792,7 @@ console.log("🔍 FETCHING FROM:", "TYPESENSE", { filters, searchQuery });
             setIsFallback(true);
             const fb: any = await typesenseSearchClient.collections('jobs').documents().search({
                 q: '*', query_by: 'title', filter_by: 'approved:=true && active:=true',
-                sort_by: 'date_posted_ts:desc', per_page: JOBS_PER_PAGE, page: 1,
+                sort_by: 'date_posted_ts:desc', per_page: JOBS_PER_PAGE, page: 1, include_fields: JOB_FIELDS,
             });
             setJobs(fb.hits?.map((h: any) => h.document) || []);
         } else {
@@ -876,1332 +850,521 @@ const completedSteps = calculateProgress();
 const totalSteps = 4;
 const progressPercentage = (completedSteps / totalSteps) * 100;
   
- // --- 🧠 START: MASTER TITLE ENGINE ---
+ // --- MASTER TITLE ENGINE (plain text, same H1 wording) ---
   const hasCategory = activeCategory && activeCategory !== 'All';
   const hasTag = !!activeSubTag;
   const hasLocation = !!filterCountry;
   const hasSearch = searchQuery && searchQuery.trim().length > 0;
   const hasFilters = hasCategory || hasTag || hasLocation || hasSearch;
 
-  // 🚀 FIX: Aapka apna original gradient color!
-  // Ye blue aur dark dono par chamkega ✨
-  const highlight = "text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300";
-
   const DynamicTitle = () => {
-      const locData = getSmartLocationUI(filterCountry);
-      const topMatch = locData.matched && locData.matched.length > 0 ? locData.matched[0] : null;
       const keyword = searchQuery.trim() || activeSubTag || (hasCategory ? activeCategory : null);
-
       return (
-          // 👇 FIX: "justify-center" ko "justify-start" se replace kar diya aur gap-y-2 kar diya taake line break pyara lagay
-          <span className="inline-flex flex-wrap items-center justify-start gap-x-3 gap-y-2 lg:gap-y-3">
-              <span>Remote</span>
-              
-              {keyword && (
-                  <span className={highlight}>
-                      {keyword.replace(/\b\w/g, (char) => char.toUpperCase())}
-                  </span>
-              )}
-              
-              <span>Jobs</span>
-              
+          <>
+              Remote
+              {keyword && <> {keyword.replace(/\b\w/g, (char) => char.toUpperCase())}</>}
+              {' '}Jobs
               {hasLocation && (
                   <>
-                      {filterCountry !== 'Worldwide' && (
-                          <span>in</span>
-                      )}
-                      
-                      <span className={highlight}>{filterCountry}</span>
-                      
-                      {filterCountry === 'Worldwide' ? (
-                          <span className="text-4xl md:text-5xl ml-1 md:ml-2">🌍</span>
-                      ) : topMatch && topMatch.code && (
-                          <img 
-                              src={`https://flagcdn.com/w80/${topMatch.code.toLowerCase()}.png`} 
-                              alt={topMatch.name} 
-                              className="w-10 md:w-14 h-auto rounded-md shadow-sm ml-1 md:ml-2 object-cover border border-slate-200 dark:border-slate-700"
-                          />
-                      )}
+                      {filterCountry !== 'Worldwide' && <> in</>}
+                      {' '}{filterCountry}
                   </>
               )}
-          </span>
+          </>
       );
   };
 
-  // 1. FOR LOGGED-OUT USER
-  // 1. FOR LOGGED-OUT USER
   const loggedOutTitle = hasFilters ? <DynamicTitle /> : (
-      <>
-          Find High-Paying <br className="hidden md:block" />
-          Remote Work
-      </>
+      <>Find High-Paying Remote Work</>
   );
 
-  // 2. FOR LOGGED-IN USER
   const loggedInTitle = hasFilters ? <DynamicTitle /> : (
-      <>
-          Welcome back, <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-pink-500 dark:from-indigo-400 dark:to-pink-400">{userProfile?.full_name?.split(' ')[0] || 'Creator'}!</span> 👋
-      </>
+      <>Welcome back, {userProfile?.full_name?.split(' ')[0] || 'Creator'}! 👋</>
   );
   // --- END: MASTER TITLE ENGINE ---
 
-  // --- 🧠 START: UI DESCRIPTION ENGINE ---
-  let uiDescription = (
-      <>
-          <span className="font-extrabold text-indigo-600 dark:text-indigo-400">HireSkys</span> is the elite job radar for <span className="text-slate-900 dark:text-white font-black decoration-indigo-500/30 underline decoration-4 underline-offset-4">Developers, Designers, & Marketers</span>.
-      </>
-  );
-
-  if (hasFilters) {
-      const roleText = activeSubTag || (activeCategory !== 'All' ? activeCategory : 'Remote');
-      const locText = filterCountry ? `in ${filterCountry}` : 'worldwide';
-      
-      uiDescription = (
-          <>
-              Browse the best verified <span className="text-slate-900 dark:text-white font-black">{roleText}</span> opportunities hiring <span className="text-slate-900 dark:text-white font-black">{locText}</span>.
-          </>
-      );
-  }
-
-  //HomePageClient.tsx (~Line 638) -> REPLACE Turn 7's block with this
-
-  // --- 🧠 MASTER DESCRIPTION ENGINE ---
+  // --- MASTER DESCRIPTION ENGINE (plain text, same wording) ---
   const roleText = activeSubTag || (activeCategory !== 'All' ? activeCategory : 'Remote');
-  const locText = filterCountry ? `in ${filterCountry}` : 'worldwide';
+  const locPhrase = filterCountry ? `in ${filterCountry}` : 'worldwide';
 
-  // 1. FOR LOGGED-OUT USER (Default marketing text)
   const loggedOutDescription = hasFilters ? (
-       <>Browse the best verified <span className="text-slate-900 dark:text-white font-black">{roleText}</span> opportunities hiring <span className="text-slate-900 dark:text-white font-black">{locText}</span>.</>
+       <>Browse the best verified <strong>{roleText}</strong> opportunities hiring <strong>{locPhrase}</strong>.</>
   ) : (
-      <>
-          <span className="font-extrabold text-indigo-600 dark:text-indigo-400">HireSkys</span> is the elite job radar for <span className="text-slate-900 dark:text-white font-black decoration-indigo-500/30 underline decoration-4 underline-offset-4">Developers, Designers, & Marketers</span>.
-      </>
+      <><strong>HireSkys</strong> is the elite job radar for <strong>Developers, Designers, &amp; Marketers</strong>.</>
   );
 
-  // 2. FOR LOGGED-IN USER (VVIP Contextual logic based on user profile)
-  // Check if user has skills added to profile
   const userHasSkills = userProfile?.skills?.length > 0;
   const topSkill = userHasSkills ? userProfile.skills[0] : 'Remote';
 
   const loggedInDescription = hasFilters ? (
-      <>Browse verified <span className="text-slate-900 dark:text-white font-black">{roleText}</span> opportunities hiring <span className="text-slate-900 dark:text-white font-black">{locText}</span>.</>
+      <>Browse verified <strong>{roleText}</strong> opportunities hiring <strong>{locPhrase}</strong>.</>
   ) : (
-      <>
-          Showing latest job opportunities related to your top skill <span className="text-slate-900 dark:text-white font-black">{topSkill}</span>.
-      </>
+      <>Showing latest job opportunities related to your top skill <strong>{topSkill}</strong>.</>
   );
 
 return (
-    <div className="min-h-screen font-sans text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-[#0B0F19] overflow-x-hidden">
+    <div className="bg-white text-black">
       <Navbar />
-      {/* 🌟 FLOATING VERTICAL FEEDBACK BUTTON */}
-      {/* 🌟 FLOATING VERTICAL FEEDBACK BUTTON */}
-      <button
-          onClick={() => {
-              window.dispatchEvent(new Event('open-feedback'));
-          }}
-          className="fixed right-0 top-1/2 -translate-y-1/2 z-[100] bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold text-xs md:text-sm py-5 px-2 md:px-2.5 rounded-l-xl shadow-[-4px_0_15px_rgba(0,0,0,0.2)] dark:shadow-[-4px_0_15px_rgba(255,255,255,0.2)] transition-all duration-300 hover:-translate-x-1 cursor-pointer flex items-center justify-center group"
-          style={{ writingMode: 'vertical-rl' }}
-      >
-          <span className="rotate-180 flex items-center gap-2 tracking-[0.2em] uppercase">
-              Feedback
-          </span>
-      </button>
-      {currentUser ? (
-        // 🚀 RESTORED & CLEAN LOGGED-IN DASHBOARD HEADER
-        <header className="relative pt-24 pb-8 md:pt-28 md:pb-12 px-4 text-center md:text-left bg-white dark:bg-[#0B0F19] overflow-visible">
-            
-            {/* Subtle Background Glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] md:w-[1000px] h-[300px] md:h-[500px] bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="max-w-5xl mx-auto relative z-10">
-                
-                {/* 🌟 1. AVATAR + WELCOME + STATS ROW */}
-                <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 mb-10 md:mb-12 w-full">
-                    
-                    {/* Left: Avatar & Text */}
-                    <div className="flex flex-col md:flex-row items-center md:items-start gap-5 md:gap-6 flex-1">
-                        {/* 🚀 AVATAR */}
-                        <div className="flex-shrink-0 relative">
-                            {userProfile?.avatar_url ? (
-                                <img 
-                                    src={userProfile.avatar_url} 
-                                    alt={`${userProfile.full_name || 'User'}'s profile`} 
-                                    className="w-20 h-20 md:w-24 md:h-24 rounded-3xl object-cover border-4 border-white dark:border-[#151b2d] shadow-xl shadow-indigo-500/10"
-                                />
-                            ) : (
-                                <img 
-                                    src={`https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(userProfile?.full_name || currentUser?.id || 'HireSkys')}&backgroundColor=e2e8f0`} 
-                                    alt="Default Avatar" 
-                                    className="w-20 h-20 md:w-24 md:h-24 rounded-3xl object-cover border-4 border-white dark:border-[#151b2d] shadow-xl shadow-indigo-500/10 bg-slate-100 dark:bg-slate-800"
-                                />
-                            )}
-                        </div>
-
-                        {/* 🚀 WELCOME TEXT */}
-<div className="flex-1 text-center md:text-left min-w-0">
-    <div className="inline-flex items-center gap-2 px-3 py-1 mb-2 md:mb-3 rounded-full bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 text-[10px] font-black uppercase tracking-widest border border-indigo-100/50 dark:border-indigo-800/50 shadow-sm">
-        <Sparkles size={14} className="text-indigo-500" /> User Dashboard
-    </div>
-    
-    {/* 👇 FIX: Font size kam kar diya (3xl/4xl) taake ek line me pyara lagay */}
-    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-black text-slate-900 dark:text-white capitalize leading-tight mb-1 md:mb-2 lg:whitespace-nowrap">
-        {loggedInTitle}
-    </h1>
-    
-    <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 font-medium">
-        {loggedInDescription}
-    </p>
-</div>
-                    </div>
-
-                    {/* 🚀 Right: SAVED & SKILLS BUTTONS (Restored & Clickable) */}
-                    <div className="flex items-center justify-center md:justify-end gap-3 md:gap-4 mt-2 md:mt-0 w-full md:w-auto">
-                        
-                        {/* 📌 SAVED CARD */}
-                        <Link href="/profile?tab=saved" className="group relative p-3 md:p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 min-w-[90px] md:min-w-[100px] flex flex-col justify-center items-center cursor-pointer transition-all hover:bg-indigo-600 hover:border-indigo-600 hover:-translate-y-1 active:scale-95 shadow-sm">
-                            <div className="text-2xl md:text-3xl font-black text-indigo-600 dark:text-indigo-400 group-hover:text-white leading-none mb-1 transition-colors">
-                                {savedJobIds.length}
-                            </div>
-                            <div className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 group-hover:text-indigo-100 tracking-widest transition-colors">
-                                Saved
-                            </div>
-                        </Link>
-
-                        {/* 📌 SKILLS CARD */}
-                        <Link href="/profile?tab=details" className="group relative p-3 md:p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 min-w-[90px] md:min-w-[100px] flex flex-col justify-center items-center cursor-pointer transition-all hover:bg-emerald-600 hover:border-emerald-600 hover:-translate-y-1 active:scale-95 shadow-sm">
-                            <div className="text-2xl md:text-3xl font-black text-emerald-600 dark:text-emerald-400 group-hover:text-white leading-none mb-1 transition-colors">
-                                {userProfile?.skills?.length || 0}
-                            </div>
-                            <div className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 group-hover:text-emerald-100 tracking-widest transition-colors">
-                                Skills
-                            </div>
-                        </Link>
-                    </div>
-
+      <div className="hs-wrap">
+        {currentUser ? (
+          <header className="pt-6 pb-2">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-start gap-4 min-w-0">
+                <img
+                  src={userProfile?.avatar_url || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(userProfile?.full_name || currentUser?.id || 'HireSkys')}&backgroundColor=e2e8f0`}
+                  alt={userProfile?.full_name ? `${userProfile.full_name}'s profile` : 'Default Avatar'}
+                  className="w-16 h-16 object-cover flex-shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="hs-meta text-xs font-bold uppercase">User Dashboard</div>
+                  <h1 className="hs-h1 capitalize">{loggedInTitle}</h1>
+                  <p className="mt-1">{loggedInDescription}</p>
                 </div>
-
-                <div className="max-w-5xl mx-auto w-full mt-10 space-y-8 relative z-40">
-                    {/* --- SEARCH BAR WITH HYRIZON AI --- */}
-              <form onSubmit={handleManualSearch} className="relative group flex items-center bg-white dark:bg-[#151b2d] p-1.5 md:p-2 rounded-full shadow-2xl shadow-indigo-500/10 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-all transform md:hover:scale-[1.01]">
-                  
-                  {/* Left Icon (Briefcase/Users) */}
-                  <div className="pl-3 pr-2 border-r border-slate-200 dark:border-slate-700 text-slate-400 flex items-center gap-2">
-                      {searchType === 'jobs' ? <Briefcase size={18} /> : <Users size={18} />}
-                      <span className="text-sm font-medium hidden sm:block capitalize">{searchType}</span>
-                  </div>
-
-                  {/* Input Field */}
-                  <input 
-                      type="text" 
-                      placeholder={searchType === 'jobs' ? "Search roles (e.g. React Developer)..." : "Search talent..."} 
-                      className="flex-1 h-10 md:h-12 pl-3 pr-2 bg-transparent outline-none text-base md:text-lg text-slate-800 dark:text-white placeholder:text-slate-400 min-w-0"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-
-                  {/* --- 🔥 NEW: HYRIZON AI BUTTON (Google Style) --- */}
-                  {/* --- ✨ HYRIZON AI BUTTON (With Blue Loading Bar Fix) ✨ --- */}
-
-                  {/* Mobile Only AI Button (Small Icon) */}
-                  <button 
-                    type="button"
-                    aria-label="Use AI Search"
-                    onClick={handleAISearch}
-                    className="sm:hidden mr-2 p-2 text-violet-500 bg-violet-50 dark:bg-violet-900/20 rounded-full"
-                  >
-                    <Sparkles size={18} />
-                  </button>
-
-                  {/* Main Search Button */}
-                  <button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white p-2.5 md:px-8 md:py-3 rounded-full font-bold transition flex items-center gap-2 shadow-lg shadow-indigo-500/20 flex-shrink-0">
-                      <Search size={18} className="md:w-5 md:h-5" />
-                      <span className="hidden md:inline">Search</span>
-                  </button>
-              </form>
-
-                    <div ref={dropdownRef} className="mt-6 md:mt-8 relative z-50">
-                        <div className="grid grid-cols-2 md:flex md:justify-center md:items-center gap-3">
-                            
-                            {/* CUSTOM FILTER 1: Job Type */}
-                            <div className="relative w-full md:w-auto md:min-w-[200px]">
-                                {/* Trigger Button */}
-                                <button 
-                                    onClick={() => { setShowJobTypeDropdown(!showJobTypeDropdown); setShowDateDropdown(false); setShowCountryDropdown(false); }}
-                                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-sm font-bold shadow-sm transition-all ${
-                                        showJobTypeDropdown 
-                                        ? 'bg-white dark:bg-[#151b2d] border-indigo-500 ring-2 ring-indigo-500/20' 
-                                        : 'bg-white dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 hover:border-indigo-300'
-                                    }`}
-                                >
-                                    <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                                        <Briefcase size={16} className="text-indigo-500 flex-shrink-0" />
-                                        <span className="truncate">{filterJobType || "Job Type"}</span>
-                                    </div>
-                                    <ChevronDown size={14} className={`text-slate-400 flex-shrink-0 transition-transform duration-300 ${showJobTypeDropdown ? 'rotate-180 text-indigo-500' : ''}`} strokeWidth={3} />
-                                </button>
-
-                                {/* Animated Dropdown Menu */}
-                                <>
-                                    {showJobTypeDropdown && (
-                                        <div
-                                            className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[200px]"
-                                        >
-                                            {["Full-time", "Contract","Internship","Freelance", "Part-time"].map((type) => (
-    <button
-        key={type}
-        onClick={() => { setFilterJobType(type); setShowJobTypeDropdown(false); updateURLParams('type', type); }} // 🚀 ADDED
-        className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg transition-colors flex items-center justify-between group"
-    >
-        {type}
-        {filterJobType === type && <Check size={14} className="text-indigo-500" />}
-    </button>
-))}
-{filterJobType && (
-     <button
-     onClick={() => { setFilterJobType(""); setShowJobTypeDropdown(false); updateURLParams('type', ''); }} // 🚀 ADDED
-     className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1"
- >
-     Clear Filter
- </button>
-)}
-                                        </div>
-                                    )}
-                                </>
-                            </div>
-
-                           {/* CUSTOM FILTER 2: Date Posted */}
-                           <div className="relative w-full md:w-auto md:min-w-[200px]">
-                                {/* Trigger Button */}
-                                <button 
-                                    onClick={() => { setShowDateDropdown(!showDateDropdown); setShowJobTypeDropdown(false); setShowCountryDropdown(false); }}
-                                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-sm font-bold shadow-sm transition-all ${
-                                        showDateDropdown 
-                                        ? 'bg-white dark:bg-[#151b2d] border-pink-500 ring-2 ring-pink-500/20' 
-                                        : 'bg-white dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 hover:border-pink-300'
-                                    }`}
-                                >
-                                    <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                                        <Clock size={16} className="text-pink-500 flex-shrink-0" />
-                                        <span className="truncate">{filterDate === "24h" ? "Last 24 Hours" : filterDate === "7d" ? "Last 7 Days" : filterDate === "30d" ? "Last Month" : "Date Posted"}</span>
-                                    </div>
-                                    <ChevronDown size={14} className={`text-slate-400 flex-shrink-0 transition-transform duration-300 ${showDateDropdown ? 'rotate-180 text-pink-500' : ''}`} strokeWidth={3} />
-                                </button>
-
-                                {/* Animated Dropdown Menu */}
-                                <>
-                                    {showDateDropdown && (
-                                        <div
-                                            className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[200px]"
-                                        >
-                                            {[
-                                                { val: "24h", label: "Last 24 Hours" },
-                                                { val: "7d", label: "Last 7 Days" },
-                                                { val: "30d", label: "Last Month" }
-                                            ].map((opt) => (
-                                                <button
-                                                    key={opt.val}
-                                                    onClick={() => { setFilterDate(opt.val); fetchJobs(); setShowDateDropdown(false); updateURLParams('date', opt.val); }} // 🚀 ADDED updateURLParams
-                                                    className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-pink-900/30 hover:text-pink-600 dark:hover:text-pink-400 rounded-lg transition-colors flex items-center justify-between"
-                                                >
-                                                    {opt.label}
-                                                    {filterDate === opt.val && <Check size={14} className="text-pink-500" />}
-                                                </button>
-                                            ))}
-                                             {filterDate && (
-                                                 <button
-                                                 onClick={() => { setFilterDate(""); setShowDateDropdown(false); updateURLParams('date', ''); }} // 🚀 ADDED updateURLParams
-                                                 className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1"
-                                             >
-                                                 Clear Filter
-                                             </button>
-                                            )}
-                                        </div>
-                                    )}
-                                </>
-                            </div>
-
-                            {/* CUSTOM FILTER 3: Location / Country (MOVED HERE & UPDATED WITH SEARCH) */}
-                            <div className="relative w-full md:w-auto md:min-w-[220px]">
-                                {/* Trigger Button */}
-                                <button 
-                                    onClick={() => { setShowCountryDropdown(!showCountryDropdown); setShowJobTypeDropdown(false); setShowDateDropdown(false); }}
-                                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-sm font-bold shadow-sm transition-all ${
-                                        showCountryDropdown 
-                                        ? 'bg-white dark:bg-[#151b2d] border-emerald-500 ring-2 ring-emerald-500/20' 
-                                        : 'bg-white dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 hover:border-emerald-300'
-                                    }`}
-                                >
-                                    <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 max-w-[85%]">
-                                        <MapPin size={16} className="text-emerald-500 flex-shrink-0" />
-                                        <span className="truncate block">
-                                            {filterCountry ? filterCountry : "Country"}
-                                        </span>
-                                    </div>
-                                    <ChevronDown size={14} className={`text-slate-400 flex-shrink-0 transition-transform duration-300 ${showCountryDropdown ? 'rotate-180 text-emerald-500' : ''}`} strokeWidth={3} />
-                                </button>
-
-                                <>
-                                    {showCountryDropdown && (
-                                        <div
-                                            className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl z-50 overflow-hidden min-w-[220px]"
-                                        >
-                                            {/* 🔍 SEARCH INPUT ADDED HERE */}
-                                            <div className="p-2 border-b border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/20">
-                                                <div className="relative">
-                                                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
-                                                    <input 
-                                                        type="text" 
-                                                        placeholder="Search country..." 
-                                                        value={countrySearch}
-                                                        onChange={(e) => setCountrySearch(e.target.value)}
-                                                        onClick={(e) => e.stopPropagation()} 
-                                                        autoFocus
-                                                        className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-[#151b2d] border border-slate-200 dark:border-slate-600 rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 transition-all text-slate-700 dark:text-slate-200 placeholder:text-slate-400"
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            {/* Scrollable Area */}
-    <div className="max-h-[250px] overflow-y-auto custom-scrollbar p-1">
-        {COUNTRIES.filter(c => (c.name || "").toLowerCase().includes((countrySearch || "").toLowerCase())).length > 0 ? (
-            COUNTRIES.filter(c => (c.name || "").toLowerCase().includes((countrySearch || "").toLowerCase())).map((country) => (
-                <Link
-                    key={country.name}
-                    href={getLocationUrl(country.name)}
-                    scroll={false}
-                    onClick={() => { 
-                        setFilterCountry(country.name); 
-                        setShowCountryDropdown(false); 
-                        setCountrySearch(""); 
-                    }}
-                    className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg transition-colors flex items-center gap-2"
-                >
-                    <span className="text-lg flex-shrink-0">{country.flag}</span>
-                    <span className="truncate">{country.name}</span>
-                    {filterCountry === country.name && <Check size={14} className="text-emerald-500 ml-auto" />}
-                </Link>
-            ))
-        ) : (
-            <div className="p-4 text-center text-xs text-slate-400">
-                No country found
-            </div>
-        )}
-    </div>
-    
-    {filterCountry && (
-        <button
-            onClick={() => { 
-                setFilterCountry(""); 
-                setShowCountryDropdown(false); 
-                setCountrySearch(""); 
-                router.push(getLocationUrl(''), { scroll: false });
-            }}
-            className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1"
-        >
-            Clear Location
-        </button>
-    )}
-                                        </div>
-                                    )}
-                                </>
-                            </div>
-{/* CUSTOM FILTER 4: Experience Level (Logged In) */}
-<div className="relative w-full md:w-auto md:min-w-[200px]">
-    <button 
-        onClick={() => { setShowExperienceDropdown(!showExperienceDropdown); setShowJobTypeDropdown(false); setShowDateDropdown(false); setShowCountryDropdown(false); }}
-        className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-sm font-bold shadow-sm transition-all ${
-            showExperienceDropdown 
-            ? 'bg-white dark:bg-[#151b2d] border-amber-500 ring-2 ring-amber-500/20' 
-            : 'bg-white dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 hover:border-amber-300'
-        }`}
-    >
-        <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 max-w-[85%]">
-            <Layers size={16} className="text-amber-500 flex-shrink-0" />
-            <span className="truncate block">{filterExperience || "Experience"}</span>
-        </div>
-        <ChevronDown size={14} className={`text-slate-400 flex-shrink-0 transition-transform duration-300 ${showExperienceDropdown ? 'rotate-180 text-amber-500' : ''}`} strokeWidth={3} />
-    </button>
-
-    <>
-        {showExperienceDropdown && (
-            <div
-                className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[200px]"
-            >
-                {["Entry-Level", "Mid-Level", "Senior-Level", "Lead/Manager"].map((exp) => (
-                    <button
-                        key={exp}
-                        onClick={() => { setFilterExperience(exp); setShowExperienceDropdown(false); updateURLParams('experience', exp); }}
-                        className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/30 hover:text-amber-600 dark:hover:text-amber-400 rounded-lg transition-colors flex items-center justify-between group"
-                    >
-                        {exp} {filterExperience === exp && <Check size={14} className="text-amber-500" />}
-                    </button>
-                ))}
-                {filterExperience && (
-                    <button onClick={() => { setFilterExperience(""); setShowExperienceDropdown(false); updateURLParams('experience', ''); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1">Clear Filter</button>
-                )}
-            </div>
-        )}
-    </>
-</div>
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col items-center pt-2 relative z-10">
-                        <div className="flex flex-wrap justify-center gap-3">
-                            <Link 
-        href={getCategoryUrl('All')}
-        scroll={false}
-        onClick={() => { 
-            setActiveCategory('All'); 
-            setActiveSubTag(''); 
-        }}
-        className={`flex items-center gap-2 px-6 py-3 rounded-full text-base font-semibold transform hover:scale-105 active:scale-95 transition-all border shadow-sm ${activeCategory === 'All' ? 'bg-indigo-600 text-white border-indigo-600 shadow-indigo-500/25' : 'bg-white dark:bg-[#151b2d] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-300'}`}
-    >
-        <Filter size={18} /> All
-    </Link>
-                            {visibleCategories.map(([name, data], index) => {
-        const Icon = (data as any).icon;
-        const isActive = activeCategory === name;
-        return (
-            <Link 
-                key={name} 
-                href={getCategoryUrl(name)}
-                scroll={false}
-                onClick={() => { 
-                    setActiveCategory(name); 
-                    setActiveSubTag(''); 
-                }}
-                className={`flex items-center gap-2 px-5 py-3 rounded-full text-sm md:text-base font-medium transform hover:scale-105 active:scale-95 transition-all border whitespace-nowrap shadow-sm ${isActive ? 'bg-indigo-600 text-white border-transparent shadow-indigo-500/30 shadow-lg' : 'bg-white/80 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-slate-600 hover:text-indigo-600 dark:hover:text-indigo-300 hover:shadow-md'}`}
-            >
-                <Icon size={18} /> {name}
-            </Link>
-        )
-    })}
-                        </div>
-                         
-                         {categoryEntries.length > 5 && (
-                            <button onClick={() => setShowAll(!showAll)} className="mt-6 text-sm font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 hover:underline transition-all">
-                                {showAll ? (<>Show Less <ChevronUp size={16}/></>) : (<>View All Categories <ChevronDown size={16}/></>)}
-                            </button>
-                        )}
-                         
-                         {activeCategory !== 'All' && CATEGORIES.hasOwnProperty(activeCategory) && (
-    <div ref={subTagsRef} className="flex flex-wrap justify-center gap-2 mt-6 p-4 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-800 relative z-10 w-full">
-        {/* 🚀 FIX: Yahan humne ?.sub?.map lagaya hai aur ( || [] ) ka fallback diya hai taake kabhi crash na ho! */}
-        {((CATEGORIES as any)[activeCategory]?.sub || []).map((tag: any) => (
-            <Link 
-                key={tag} 
-                href={getTagUrl(tag)}
-                scroll={false}
-                onClick={() => {
-                    const newTag = activeSubTag === tag ? '' : tag;
-                    setActiveSubTag(newTag);
-                }} 
-                className={`px-4 py-2 rounded-full text-sm font-medium transform hover:scale-105 active:scale-95 transition-all border ${activeSubTag === tag ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-700' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-300'}`}
-            >
-                {tag}
-            </Link>
-        ))}
-    </div>
-)}
-                    </div>
-                </div>
-            </div>
-        </header>
-      ) : (
-// 🚀 LOGGED OUT HERO HEADER (Remote.io Style 2-Column SaaS Layout)
-        <header className="w-full">
-          
-          {/* ========================================= */}
-          {/* 1. TOP HERO SECTION (INDIGO BACKGROUND) */}
-          {/* ========================================= */}
-          {/* Search button wala exact color: bg-indigo-600 */}
-          <div className="relative pt-28 pb-0 md:pt-36 bg-indigo-600 dark:bg-[#0B0F19] overflow-hidden border-b border-indigo-700 dark:border-slate-800/50"> 
-            
-            {/* Subtle light glow behind text */}
-            <div className="absolute top-0 right-0 -mr-20 -mt-20 w-[500px] h-[500px] bg-white/10 rounded-full blur-[120px] pointer-events-none" />
-            
-            <div className="container mx-auto max-w-7xl px-4 relative z-20">
-              {/* 🚀 FIX: items-end lagaya taake image neeche zameen par touch kare */}
-              <div className="flex flex-col">
-                
-                {/* --- LEFT COLUMN: TEXT & SEARCH --- */}
-                {/* 🚀 FIX: Isko pb-16 (padding-bottom) diya taake text upar rahay, lekin image neechay zameen touch karti rahay */}
-                <div className="w-full flex flex-col items-start text-left space-y-6 md:space-y-8 z-30 pb-16 md:pb-24">
-                  
-                  {/* 1. USP BADGES ROW */}
-<div className="flex flex-wrap items-center gap-3">
-    
-    {/* Badge 1: Bright Solid Style (Primary Highlight) */}
-    <div
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-lg shadow-indigo-900/20 border border-white"
-    >
-        <ShieldCheck size={16} className="text-emerald-500" />
-        <span className="text-xs md:text-sm font-extrabold text-slate-800">
-            100% Manually Verified Remote Jobs
-        </span>
-    </div>
-
-    {/* Badge 2: Premium Strong Glass Style (Secondary) */}
-    <div
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/25 border border-white/50 shadow-lg backdrop-blur-md"
-    >
-        <Sparkles size={16} className="text-yellow-300" />
-        <span className="text-xs md:text-sm font-bold text-white drop-shadow-sm">
-            Trusted by 5,000+ remote workers
-        </span>
-    </div>
-
-</div>
-
-                  {/* 2. MAIN HEADING */}
-                  <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-white leading-[1.1] animate-in fade-in slide-in-from-bottom-4 duration-700">
-                      {loggedOutTitle}
-                  </h1>
-
-                  {/* 3. DESCRIPTION */}
-                  <div className="text-base sm:text-lg md:text-xl text-indigo-100 font-medium max-w-2xl leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700">
-                      HireSkys is the elite job radar for Developers, Designers, & Marketers.
-                  </div>
-
-                  {/* 4. MAIN SEARCH BAR */}
-                  <div className="w-full relative z-40 mt-2 animate-in fade-in slide-in-from-bottom-4 duration-700">
-                      <form onSubmit={handleManualSearch} className="flex items-center bg-white p-1.5 md:p-2 rounded-full shadow-2xl border-2 border-transparent focus-within:border-indigo-300 transition-all">
-                          
-                          <div className="pl-4 pr-2 text-slate-400 hidden sm:block">
-                              <Briefcase size={22} />
-                          </div>
-
-                          <input 
-                              type="text" 
-                              placeholder="Search roles (e.g. React Developer)..." 
-                              className="flex-1 h-12 md:h-14 pl-4 sm:pl-2 pr-2 bg-transparent outline-none text-base md:text-lg text-slate-900 placeholder:text-slate-400 min-w-0"
-                              value={searchQuery}
-                              onChange={(e) => { 
-                                  setSearchQuery(e.target.value); 
-                                  setForceExact(false); 
-                              }}
-                          />
-
-                          <button type="submit" className="bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white px-6 md:px-10 h-12 md:h-14 rounded-full font-bold text-base md:text-lg transition flex items-center gap-2 transform active:scale-95 flex-shrink-0 ml-1">
-                              <Search size={18} className="sm:hidden" />
-                              <span className="hidden sm:inline">Search</span>
-                          </button>
-                      </form>
-                  </div>
-
-                </div>
-
-                </div>
-                </div>
-                </div>
-
-          {/* ========================================= */}
-          {/* 2. COMPANIES & CATEGORIES (LIGHT DEFAULT BACKGROUND) */}
-          {/* ========================================= */}
-          <div className="bg-slate-50 dark:bg-[#0B0F19]">
-            
-            {/* --- CATEGORIES SECTION (Bottom of Hero) --- */}
-            <div className="w-full mt-16 md:mt-24 pt-8 border-t border-slate-200 dark:border-slate-800/50 relative z-10">
-               <div className="flex flex-col items-center px-2 max-w-5xl mx-auto">
-                   <div className="flex flex-wrap justify-center gap-3">
-                       <Link href={getCategoryUrl('All')} scroll={false} onClick={() => { setActiveCategory('All'); setActiveSubTag(''); }} className={`flex items-center gap-2 px-6 py-3 rounded-full text-base font-semibold transform hover:scale-105 active:scale-95 transition-all border shadow-sm ${activeCategory === 'All' ? 'bg-indigo-600 text-white border-indigo-600 shadow-indigo-500/25' : 'bg-white dark:bg-[#151b2d] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-300'}`}>
-                           <Filter size={18} /> All
-                       </Link>
-                       {visibleCategories.map(([name, data]) => {
-                           const Icon = (data as any).icon;
-                           const isActive = activeCategory === name;
-                           return (
-                               <Link key={name} href={getCategoryUrl(name)} scroll={false} onClick={() => { 
-    setActiveCategory(name); 
-    setActiveSubTag(''); 
-    trackActivity('filter', { filter_type: 'category', filter_value: name }); 
-}} className={`flex items-center gap-2 px-5 py-3 rounded-full text-sm md:text-base font-medium transform hover:scale-105 active:scale-95 transition-all border whitespace-nowrap shadow-sm ${isActive ? 'bg-indigo-600 text-white border-transparent shadow-indigo-500/30 shadow-lg' : 'bg-white/80 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-slate-600 hover:text-indigo-600 dark:hover:text-indigo-300 hover:shadow-md'}`}>
-                                   <Icon size={18} /> {name}
-                               </Link>
-                           )
-                       })}
-                   </div>
-
-                   {categoryEntries.length > 5 && (
-                       <button onClick={() => setShowAll(!showAll)} className="mt-6 text-sm font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 hover:underline transition-all">
-                           {showAll ? (<>Show Less <ChevronUp size={16}/></>) : (<>View All Categories <ChevronDown size={16}/></>)}
-                       </button>
-                   )}
-
-                   {activeCategory !== 'All' && CATEGORIES.hasOwnProperty(activeCategory) && (
-                       <div ref={subTagsRef} className="flex flex-wrap justify-center gap-2 mt-6 p-4 bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-slate-100 dark:border-slate-800 relative z-10 w-full">
-                           {((CATEGORIES as any)[activeCategory]?.sub || []).map((tag: any) => (
-                               <Link key={tag} href={getTagUrl(tag)} scroll={false} onClick={() => { 
-    const newTag = activeSubTag === tag ? '' : tag; 
-    setActiveSubTag(newTag); 
-    trackActivity('filter', { filter_type: 'tag', filter_value: newTag || 'cleared' });
-}} className={`px-4 py-2 rounded-full text-sm font-medium transform hover:scale-105 active:scale-95 transition-all border ${activeSubTag === tag ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-700' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-300'}`}>
-                                   {tag}
-                               </Link>
-                           ))}
-                       </div>
-                   )}
-               </div>
-            </div>
-
-          </div>
-        </header>
-
-      )}
-      {/* --- 🚀 ONBOARDING PROGRESS CARD --- */}
-{currentUser && (!userProfile?.is_onboarded || completedSteps < totalSteps) && (
-  <div className="container mx-auto px-4 mt-8 max-w-5xl">
-    <div
-      className="relative overflow-hidden bg-white dark:bg-[#111625] border border-indigo-100 dark:border-indigo-900/30 rounded-3xl p-6 md:p-8 shadow-xl shadow-indigo-500/5"
-    >
-      {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
-      
-      <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
-        
-        {/* Left: Progress Circle */}
-        <div className="relative flex-shrink-0 w-24 h-24">
-          <svg className="w-full h-full" viewBox="0 0 36 36">
-            <path className="text-slate-100 dark:text-slate-800 stroke-current" strokeWidth="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-            <path className="text-indigo-600 stroke-current transition-all duration-1000 ease-out" strokeWidth="3" strokeDasharray={`${progressPercentage}, 100`} strokeLinecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-xl font-black text-slate-900 dark:text-white leading-none">{completedSteps}/{totalSteps}</span>
-            <span className="text-[10px] font-bold text-slate-400 uppercase">Steps</span>
-          </div>
-        </div>
-
-        {/* Middle: Content */}
-        <div className="flex-1 text-center md:text-left">
-          <h3 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white mb-2">
-             {completedSteps === 1 ? "Start your professional journey!" : "Almost there, " + (userProfile?.full_name?.split(' ')[0] || 'User') + "! 🔥"}
-          </h3>
-          <p className="text-slate-500 dark:text-slate-400 font-medium">
-  Complete your profile to <strong>boost your visibility by 5x</strong> and get matched with top remote jobs.
-</p>
-          
-          {/* Mobile Progress Bar (Optional) */}
-          <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-4 overflow-hidden md:hidden">
-             <div className="bg-indigo-600 h-full" style={{ width: `${progressPercentage}%` }}></div>
-          </div>
-        </div>
-
-        {/* Right: Action Button */}
-        <Link 
-          href="/onboarding"
-          className="group flex items-center gap-2 px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-500/25 transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
-        >
-          {completedSteps === 1 ? "Setup Profile" : "Continue Setup"}
-          <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-        </Link>
-      </div>
-    </div>
-  </div>
-)}
-      {/* WHY JOIN SECTION (Animated & Interactive) */}
-      {/* WHY JOIN SECTION (Premium SaaS Redesign) */}
-      
- {/* H-1B Sponsor Database Promo - text only, theme aware */}
-<div className="container mx-auto px-4 max-w-5xl py-6 text-center">
-  <p className="text-base md:text-lg text-slate-900 dark:text-white">
-    Need <span className="font-bold">H-1B sponsorship</span>? Explore the{" "}
-    <span className="font-bold">top 1,000 H-1B sponsors</span> with real salary data on{" "}
-    <a
-      href="https://visatalentusa.com"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="font-bold text-blue-600 dark:text-blue-400 hover:underline"
-    >
-      VisaTalentUSA →
-    </a>
-  </p>
-</div>
-
-
-      {/* MAIN CONTENT */}
-      <main id="jobs" ref={jobsSectionRef} className="container mx-auto px-4 pt-8 md:pt-12 pb-8 max-w-5xl scroll-mt-24">
-        
-        {/* Fallback Message */}
-        {isFallback && (
-            <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center gap-3">
-                <div className="bg-amber-100 p-2 rounded-full text-amber-600">
-                    <Zap size={20} />
-                </div>
-                <div>
-                    <h3 className="font-bold text-amber-900">No exact matches found</h3>
-                    <p className="text-amber-800 text-sm">
-                        We couldn't find verified jobs for <strong>"{searchQuery}"</strong>. 
-                        Showing you the latest opportunities instead.
-                    </p>
-                </div>
-            </div>
-        )}
-
-        {/* Suggested Term */}
-        {suggestedTerm && searchQuery && !loading && jobs.length > 0 && (
-            <div className="mb-6 flex flex-col items-start gap-1">
-                <div className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 rounded-xl text-sm md:text-base border border-indigo-100 dark:border-indigo-800/30 shadow-sm animate-in fade-in slide-in-from-top-2">
-                    <Sparkles size={18} className="text-indigo-500" />
-                    <span>
-                        Showing results for <span className="font-black italic text-indigo-800 dark:text-indigo-200">{suggestedTerm}</span>
-                    </span>
-                </div>
-                <div className="px-4 text-sm text-slate-500 dark:text-slate-400">
-                    Search instead for <button 
-                        type="button"
-                        onClick={() => { setForceExact(true); fetchJobs(0, true, true); }} 
-                        className="underline decoration-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer underline-offset-4 font-medium transition-colors"
-                    >
-                        {searchQuery}
-                    </button>
-                </div>
-            </div>
-        )}
-<PixFutureLeaderboard />
-{/* 🎛️ THE ULTIMATE CONTROL BAR (Filters + Sort + Count) */}
-<div ref={dropdownRef} className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 relative z-30">
-    
-    {/* 🛑 LEFT SIDE: Custom Filters (SIRF LOGGED-OUT USERS KO DIKHENGA) */}
-    {!currentUser && (
-        <div className="grid grid-cols-2 md:flex gap-2 w-full lg:w-auto pb-2 lg:pb-0">
-            
-            {/* Filter 1: Job Type */}
-            <div className="relative w-full">
-                <button 
-                    onClick={() => { setShowJobTypeDropdown(!showJobTypeDropdown); setShowDateDropdown(false); setShowCountryDropdown(false); }}
-                    className={`w-full flex items-center justify-center lg:justify-between gap-1 sm:gap-2 px-1 sm:px-3 py-2 md:px-4 md:py-2.5 rounded-xl border text-[10px] sm:text-xs md:text-sm font-bold shadow-sm transition-all whitespace-nowrap ${
-                        showJobTypeDropdown ? 'bg-white dark:bg-[#151b2d] border-indigo-500 ring-2 ring-indigo-500/20' : 'bg-white dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 hover:border-indigo-300'
-                    }`}
-                >
-                    <Briefcase size={12} className="text-indigo-500 flex-shrink-0 md:w-3.5 md:h-3.5" />
-                    <span className="truncate">{filterJobType || "Job Type"}</span>
-                    <ChevronDown size={12} className={`text-slate-400 flex-shrink-0 transition-transform ${showJobTypeDropdown ? 'rotate-180 text-indigo-500' : ''}`} strokeWidth={3} />
-                </button>
-                <>
-                    {showJobTypeDropdown && (
-                        <div className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
-                            {["Full-time", "Contract","Internship","Freelance", "Part-time"].map((type) => (
-                                <button key={type} onClick={() => { setFilterJobType(type); setShowJobTypeDropdown(false); updateURLParams('type', type); }} className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg transition-colors flex items-center justify-between group">
-                                    {type} {filterJobType === type && <Check size={14} className="text-indigo-500" />}
-                                </button>
-                            ))}
-                            {filterJobType && (
-                                <button onClick={() => { setFilterJobType(""); setShowJobTypeDropdown(false); updateURLParams('type', ''); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1">Clear Filter</button>
-                            )}
-                        </div>
-                    )}
-                </>
-            </div>
-
-            {/* Filter 2: Date Posted */}
-            <div className="relative w-full">
-                <button 
-                    onClick={() => { setShowDateDropdown(!showDateDropdown); setShowJobTypeDropdown(false); setShowCountryDropdown(false); }}
-                    className={`w-full flex items-center justify-center lg:justify-between gap-1 sm:gap-2 px-1 sm:px-3 py-2 md:px-4 md:py-2.5 rounded-xl border text-[10px] sm:text-xs md:text-sm font-bold shadow-sm transition-all whitespace-nowrap ${
-                        showDateDropdown ? 'bg-white dark:bg-[#151b2d] border-pink-500 ring-2 ring-pink-500/20' : 'bg-white dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 hover:border-pink-300'
-                    }`}
-                >
-                    <Clock size={12} className="text-pink-500 flex-shrink-0 md:w-3.5 md:h-3.5" />
-                    <span className="truncate">{filterDate === "24h" ? "24h" : filterDate === "7d" ? "7 Days" : filterDate === "30d" ? "Month" : "Date"}</span>
-                    <ChevronDown size={12} className={`text-slate-400 flex-shrink-0 transition-transform ${showDateDropdown ? 'rotate-180 text-pink-500' : ''}`} strokeWidth={3} />
-                </button>
-                <>
-                    {showDateDropdown && (
-                        <div className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
-                            {[{ val: "24h", label: "Last 24 Hours" }, { val: "7d", label: "Last 7 Days" }, { val: "30d", label: "Last Month" }].map((opt) => (
-                                <button key={opt.val} onClick={() => { setFilterDate(opt.val); fetchJobs(); setShowDateDropdown(false); updateURLParams('date', opt.val); }} className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-pink-900/30 hover:text-pink-600 dark:hover:text-pink-400 rounded-lg transition-colors flex items-center justify-between">
-                                    {opt.label} {filterDate === opt.val && <Check size={14} className="text-pink-500" />}
-                                </button>
-                            ))}
-                            {filterDate && (
-                                <button onClick={() => { setFilterDate(""); setShowDateDropdown(false); updateURLParams('date', ''); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1">Clear Filter</button>
-                            )}
-                        </div>
-                    )}
-                </>
-            </div>
-
-            {/* Filter 3: Location */}
-            <div className="relative w-full">
-                <button 
-                    onClick={() => { setShowCountryDropdown(!showCountryDropdown); setShowJobTypeDropdown(false); setShowDateDropdown(false); }}
-                    className={`w-full flex items-center justify-center lg:justify-between gap-1 sm:gap-2 px-1 sm:px-3 py-2 md:px-4 md:py-2.5 rounded-xl border text-[10px] sm:text-xs md:text-sm font-bold shadow-sm transition-all whitespace-nowrap ${
-                        showCountryDropdown ? 'bg-white dark:bg-[#151b2d] border-emerald-500 ring-2 ring-emerald-500/20' : 'bg-white dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 hover:border-emerald-300'
-                    }`}
-                >
-                    <MapPin size={12} className="text-emerald-500 flex-shrink-0 md:w-3.5 md:h-3.5" />
-                    <span className="truncate">{filterCountry || "Location"}</span>
-                    <ChevronDown size={12} className={`text-slate-400 flex-shrink-0 transition-transform ${showCountryDropdown ? 'rotate-180 text-emerald-500' : ''}`} strokeWidth={3} />
-                </button>
-                <>
-                    {showCountryDropdown && (
-                        <div className="absolute top-full right-0 lg:left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl z-50 overflow-hidden min-w-[220px]">
-                            <div className="p-2 border-b border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/20">
-                                <div className="relative">
-                                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
-                                    <input type="text" placeholder="Search..." value={countrySearch} onChange={(e) => setCountrySearch(e.target.value)} onClick={(e) => e.stopPropagation()} autoFocus className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-[#151b2d] border border-slate-200 dark:border-slate-600 rounded-lg focus:outline-none focus:border-emerald-500 transition-all text-slate-700 dark:text-slate-200 placeholder:text-slate-400" />
-                                </div>
-                            </div>
-                            <div className="max-h-[250px] overflow-y-auto custom-scrollbar p-1">
-                                {COUNTRIES.filter(c => (c.name || "").toLowerCase().includes((countrySearch || "").toLowerCase())).map((country) => (
-                                    <Link key={country.name} href={getLocationUrl(country.name)} scroll={false} onClick={() => { 
-    setFilterCountry(country.name); 
-    setShowCountryDropdown(false); 
-    setCountrySearch(""); 
-    trackActivity('filter', { filter_type: 'location', filter_value: country.name });
-}} className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 rounded-lg transition-colors flex items-center gap-2">
-                                        <span className="text-lg">{country.flag}</span>
-                                        <span className="truncate">{country.name}</span>
-                                        {filterCountry === country.name && <Check size={14} className="text-emerald-500 ml-auto" />}
-                                    </Link>
-                                ))}
-                            </div>
-                            {filterCountry && (
-                                <button onClick={() => { setFilterCountry(""); setShowCountryDropdown(false); setCountrySearch(""); router.push(getLocationUrl(''), { scroll: false }); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg border-t border-slate-100 dark:border-slate-700 mt-1">Clear Location</button>
-                            )}
-                        </div>
-                    )}
-                </>
-            </div>
-            {/* CUSTOM FILTER 4: Experience Level (Logged Out) */}
-<div className="relative w-full">
-    <button 
-        onClick={() => { setShowExperienceDropdown(!showExperienceDropdown); setShowJobTypeDropdown(false); setShowDateDropdown(false); setShowCountryDropdown(false); }}
-        className={`w-full flex items-center justify-center lg:justify-between gap-1 sm:gap-2 px-1 sm:px-3 py-2 md:px-4 md:py-2.5 rounded-xl border text-[10px] sm:text-xs md:text-sm font-bold shadow-sm transition-all whitespace-nowrap ${
-            showExperienceDropdown ? 'bg-white dark:bg-[#151b2d] border-amber-500 ring-2 ring-amber-500/20' : 'bg-white dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 hover:border-amber-300'
-        }`}
-    >
-        <Layers size={12} className="text-amber-500 flex-shrink-0 md:w-3.5 md:h-3.5" />
-        {/* Yahan span ke andar truncate lazmi hai taake width bahar na jaye */}
-        <span className="truncate max-w-[80px] sm:max-w-[100px]">{filterExperience || "Experience"}</span>
-        <ChevronDown size={12} className={`text-slate-400 flex-shrink-0 transition-transform ${showExperienceDropdown ? 'rotate-180 text-amber-500' : ''}`} strokeWidth={3} />
-    </button>
-    <>
-        {showExperienceDropdown && (
-            <div className="absolute top-full left-0 mt-2 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-50 p-1 min-w-[180px]">
-                {["Entry-Level", "Mid-Level", "Senior-Level", "Lead/Manager"].map((exp) => (
-                    <button key={exp} onClick={() => { setFilterExperience(exp); setShowExperienceDropdown(false); updateURLParams('experience', exp); }} className="w-full text-left px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/30 hover:text-amber-600 dark:hover:text-amber-400 rounded-lg transition-colors flex items-center justify-between group">
-                        {exp} {filterExperience === exp && <Check size={14} className="text-amber-500" />}
-                    </button>
-                ))}
-                {filterExperience && (
-                    <button onClick={() => { setFilterExperience(""); setShowExperienceDropdown(false); updateURLParams('experience', ''); }} className="w-full text-left px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors border-t border-slate-100 dark:border-slate-700 mt-1">Clear Filter</button>
-                )}
-            </div>
-        )}
-    </>
-</div>
-        </div>
-    )}
-
-    {/* 🚀 RIGHT SIDE (Yahan humne conditional logic lagai hai)
-        Agar User Logged In hai toh ye `w-full` le ga, Sort left pr or Count right pr aayega.
-        Agar Logged out hai toh wese hi `justify-end` ho ga jese pehle tha.
-    */}
-    <div className={`flex items-center justify-between gap-3 w-full ${currentUser ? '' : 'lg:w-auto lg:justify-end'} pt-3 lg:pt-0 mt-1 lg:mt-0 border-t lg:border-t-0 border-slate-200/50 dark:border-slate-800/50`}>
-        
-        {/* SORT & LATEST */}
-        {activeCategory === 'All' && !searchQuery ? (
-            <div className="relative inline-block text-left flex-shrink-0" ref={sortDropdownRef}>
-                <button onClick={() => setShowSortDropdown(!showSortDropdown)} className="flex items-center gap-2 px-3 py-1.5 md:py-2 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl transition-all shadow-sm group">
-                    <span className="text-xs md:text-sm font-black text-slate-800 dark:text-white">
-                        {sortOrder === 'trending' ? '🔥 Trending' : '✨ Latest'}
-                    </span>
-                    <ChevronDown size={14} className={`text-slate-400 transition-transform ${showSortDropdown ? 'rotate-180 text-indigo-500' : ''}`} strokeWidth={3} />
-                </button>
-                <>
-                    {showSortDropdown && (
-                        <div className={`absolute mt-2 w-56 bg-white dark:bg-[#1e2538] border border-slate-100 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden z-50 p-2 ${currentUser ? 'left-0' : 'left-0 lg:right-0'}`}>
-                            <button onClick={() => { setSortOrder('new'); setShowSortDropdown(false); }} className={`w-full text-left px-4 py-3 rounded-xl flex items-center justify-between text-sm font-bold transition-colors ${sortOrder === 'new' ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}>
-                                <div className="flex items-center gap-2"><Sparkles size={16} /> Latest Opportunities</div>
-                                {sortOrder === 'new' && <Check size={14} />}
-                            </button>
-                            <button onClick={() => { setSortOrder('trending'); setShowSortDropdown(false); }} className={`w-full text-left px-4 py-3 rounded-xl flex items-center justify-between text-sm font-bold transition-colors mt-1 ${sortOrder === 'trending' ? 'bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}>
-                                <div className="flex items-center gap-2"><TrendingUp size={16} /> Trending Jobs 🔥</div>
-                                {sortOrder === 'trending' && <Check size={14} />}
-                            </button>
-                        </div>
-                    )}
-                </>
-            </div>
-        ) : (
-            <h2 className="text-sm font-bold text-slate-800 dark:text-white truncate">Search Results</h2>
-        )}
-
-        {/* ACTIVE COUNT PILL */}
-        <div className="relative flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#0B0F19] border border-slate-100 dark:border-slate-800 rounded-full shadow-sm flex-shrink-0">
-            <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
-            <div className="flex items-baseline gap-1">
-                <span className="text-xs md:text-sm font-black text-slate-900 dark:text-white leading-none">{totalCount > 0 ? totalCount.toLocaleString() : jobs.length}</span>
-                <span className="hidden sm:inline-block text-[9px] md:text-[10px] font-bold text-slate-500 uppercase tracking-widest">Active</span>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-        {/* Lensa Connect backfill — Sponsored jobs ABOVE the organic list */}
-        {!loading && jobs.length > 0 && <LensaSponsoredJobs jobs={lensaJobs} />}
-
-        <div className="space-y-4">
-            {/* 🌟 VVIP FEATURED MATCHES (Only on default dashboard, Logged In) */}
-          {loading ? (
-            [1,2,3].map(i => <div key={i} className="h-32 rounded-2xl bg-slate-100 dark:bg-slate-800/50 animate-pulse" />)
-          ) : jobs.length === 0 ? (
-            <>
-            <div className="text-center py-24 bg-white dark:bg-[#111625] rounded-3xl border border-dashed border-slate-200 dark:border-slate-800">
-              <Search className="mx-auto h-16 w-16 text-slate-300 mb-4" />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">No jobs found</h3>
-              <p className="text-slate-500">Try adjusting your search filters.</p>
-            </div>
-            {/* Lensa backfill: empty search still shows partner jobs */}
-            <LensaSponsoredJobs jobs={lensaJobs} />
-            </>
-            
-          ) : (
-          jobs.map((job, index) => {
-            // 🟢 1. Tumhara Sara Original Logic
-            const smartLoc = getSmartLocationUI(job.location || "");
-            const jobDate = new Date(job.date_posted);
-            const now = new Date();
-            const diffHrs = Math.floor((now.getTime() - jobDate.getTime()) / (1000 * 60 * 60));
-            const diffDays = Math.floor(diffHrs / 24);
-            const isJustNow = diffHrs <= 4;
-            const isSaved = savedJobIds.includes(job.id);
-            const isSeen = seenJobs.includes(job.id);
-            const isApplied = appliedJobs.includes(job.id);
-            const cleanSourceName = job.source ? job.source.trim().toLowerCase() : "";
-            const companyLogoUrl = job.company_logo_url || companyLogos[cleanSourceName] || null; 
-            const isFeatured = job.featured_until ? new Date(job.featured_until) > new Date() : false;
-            const activeBrandColor = (job.brand_color && job.brand_color.toLowerCase() !== '#ffffff' && job.brand_color.toLowerCase() !== 'white' && job.brand_color.trim() !== '') 
-                ? job.brand_color 
-                : '#4f46e5';
-
-            // 🟢 2. Nikaal lo ke is index par konsi Sponsored Job dikhani hai
-            let currentSponsoredJob = null;
-            if (index === 0) currentSponsoredJob = sponsoredJobs[0];
-            if (index === 4) currentSponsoredJob = sponsoredJobs[1];
-            if (index === 9) currentSponsoredJob = sponsoredJobs[2];
-
-            // 🟢 3. RETURN: Har Job Card ko wrap kiya hai ek container mein
-            return (
-              <React.Fragment key={`wrap-${job.id}`}>
-                
-                 {/* 🌟 THE IN-FEED SPONSORED CARD INJECTION (WHATJOBS) */}
-                {currentSponsoredJob && (
-                    <div className="group relative flex flex-col bg-gradient-to-br from-indigo-50/80 to-blue-50/50 dark:from-indigo-950/30 dark:to-blue-900/10 border-2 border-indigo-100 dark:border-indigo-800/60 rounded-2xl md:rounded-3xl p-4 md:p-6 mb-4 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 dark:hover:border-indigo-600 hover:shadow-xl hover:shadow-indigo-500/15 overflow-hidden">
-                        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-32 h-32 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-2xl pointer-events-none transition-transform group-hover:scale-150"></div>
-                        
-                        <div className="flex justify-between items-center mb-3 md:mb-5 relative z-10">
-                            <div className="flex items-center gap-2 md:gap-4">
-                                <div className="inline-flex items-center gap-1.5 md:gap-2 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full bg-white dark:bg-slate-900/80 border border-indigo-100 dark:border-indigo-800/80 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 shadow-sm">
-                                    <span className="text-base leading-none">🌍</span>
-                                    <span className="tracking-wide max-w-[120px] truncate">
-                                        {/* Whatjobs JSON mein field ka naam "location" hai */}
-                                        {currentSponsoredJob.location || "Remote"}
-                                    </span>
-                                </div>
-                            </div>
-                            
-                            <div className="flex gap-2 items-center">
-                                <span className="px-3 py-1 rounded-full text-[10px] md:text-xs font-black uppercase bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700/50 tracking-wider flex items-center gap-1 shadow-sm">
-                                    <Sparkles size={12} className="text-indigo-500" /> Promoted
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="flex items-start gap-3 md:gap-5 mb-4 relative z-10">
-                            <div className="flex-shrink-0">
-    <div className="h-12 w-12 md:h-16 md:w-16 rounded-xl md:rounded-2xl bg-white p-1.5 md:p-2 border border-indigo-100 dark:border-indigo-800/80 shadow-md flex items-center justify-center">
-        <img 
-            src="https://img.logo.dev/whatjobs.com?token=pk_aH9IPqwYQqW08DI-epK7yw&size=128&format=webp" 
-            alt="Whatjobs Partner" 
-            className="h-full w-full object-contain rounded-lg" 
-        />
-    </div>
-</div>
-                            
-                            <div className="flex-1 min-w-0">
-                                <h3 className="text-base md:text-2xl font-black text-slate-900 dark:text-white leading-tight mb-1 md:mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                    {currentSponsoredJob.title}
-                                </h3>
-                                <div className="flex flex-wrap items-center gap-2 md:gap-3 text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400">
-                                    <span className="text-slate-800 dark:text-slate-200 font-bold">
-                                        {currentSponsoredJob.company ? currentSponsoredJob.company : "Premium Partner"}
-                                    </span>
-                                    {/* 💰 SALARY BADGE FIX WITH CLEAN FORMATTING */}
-{currentSponsoredJob.salary && 
- currentSponsoredJob.salary !== "0.000000 - 0.000000" && 
- currentSponsoredJob.salary !== "0.000000" && (
-    <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-black bg-emerald-50 dark:bg-emerald-900/30 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800">
-        💳 {currentSponsoredJob.salary.replace(/\.000000/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
-    </span>
-)}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="mt-auto pt-3 md:pt-5 border-t border-indigo-100 dark:border-indigo-800/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 md:gap-5 relative z-10">
-                            <div className="flex flex-wrap gap-2">
-                                <div className="px-2 py-1 md:px-3 md:py-1.5 rounded-lg bg-white dark:bg-slate-900/50 text-[10px] md:text-xs font-bold text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800/50 shadow-sm">
-                                    Priority Listing
-                                </div>
-                            </div>
-                            
-                            <div className="flex items-center w-full sm:w-auto">
-                                <a 
-                                    href={currentSponsoredJob.url} 
-                                    target="_blank" 
-                                    rel="sponsored nofollow" 
-                                    className="flex-1 sm:flex-none px-6 py-2.5 text-sm font-bold rounded-xl transition-all text-center bg-indigo-600 text-white hover:bg-indigo-700 shadow-md shadow-indigo-500/25 w-full flex items-center justify-center gap-2"
-                                >
-                                    Apply Now <ArrowRight size={16} />
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                )}
-
-                {/* 💼 TUMHARA ORIGINAL ORGANIC JOB CARD */}
-                <div id={`job-card-${index}`} className="flex flex-col gap-4">
-                  <div 
-                    className={`group relative flex flex-col bg-white dark:bg-[#111625] border md:rounded-3xl p-4 md:p-6 transition-all duration-300 hover:-translate-y-1 ${
-                      isFeatured ? 'border-2 shadow-lg rounded-2xl' : 'border-slate-200 dark:border-slate-800 rounded-2xl hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/10'
-                    }`}
-                    style={isFeatured ? { 
-                      borderColor: activeBrandColor, 
-                      boxShadow: `0 4px 20px -2px ${activeBrandColor}30` 
-                    } : {}}
-                  >
-                    
-                    {/* Glowing effect for featured */}
-                    {isFeatured && (
-                      <div 
-                        className="absolute -inset-[1px] rounded-[inherit] blur-sm opacity-20 pointer-events-none" 
-                        style={{ backgroundColor: activeBrandColor }}
-                      />
-                    )}
-                    
-                    <div className="flex justify-between items-center mb-3 md:mb-5 relative z-10">
-                      <div className="flex items-center gap-2 md:gap-4">
-                         <div className="inline-flex items-center gap-1.5 md:gap-2 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 overflow-hidden">
-                             <div className="flex items-center gap-1.5">
-                                 {smartLoc.matched.slice(0, 2).map((locItem: any, i: number) => (
-                                     <div key={i} className="flex items-center gap-1">
-                                         {i > 0 && <span className="text-slate-300 dark:text-slate-600 mr-1">,</span>}
-                                         {locItem.isImage ? (
-                                             <Image 
-    src={`https://flagcdn.com/w40/${locItem.code.toLowerCase()}.png`} 
-    alt={locItem.name} 
-    width={20} 
-    height={15} 
-    className="w-4 md:w-5 h-auto object-cover rounded-[2px] shadow-sm flex-shrink-0" 
-/>
-                                         ) : (
-                                             <span className="text-base leading-none">🌍</span>
-                                         )}
-                                         <span className="tracking-wide max-w-[80px] md:max-w-[120px] truncate">{locItem.name}</span>
-                                     </div>
-                                 ))}
-                             </div>
-                             {smartLoc.hasMore && smartLoc.totalCount > 2 && (
-                                 <span className="text-[9px] md:text-[10px] text-indigo-600 dark:text-indigo-400 font-black ml-0.5 bg-indigo-100 dark:bg-indigo-900/40 px-1.5 py-0.5 rounded-md whitespace-nowrap">+{smartLoc.totalCount - 2} More</span>
-                             )}
-                         </div>
-                         <div className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-slate-400 dark:text-slate-500">
-                             <Clock size={16} />
-                             <span>{diffHrs < 1 ? 'Just now' : diffHrs < 24 ? `${diffHrs}h ago` : `${diffDays}d ago`}</span>
-                         </div>
-                      </div>
-                      
-                      <div className="flex gap-2 items-center">
-                          {isFeatured && (
-    <span 
-      className="animate-pulse px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[10px] md:text-xs font-black uppercase bg-slate-900 dark:bg-indigo-600 text-white shadow-md tracking-wider flex items-center gap-1"
-    >
-      ⚡ Featured
-    </span>
-)}
-                          {isApplied ? (
-                              <span className="px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[10px] md:text-xs font-black uppercase bg-green-100 text-green-700 border border-green-200 tracking-wider flex items-center gap-1"><CheckCircle size={12} /> Applied</span>
-                          ) : isSeen ? (
-                              <span className="px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[10px] md:text-xs font-bold uppercase bg-slate-200 text-slate-500 border border-slate-300 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 tracking-wider flex items-center gap-1"><Eye size={12} /> Seen</span>
-) : null}
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3 md:gap-5 mb-4 md:mb-6 relative z-10">
-                      <div className="flex-shrink-0">
-                          {companyLogoUrl ? (
-                              <div className="h-12 w-12 md:h-16 md:w-16 rounded-xl md:rounded-2xl bg-white p-1 md:p-1.5 border border-slate-100 dark:border-slate-700 shadow-sm flex items-center justify-center">
-                                  <Image 
-    src={companyLogoUrl} 
-    alt={job.source || "Company Logo"} 
-    width={64} 
-    height={64} 
-    className="h-full w-full object-contain" 
-/>
-                              </div>
-                          ) : (
-                              <div className="h-12 w-12 md:h-16 md:w-16 rounded-xl md:rounded-2xl bg-indigo-50 dark:bg-slate-800 flex items-center justify-center border border-indigo-100 dark:border-slate-700">
-                                  {(() => {
-                                      const categoryData = CATEGORIES[job.category as keyof typeof CATEGORIES];
-                                      const IconComponent = categoryData ? (categoryData as any).icon : Briefcase;
-                                      return <IconComponent size={24} className="text-indigo-600 dark:text-indigo-400 md:w-8 md:h-8" />;
-                                  })()}
-                              </div>
-                          )}
-                      </div>
-                      <div className="flex-1 min-w-0">
-    <h3 className="text-base md:text-2xl font-black text-slate-900 dark:text-white leading-tight mb-1 md:mb-2 transition-colors" style={{ ':hover': { color: activeBrandColor } } as any}>
-        {job.title}
-    </h3>
-    
-    {/* 👇 YAHAN MAGIC HAI 👇 */}
-    <div className="flex flex-wrap items-center gap-2 md:gap-3 text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400">
-        
-        <div className="text-slate-800 dark:text-slate-200 font-bold flex items-center gap-1.5">
-            {job.source}
-            
-            {/* 🌈 EXACT REMOTEOK ANIMATED TEXT TAG */}
-            {isJustNow && !isFeatured && (
-                <span 
-                    className="font-black italic text-[10px] md:text-[11px] uppercase tracking-wider ml-1"
-                    style={{
-                        backgroundImage: 'linear-gradient(90deg, #ff8a00, #e52e71, #9c1aff, #00f0ff, #ff8a00)',
-                        backgroundSize: '200% auto',
-                        color: 'transparent',
-                        WebkitBackgroundClip: 'text',
-                        backgroundClip: 'text',
-                        animation: 'remoteok-rainbow 0.5s linear infinite'
-                    }}
-                >
-                    NEW
-                </span>
-            )}
-        </div>
-
-        {job.is_verified && <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-600 text-[10px] md:text-xs font-bold border border-blue-100"><ShieldCheck size={10} /> Verified</span>}
-        <span className="md:hidden flex items-center gap-1 text-slate-400"> • {diffHrs < 1 ? 'Just now' : `${diffHrs}h ago`}</span>
-    </div>
-</div>
-                    </div>
-
-                    <div className="mt-auto pt-3 md:pt-5 border-t border-slate-100 dark:border-slate-800/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 md:gap-5 relative z-10">
-                    <div className="flex flex-wrap gap-2">
-    <div className="px-2 py-1 md:px-3 md:py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] md:text-xs font-bold text-slate-600 dark:text-slate-300 border border-slate-200">{job.category}</div>
-    {job.job_type && <div className="px-2 py-1 md:px-3 md:py-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-[10px] md:text-xs font-bold text-blue-600 dark:text-blue-300 border border-blue-100">{job.job_type}</div>}
-    
-    {/* 💰 SMART SALARY TAG FOR ORGANIC JOBS */}
-    {job.salary_range && job.salary_range !== 'Not Disclosed' && job.salary_range !== 'N/A' && job.salary_range.trim() !== '' ? (
-        <div className="flex items-center gap-1 px-2 py-1 md:px-3 md:py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 text-[10px] md:text-xs font-bold text-emerald-600 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800/50">
-            <DollarSign size={12} className="flex-shrink-0" />
-            <span className="truncate max-w-[120px] sm:max-w-[150px]">{job.salary_range.replace(/\.000000/g, '')}</span>
-        </div>
-    ) : job.tags && job.tags.length > 0 && (
-        <div className="px-2 py-1 md:px-3 md:py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] md:text-xs font-bold text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
-            {job.platform === 'JobAdder' ? (job.tags.length > 1 ? job.tags[1] : job.tags[0]) : job.tags[0]}
-        </div>
-    )}
-</div>
-                      <div className="flex items-center gap-2 md:gap-3 w-full sm:w-auto">
-                          <button onClick={(e) => { e.preventDefault(); toggleSave(job.id); }} className={`p-2 md:p-3 rounded-xl border transition-all ${isSaved ? 'bg-red-50 border-red-200 text-red-500 dark:bg-red-900/20' : 'bg-transparent border-slate-200 text-slate-400 hover:text-red-500'}`}><Heart size={18} className={isSaved ? "fill-current" : ""} /></button>
-                          
-                          <Link 
-  href={`/jobs/${createSlug(job.title, job.id)}`} 
-  onClick={() => { 
-      if (!isSeen) { 
-          const newSeen = [...seenJobs, job.id]; 
-          setSeenJobs(newSeen); 
-          localStorage.setItem('seenJobs', JSON.stringify(newSeen)); 
-      } 
-  }} 
-  className="flex-1 sm:flex-none px-6 py-2.5 text-sm font-bold rounded-xl transition-all shadow-lg text-center bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-slate-200"
->
-  View Details
-</Link>
-                          
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-                
-                {/* 📢 PIXFUTURE IN-FEED DISPLAY AD (300x250) — after 4th, 10th, 16th job */}
-                {[3, 9, 15].includes(index) && (
-                  <div className="flex flex-col items-center bg-white dark:bg-[#111625] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 mb-4">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
-                    <PixFutureAd size="300x250" slot={index === 3 ? "ADSLOT1" : index === 9 ? "ADSLOT2" : "ADSLOT3"} />
-                  </div>
-                )}
-              </React.Fragment>
-            );
-          })
-        )}
-
-          
-{/* 🔗 SEO Friendly Pagination Links */}
-          {/* 🔗 SEO Friendly Pagination Links */}
-          {!loading && jobs.length > 0 && (
-            <div className="pt-12 pb-4 flex justify-center items-center gap-3 sm:gap-4 relative z-20">
-              
-              {/* PREVIOUS BUTTON */}
-              {page > 0 ? (
-                <Link 
-                  href={`${pathname}?${new URLSearchParams({...Object.fromEntries(searchParams.entries()), page: (page - 1).toString()}).toString()}`}
-                  scroll={false}
-                  onClick={() => {
-                    handleScrollToTop(); // 👈 Sirf scroll karega, data fetch nahi karega
-                  }}
-                  className="px-5 py-2.5 sm:px-6 sm:py-3 bg-white dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-bold shadow-sm flex items-center gap-2"
-                >
-                  <ArrowRight size={18} className="rotate-180" />
-                  <span className="hidden sm:inline">Previous</span>
-                </Link>
-              ) : (
-                <button disabled className="px-5 py-2.5 sm:px-6 sm:py-3 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 rounded-xl font-bold cursor-not-allowed flex items-center gap-2">
-                  <ArrowRight size={18} className="rotate-180" />
-                  <span className="hidden sm:inline">Previous</span>
-                </button>
-              )}
-
-              {/* PAGE INDICATOR */}
-              <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-800 rounded-xl">
-                <span className="text-slate-600 dark:text-slate-400 font-bold text-sm">
-                  Page {page + 1} <span className="font-medium mx-1">of</span> {Math.ceil(totalCount / JOBS_PER_PAGE) > 0 ? Math.ceil(totalCount / JOBS_PER_PAGE) : '...'}
-                </span>
               </div>
-
-              {/* NEXT BUTTON */}
-              {hasMore ? (
-                <Link 
-                  href={`${pathname}?${new URLSearchParams({...Object.fromEntries(searchParams.entries()), page: (page + 1).toString()}).toString()}`}
-                  scroll={false}
-                  onClick={() => {
-                    handleScrollToTop(); // 👈 Sirf scroll karega
-                  }}
-                  className="px-5 py-2.5 sm:px-6 sm:py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 font-bold flex items-center gap-2"
-                >
-                  <span className="hidden sm:inline">Next</span>
-                  <ArrowRight size={18} />
+              <div className="flex gap-6 text-center">
+                <Link href="/profile?tab=saved" className="hs-link">
+                  <span className="block text-2xl font-bold text-black">{savedJobIds.length}</span>
+                  <span className="text-xs font-bold uppercase">Saved</span>
                 </Link>
-              ) : (
-                <button disabled className="px-5 py-2.5 sm:px-6 sm:py-3 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 rounded-xl font-bold cursor-not-allowed flex items-center gap-2">
-                  <span className="hidden sm:inline">Next</span>
-                  <ArrowRight size={18} />
-                </button>
-              )}
+                <Link href="/profile?tab=details" className="hs-link">
+                  <span className="block text-2xl font-bold text-black">{userProfile?.skills?.length || 0}</span>
+                  <span className="text-xs font-bold uppercase">Skills</span>
+                </Link>
+              </div>
+            </div>
+          </header>
+        ) : (
+          <header className="pt-8 pb-2 text-center">
+            <div className="text-4xl font-bold" aria-hidden="true">
+              <span style={{ color: '#0000cc' }}>Hire</span><span style={{ color: '#008000' }}>Skys</span>
+            </div>
+            <h1 className="hs-h1 mt-4">{loggedOutTitle}</h1>
+            <p className="mt-2">{loggedOutDescription}</p>
+            <p className="hs-meta mt-2 text-sm">100% Manually Verified Remote Jobs · Trusted by 5,000+ remote workers</p>
+          </header>
+        )}
 
+        {/* Search block */}
+        <div className="mt-4">
+          <div className="text-sm mb-1">
+            Search for:{' '}
+            <button type="button" onClick={() => setSearchType('jobs')} className={searchType === 'jobs' ? 'font-bold underline' : 'hs-link'}>Jobs</button>{' '}
+            <button type="button" onClick={() => setSearchType('talent')} className={searchType === 'talent' ? 'font-bold underline' : 'hs-link'}>Talent</button>
+            {currentUser && (
+              <>
+                {' · '}
+                <button type="button" onClick={handleAISearch} className="hs-link">AI Search</button>
+              </>
+            )}
+          </div>
+          <form onSubmit={handleManualSearch} className="flex flex-col sm:flex-row gap-2 items-start">
+            <div className="flex-1 w-full">
+              <input
+                type="text"
+                className="hs-input"
+                placeholder={searchType === 'jobs' ? 'Search roles (e.g. React Developer)...' : 'Search talent...'}
+                value={searchQuery}
+                onChange={(e) => { setSearchQuery(e.target.value); setForceExact(false); }}
+              />
+              <div className="hs-meta text-xs mt-1">Keywords or title</div>
+            </div>
+            <div className="flex-1 w-full">
+              <input
+                type="text"
+                className="hs-input"
+                placeholder="Country"
+                list="hs-country-list"
+                value={locText}
+                onChange={(e) => setLocText(e.target.value)}
+                onBlur={() => commitLocation(locText)}
+              />
+              <datalist id="hs-country-list">
+                <option value="Worldwide" />
+                {COUNTRIES.map((c) => <option key={c.name} value={c.name} />)}
+              </datalist>
+              <div className="hs-meta text-xs mt-1">Country (remote jobs)</div>
+            </div>
+            <button type="submit" className="hs-btn-green">Search</button>
+          </form>
+          {!currentUser && (
+            <div className="text-center mt-4">
+              <p>Looking to hire remote talent?</p>
+              <Link href="/post-job" className="hs-btn-orange mt-2">Post a Job</Link>
+              {totalCount > 0 && (
+                <p className="hs-meta text-sm mt-3">{totalCount.toLocaleString()} remote jobs</p>
+              )}
             </div>
           )}
-          
-          <CategorySection />
+          <div className="mt-2">
+            <button type="button" onClick={() => window.dispatchEvent(new Event('open-feedback'))} className="hs-link text-sm">Feedback</button>
+          </div>
         </div>
-      </main>
-     
 
+        {/* Category links (plain text) */}
+        <div className="mt-5">
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link
+              href={getCategoryUrl('All')}
+              scroll={false}
+              onClick={() => { setActiveCategory('All'); setActiveSubTag(''); }}
+              className={activeCategory === 'All' ? 'font-bold text-black' : 'hs-link'}
+            >
+              All
+            </Link>
+            {visibleCategories.map(([name]) => (
+              <Link
+                key={name}
+                href={getCategoryUrl(name)}
+                scroll={false}
+                onClick={() => {
+                  setActiveCategory(name);
+                  setActiveSubTag('');
+                  trackActivity('filter', { filter_type: 'category', filter_value: name });
+                }}
+                className={activeCategory === name ? 'font-bold text-black' : 'hs-link'}
+              >
+                {name}
+              </Link>
+            ))}
+          </div>
+          {categoryEntries.length > 5 && (
+            <button type="button" onClick={() => setShowAll(!showAll)} className="hs-link text-sm mt-1">
+              {showAll ? 'Show Less' : 'View All Categories'}
+            </button>
+          )}
+          {activeCategory !== 'All' && CATEGORIES.hasOwnProperty(activeCategory) && (
+            <div ref={subTagsRef} className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-sm">
+              {(((CATEGORIES as any)[activeCategory]?.sub) || []).map((tag: any) => (
+                <Link
+                  key={tag}
+                  href={getTagUrl(tag)}
+                  scroll={false}
+                  onClick={() => {
+                    const newTag = activeSubTag === tag ? '' : tag;
+                    setActiveSubTag(newTag);
+                    trackActivity('filter', { filter_type: 'tag', filter_value: newTag || 'cleared' });
+                  }}
+                  className={activeSubTag === tag ? 'font-bold text-black' : 'hs-link'}
+                >
+                  {tag}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Onboarding progress (plain) */}
+        {currentUser && (!userProfile?.is_onboarded || completedSteps < totalSteps) && (
+          <div className="mt-6">
+            <hr className="hs-rule" />
+            <h3 className="font-bold mt-3">
+              {completedSteps === 1 ? 'Start your professional journey!' : 'Almost there, ' + (userProfile?.full_name?.split(' ')[0] || 'User') + '!'}
+            </h3>
+            <p>
+              Profile setup: {completedSteps}/{totalSteps} steps. Complete your profile to <strong>boost your visibility by 5x</strong> and get matched with top remote jobs.
+            </p>
+            <Link href="/onboarding" className="hs-btn-green mt-2">
+              {completedSteps === 1 ? 'Setup Profile' : 'Continue Setup'}
+            </Link>
+          </div>
+        )}
+
+        {/* H-1B Sponsor Database promo */}
+        <p className="mt-6 text-center">
+          Need <strong>H-1B sponsorship</strong>? Explore the{' '}
+          <strong>top 1,000 H-1B sponsors</strong> with real salary data on{' '}
+          <a href="https://visatalentusa.com" target="_blank" rel="noopener noreferrer" className="hs-link font-bold">
+            VisaTalentUSA →
+          </a>
+        </p>
+
+        <main id="jobs" ref={jobsSectionRef} className="pt-6 pb-8 scroll-mt-24">
+          {isFallback && (
+            <div className="mb-4">
+              <h3 className="font-bold">No exact matches found</h3>
+              <p>
+                We couldn&apos;t find verified jobs for <strong>&quot;{searchQuery}&quot;</strong>.{' '}
+                Showing you the latest opportunities instead.
+              </p>
+            </div>
+          )}
+
+          {suggestedTerm && searchQuery && !loading && jobs.length > 0 && (
+            <div className="mb-4">
+              <p>
+                Showing results for <strong><em>{suggestedTerm}</em></strong>
+              </p>
+              <p className="text-sm">
+                Search instead for{' '}
+                <button
+                  type="button"
+                  onClick={() => { setForceExact(true); fetchJobs(0, true, true); }}
+                  className="hs-link"
+                >
+                  {searchQuery}
+                </button>
+              </p>
+            </div>
+          )}
+
+          <PixFutureLeaderboard />
+
+          {/* Filters + sort + count toolbar */}
+          <div className="hs-toolbar mt-4 mb-6 flex flex-wrap items-end gap-x-4 gap-y-2">
+            <label className="text-sm">
+              Job type{' '}
+              <select
+                className="hs-input"
+                style={{ width: 'auto', height: '32px' }}
+                value={filterJobType}
+                onChange={(e) => { setFilterJobType(e.target.value); updateURLParams('type', e.target.value); }}
+              >
+                <option value="">All</option>
+                {['Full-time', 'Contract', 'Internship', 'Freelance', 'Part-time'].map((type) => (
+                  <option key={type} value={type}>{type}</option>
+                ))}
+              </select>
+            </label>
+            <label className="text-sm">
+              Date posted{' '}
+              <select
+                className="hs-input"
+                style={{ width: 'auto', height: '32px' }}
+                value={filterDate}
+                onChange={(e) => { setFilterDate(e.target.value); updateURLParams('date', e.target.value); }}
+              >
+                <option value="">Any time</option>
+                <option value="24h">Last 24 Hours</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d">Last Month</option>
+              </select>
+            </label>
+            <label className="text-sm">
+              Location{' '}
+              <select
+                className="hs-input"
+                style={{ width: 'auto', height: '32px' }}
+                value={filterCountry}
+                onChange={(e) => {
+                  const name = e.target.value;
+                  setFilterCountry(name);
+                  if (name) trackActivity('filter', { filter_type: 'location', filter_value: name });
+                  router.push(getLocationUrl(name), { scroll: false });
+                }}
+              >
+                <option value="">All countries</option>
+                <option value="Worldwide">Worldwide</option>
+                {filterCountry && filterCountry !== 'Worldwide' && !COUNTRIES.some((c) => c.name === filterCountry) && (
+                  <option value={filterCountry}>{filterCountry}</option>
+                )}
+                {COUNTRIES.map((country) => (
+                  <option key={country.name} value={country.name}>{country.name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="text-sm">
+              Experience{' '}
+              <select
+                className="hs-input"
+                style={{ width: 'auto', height: '32px' }}
+                value={filterExperience}
+                onChange={(e) => { setFilterExperience(e.target.value); updateURLParams('experience', e.target.value); }}
+              >
+                <option value="">All</option>
+                {['Entry-Level', 'Mid-Level', 'Senior-Level', 'Lead/Manager'].map((exp) => (
+                  <option key={exp} value={exp}>{exp}</option>
+                ))}
+              </select>
+            </label>
+            {activeCategory === 'All' && !searchQuery ? (
+              <label className="text-sm">
+                Sort{' '}
+                <select
+                  className="hs-input"
+                  style={{ width: 'auto', height: '32px' }}
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value as 'new' | 'trending')}
+                >
+                  <option value="new">Latest Opportunities</option>
+                  <option value="trending">Trending Jobs</option>
+                </select>
+              </label>
+            ) : (
+              <h2 className="font-bold text-sm">Search Results</h2>
+            )}
+            <span className="ml-auto text-sm">
+              {jobs.length > 0
+                ? `Jobs ${page * JOBS_PER_PAGE + 1} - ${page * JOBS_PER_PAGE + jobs.length} of ${(totalCount > 0 ? totalCount : jobs.length).toLocaleString()}`
+                : `${(totalCount > 0 ? totalCount : jobs.length).toLocaleString()} Active`}
+            </span>
+          </div>
+
+          {/* Lensa Connect backfill — Sponsored jobs ABOVE the organic list */}
+          {!loading && jobs.length > 0 && <LensaSponsoredJobs jobs={lensaJobs} />}
+
+          <div>
+            {loading ? (
+              <p className="hs-meta">Loading jobs…</p>
+            ) : jobs.length === 0 ? (
+              <>
+                <div className="py-10">
+                  <h3 className="font-bold">No jobs found</h3>
+                  <p>Try adjusting your search filters.</p>
+                </div>
+                <LensaSponsoredJobs jobs={lensaJobs} />
+              </>
+            ) : (
+              jobs.map((job, index) => {
+                const smartLoc = getSmartLocationUI(job.location || '');
+                const jobDate = new Date(job.date_posted);
+                const now = new Date();
+                const diffHrs = Math.floor((now.getTime() - jobDate.getTime()) / (1000 * 60 * 60));
+                const diffDays = Math.floor(diffHrs / 24);
+                const isJustNow = diffHrs <= 4;
+                const isSaved = savedJobIds.includes(job.id);
+                const isSeen = seenJobs.includes(job.id);
+                const isApplied = appliedJobs.includes(job.id);
+                const isFeatured = job.featured_until ? new Date(job.featured_until) > new Date() : false;
+                const companyName = job.source || job.company || '';
+                const locationText = smartLoc.matched.map((l: any) => l.name).join(', ') + (smartLoc.hasMore && smartLoc.totalCount > smartLoc.matched.length ? ` +${smartLoc.totalCount - smartLoc.matched.length} more` : '');
+                const tagText = job.tags && job.tags.length > 0
+                  ? (job.platform === 'JobAdder' ? (job.tags.length > 1 ? job.tags[1] : job.tags[0]) : job.tags[0])
+                  : '';
+                const snippet = [job.category, job.job_type, tagText].filter(Boolean).join(' · ');
+                const dateText = diffHrs < 1 ? 'Just now' : diffHrs < 24 ? `${diffHrs}h ago` : `${diffDays}d ago`;
+                const jobHref = `/jobs/${createSlug(job.title, job.id)}`;
+                const markSeen = () => {
+                  if (!isSeen) {
+                    const newSeen = [...seenJobs, job.id];
+                    setSeenJobs(newSeen);
+                    localStorage.setItem('seenJobs', JSON.stringify(newSeen));
+                  }
+                };
+
+                let currentSponsoredJob = null;
+                if (index === 0) currentSponsoredJob = sponsoredJobs[0];
+                if (index === 4) currentSponsoredJob = sponsoredJobs[1];
+                if (index === 9) currentSponsoredJob = sponsoredJobs[2];
+
+                return (
+                  <React.Fragment key={`wrap-${job.id}`}>
+                    {currentSponsoredJob && (
+                      <div className="mb-7">
+                        <h3>
+                          <a href={currentSponsoredJob.url} target="_blank" rel="sponsored nofollow" className="hs-job-title">
+                            {currentSponsoredJob.title}
+                          </a>
+                        </h3>
+                        <div className="text-sm">
+                          <span className="hs-company">{currentSponsoredJob.company ? currentSponsoredJob.company : 'Premium Partner'}</span>
+                          {' – '}
+                          <span className="hs-location">{currentSponsoredJob.location || 'Remote'}</span>
+                          {' '}
+                          <span className="hs-meta">Promoted</span>
+                        </div>
+                        {currentSponsoredJob.salary &&
+                          currentSponsoredJob.salary !== '0.000000 - 0.000000' &&
+                          currentSponsoredJob.salary !== '0.000000' && (
+                            <div className="hs-salary text-sm">
+                              {currentSponsoredJob.salary.replace(/\.000000/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                            </div>
+                          )}
+                        <div className="text-sm">
+                          Priority Listing{' · '}
+                          <a href={currentSponsoredJob.url} target="_blank" rel="sponsored nofollow" className="hs-link">Apply Now</a>
+                        </div>
+                      </div>
+                    )}
+
+                    <div id={`job-card-${index}`} className="mb-7">
+                      <h3>
+                        <Link href={jobHref} onClick={markSeen} className="hs-job-title">
+                          {job.title}
+                        </Link>
+                      </h3>
+                      <div className="text-sm">
+                        <span className="hs-company">{companyName}</span>
+                        {' – '}
+                        <span className="hs-location">{locationText}</span>
+                        {isFeatured && <span className="hs-meta"> · Featured</span>}
+                        {isJustNow && !isFeatured && <span className="hs-meta"> · NEW</span>}
+                        {isApplied ? (
+                          <span className="hs-meta"> · Applied</span>
+                        ) : isSeen ? (
+                          <span className="hs-meta"> · Seen</span>
+                        ) : null}
+                      </div>
+                      {job.salary_range && job.salary_range !== 'Not Disclosed' && job.salary_range !== 'N/A' && job.salary_range.trim() !== '' && (
+                        <div className="hs-salary text-sm">{job.salary_range.replace(/\.000000/g, '')}</div>
+                      )}
+                      <p>
+                        {snippet}
+                        <span className="hs-meta"> - {dateText}</span>
+                      </p>
+                      <div className="text-sm">
+                        <button
+                          type="button"
+                          onClick={(e) => { e.preventDefault(); toggleSave(job.id); }}
+                          className="hs-link"
+                        >
+                          {isSaved ? 'Saved' : 'Save'}
+                        </button>
+                        {' · '}
+                        <Link href={jobHref} onClick={markSeen} className="hs-link">
+                          View Details
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* PixFuture in-feed display ad (300x250) — after 4th, 10th, 16th job */}
+                    {[3, 9, 15].includes(index) && (
+                      <div className="mb-7 text-center">
+                        <div className="hs-meta text-xs uppercase">Sponsored</div>
+                        <PixFutureAd size="300x250" slot={index === 3 ? 'ADSLOT1' : index === 9 ? 'ADSLOT2' : 'ADSLOT3'} />
+                      </div>
+                    )}
+                  </React.Fragment>
+                );
+              })
+            )}
+
+            {/* SEO friendly pagination links (plain text) */}
+            {!loading && jobs.length > 0 && (
+              <div className="pt-4 pb-4 text-center">
+                {page > 0 ? (
+                  <Link
+                    href={`${pathname}?${new URLSearchParams({ ...Object.fromEntries(searchParams.entries()), page: (page - 1).toString() }).toString()}`}
+                    scroll={false}
+                    onClick={() => { handleScrollToTop(); }}
+                    className="hs-link"
+                  >
+                    Previous
+                  </Link>
+                ) : (
+                  <span className="hs-meta">Previous</span>
+                )}
+                <span className="mx-4">
+                  Page {page + 1} of {Math.ceil(totalCount / JOBS_PER_PAGE) > 0 ? Math.ceil(totalCount / JOBS_PER_PAGE) : '...'}
+                </span>
+                {hasMore ? (
+                  <Link
+                    href={`${pathname}?${new URLSearchParams({ ...Object.fromEntries(searchParams.entries()), page: (page + 1).toString() }).toString()}`}
+                    scroll={false}
+                    onClick={() => { handleScrollToTop(); }}
+                    className="hs-link"
+                  >
+                    Next
+                  </Link>
+                ) : (
+                  <span className="hs-meta">Next</span>
+                )}
+              </div>
+            )}
+
+            <CategorySection />
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

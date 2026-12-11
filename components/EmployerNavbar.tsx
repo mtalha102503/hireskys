@@ -43,8 +43,8 @@ export default function EmployerNavbar() {
 
   return (
     <div className="w-full flex flex-col font-sans relative">
-      <nav className="w-full border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] relative z-40">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-7xl">
+      <nav className="w-full border-b border-[#dddddd] bg-white relative z-40">
+        <div className="h-16 flex items-center justify-between hs-wrap">
           
           {/* LOGO AREA */}
           <Link href="/employer/dashboard" className="flex items-center gap-5 md:gap-5" onClick={() => setIsOpen(false)}>
@@ -59,11 +59,11 @@ export default function EmployerNavbar() {
               priority
             />
             <div className="flex flex-col">
-              <span className="text-xl md:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-none">
+              <span className="text-xl md:text-2xl font-bold tracking-tight text-black leading-none">
                 HireSkys
               </span>
-              <div className="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 w-fit">
-                  <span className="text-[8px] md:text-[9px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest leading-none">
+              <div className="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-[#eef4fb] border border-emerald-100 w-fit">
+                  <span className="text-[8px] md:text-[9px] font-bold text-[#008000] uppercase tracking-widest leading-none">
                     ATS System
                   </span>
               </div>
@@ -73,13 +73,13 @@ export default function EmployerNavbar() {
           {/* DESKTOP RIGHT SIDE */}
           <div className="hidden md:flex items-center gap-4">
             
-            <div className="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-2"></div>
+            <div className="w-px h-6 bg-[#eef4fb] mx-2"></div>
 
 
             {mounted && (
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+                className="p-2 rounded-lg bg-white text-[#555555] hover:bg-slate-200"
               >
                 {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
               </button>
@@ -89,13 +89,13 @@ export default function EmployerNavbar() {
           {/* MOBILE MENU BUTTON */}
           <div className="md:hidden flex items-center gap-3">
              {mounted && (
-                <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="p-2 text-slate-500">
+                <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="p-2 text-[#555555]">
                   {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
                 </button>
              )}
              <button 
                 onClick={() => setIsOpen(!isOpen)} 
-                className="p-2 text-slate-700 dark:text-slate-200"
+                className="p-2 text-[#333333]"
              >
                 {isOpen ? <X size={24} /> : <Menu size={24} />}
              </button>
@@ -104,27 +104,27 @@ export default function EmployerNavbar() {
 
         {/* MOBILE DROPDOWN (ATS Links) */}
         {isOpen && (
-          <div className="md:hidden absolute top-16 left-0 w-full bg-white dark:bg-[#0B0F19] border-b border-slate-200 dark:border-slate-800 p-4 shadow-xl animate-fade-in-down z-40">
+          <div className="md:hidden absolute top-16 left-0 w-full bg-white border-b border-[#dddddd] p-4 z-40">
             <div className="flex flex-col space-y-2">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-2">ATS Menu</div>
+              <div className="text-xs font-bold text-[#777777] uppercase tracking-wider mb-2 px-2">ATS Menu</div>
               {navLinks.map((link) => (
                 <Link 
                   key={link.name}
                   href={link.href} 
                   onClick={() => setIsOpen(false)} 
-                  className={`flex items-center gap-3 px-3 py-3 rounded-xl font-medium ${
+                  className={`flex items-center gap-3 px-3 py-3 rounded font-medium${
                     pathname === link.href 
-                    ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-400' 
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-[#eef4fb] text-[#0000cc]' 
+                    : 'text-[#555555] hover:bg-[#eef4fb]'
                   }`}
                 >
                     {link.icon} {link.name}
                 </Link>
               ))}
               
-              <div className="h-px w-full bg-slate-200 dark:bg-slate-800 my-2"></div>
+              <div className="h-px w-full bg-[#eef4fb] my-2"></div>
               
-              <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2 py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">
+              <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2 py-3 px-3 text-[#555555] font-medium">
                   <ArrowLeft size={18} /> Back to Main Site
               </Link>
             </div>

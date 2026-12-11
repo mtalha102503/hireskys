@@ -11,11 +11,6 @@ import { countryMap, COUNTRIES } from '@/lib/country';
 import GuestSkillAnalyzer from '@/components/GuestSkillAnalyzer';
 import Link from 'next/link';
 import toast, { Toaster } from 'react-hot-toast';
-import { 
-  ArrowLeft, ArrowRight, MapPin, Clock, DollarSign, 
-  Briefcase, ExternalLink, Share2, Heart, CheckCircle, Building, User, Mail, Globe,Loader2, ShieldCheck, AlertTriangle, X, Star // 👈 Star add kiya
-} from 'lucide-react';
-// Baqi saaray upar wale imports idhar hain...
 import PixFutureLeaderboard from '@/components/PixFutureLeaderboard';
 import PixFutureAd from '@/components/PixFutureAd';
 import LensaSponsoredJobs from '@/components/LensaSponsoredJobs';
@@ -363,41 +358,15 @@ const getCompanySlug = (name: string) => {
     }
   };
   const ApplicantStatus = ({ count }: { count: number }) => {
-  if (count === 0) {
+    if (count === 0) {
+      return <p className="hs-meta" style={{ fontSize: 14, marginTop: 8 }}>Be the first applicant!</p>;
+    }
     return (
-      <div className="mt-2 flex items-center justify-center md:justify-end gap-2 text-xs font-medium text-slate-500 dark:text-slate-300 animate-pulse">
-        <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>
-        Be the first applicant! 🚀
-      </div>
+      <p className="hs-meta" style={{ fontSize: 14, marginTop: 8 }}>
+        <strong style={{ color: '#000' }}>{count} people</strong> applied
+      </p>
     );
-  }
-
-  return (
-    <div className="mt-2 flex items-center justify-center md:justify-end gap-3 animate-in fade-in slide-in-from-top-1">
-      {/* Avatar Stack */}
-      <div className="flex -space-x-2 overflow-hidden">
-        {[...Array(Math.min(count, 3))].map((_, i) => (
-          <img 
-            key={i}
-            className="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-[#111625]"
-            src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${count + i}`} 
-            alt="applicant"
-          />
-        ))}
-        {count > 3 && (
-          <div className="flex items-center justify-center h-6 w-6 rounded-full ring-2 ring-white dark:ring-[#111625] bg-slate-100 dark:bg-slate-700 text-[9px] font-bold text-slate-500 dark:text-slate-300">
-            +{count > 99 ? '99' : count - 3}
-          </div>
-        )}
-      </div>
-
-      {/* Text - Added dark:text-slate-300 for visibility */}
-      <div className="text-xs text-slate-600 dark:text-slate-300">
-        <span className="font-bold text-slate-900 dark:text-white">{count} people</span> applied
-      </div>
-    </div>
-  );
-};
+  };
 const handleApply = async () => {
     // 🚀 SMART APPLY LOGIC
   
@@ -548,10 +517,10 @@ const handleApply = async () => {
 
   const getSourceStyle = (source: string) => {
       const s = source?.toLowerCase() || "";
-      if (s.includes('reddit')) return { name: 'Reddit', color: 'bg-orange-100 text-orange-700', icon: <User size={14}/> };
-      if (s.includes('hacker') || s.includes('yc')) return { name: 'Y Combinator', color: 'bg-orange-500 text-white', icon: <Globe size={14}/> };
-      if (s.includes('upwork')) return { name: 'Upwork', color: 'bg-green-100 text-green-700', icon: <ShieldCheck size={14}/> };
-      return { name: source, color: 'bg-indigo-100 text-indigo-700', icon: <Briefcase size={14}/> };
+      if (s.includes('reddit')) return { name: 'Reddit' };
+      if (s.includes('hacker') || s.includes('yc')) return { name: 'Y Combinator' };
+      if (s.includes('upwork')) return { name: 'Upwork' };
+      return { name: source };
   };
 
   const getCleanHTML = (html: string) => {
@@ -573,19 +542,14 @@ const handleApply = async () => {
       // CASE A: REDDIT
       if (source.includes('reddit') && job.author_id) {
           return (
-            <div className="bg-orange-50 dark:bg-orange-900/10 p-6 rounded-2xl border border-orange-100 dark:border-orange-800">
-                <h3 className="font-bold mb-4 text-sm uppercase text-orange-500 tracking-wider">Reddit Poster</h3>
-                <div className="flex items-center gap-3">
-                    <div className="p-2 bg-white dark:bg-slate-800 rounded-full text-orange-600">
-                        <User size={20} />
-                    </div>
-                    <div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Username</p>
-                        <a href={`https://www.reddit.com/user/${job.author_id}`} target="_blank" className="font-bold text-slate-900 dark:text-white hover:underline">
-                            u/{job.author_id}
-                        </a>
-                    </div>
-                </div>
+            <div style={{ marginTop: 32 }}>
+                <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>Reddit Poster</h3>
+                <p className="hs-meta" style={{ fontSize: 14 }}>Username</p>
+                <p>
+                    <a href={`https://www.reddit.com/user/${job.author_id}`} target="_blank" className="hs-link" style={{ fontWeight: 700 }}>
+                        u/{job.author_id}
+                    </a>
+                </p>
             </div>
           );
       }
@@ -593,41 +557,22 @@ const handleApply = async () => {
       // CASE B: HACKER NEWS
       if (source.includes('hacker') || source.includes('yc')) {
           return (
-            <div className="bg-orange-50 dark:bg-[#ff6600]/10 p-6 rounded-2xl border border-orange-200 dark:border-orange-800">
-                <h3 className="font-bold mb-4 text-sm uppercase text-orange-600 tracking-wider">Startup Details</h3>
-                <div className="flex items-center gap-3">
-                    <div className="p-2 bg-white dark:bg-slate-800 rounded-full text-orange-600">
-                        <Building size={20} />
-                    </div>
-                    <div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Company Type</p>
-                        <p className="font-bold text-slate-900 dark:text-white">YC Backed Startup 🚀</p>
-                    </div>
-                </div>
+            <div style={{ marginTop: 32 }}>
+                <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>Startup Details</h3>
+                <p className="hs-meta" style={{ fontSize: 14 }}>Company Type</p>
+                <p style={{ fontWeight: 700 }}>YC Backed Startup</p>
                 {(job.company || companyDetails) && (
-                // Naya code:
-<Link 
-    href={`/companies/${getCompanySlug(job.company || companyDetails?.name)}`}
-    onClick={() => trackActivity('company_click', { section: 'header_badge', company_name: job.company || companyDetails?.name })}
-    className="group flex items-center gap-1.5 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-md px-3 py-1.5 rounded-lg transition-all text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold text-sm mr-1"
->
-                    {/* Agar Asli Logo hai to wo dikhao, nahi to Icon */}
-                    {companyDetails?.logo_url ? (
-                        <img 
-                            src={companyDetails.logo_url} 
-                            alt={companyDetails.name} 
-                            className="w-8 h-8 object-contain rounded-md bg-white border border-slate-200 p-0.5"
-                        />
-                    ) : (
-                        <Building size={18} className="text-indigo-500 group-hover/company:text-indigo-600"/> 
-                    )}
-                    
-                    <span className="font-bold text-slate-700 dark:text-slate-200 group-hover/company:text-indigo-600 group-hover/company:underline">
-                        {job.company || companyDetails?.name}
-                    </span>
-                    <ExternalLink size={12} className="opacity-0 group-hover/company:opacity-100 transition-opacity text-indigo-500"/>
-                </Link>
-            )}
+                    <p style={{ marginTop: 8 }}>
+                        <Link
+                            href={`/companies/${getCompanySlug(job.company || companyDetails?.name)}`}
+                            onClick={() => trackActivity('company_click', { section: 'header_badge', company_name: job.company || companyDetails?.name })}
+                            className="hs-company"
+                            style={{ fontWeight: 700 }}
+                        >
+                            {job.company || companyDetails?.name}
+                        </Link>
+                    </p>
+                )}
             </div>
           );
       }
@@ -635,17 +580,10 @@ const handleApply = async () => {
       // CASE C: UPWORK
       if (source.includes('upwork')) {
         return (
-            <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-2xl border border-green-100 dark:border-green-800">
-                <h3 className="font-bold mb-4 text-sm uppercase text-green-600 tracking-wider">Client Info</h3>
-                <div className="flex items-center gap-3">
-                    <div className="p-2 bg-white dark:bg-slate-800 rounded-full text-green-600">
-                        <ShieldCheck size={20} />
-                    </div>
-                    <div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Verification Status</p>
-                        <p className="font-bold text-slate-900 dark:text-white">Payment Verified ✅</p>
-                    </div>
-                </div>
+            <div style={{ marginTop: 32 }}>
+                <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>Client Info</h3>
+                <p className="hs-meta" style={{ fontSize: 14 }}>Verification Status</p>
+                <p style={{ fontWeight: 700 }}>Payment Verified</p>
             </div>
         );
       }
@@ -653,552 +591,354 @@ const handleApply = async () => {
       // CASE D: DEFAULT
       if (job.contact_info && job.contact_info !== "Reddit DM" && job.contact_info !== "See Link") {
         return (
-            <div className="bg-indigo-50 dark:bg-indigo-900/10 p-6 rounded-2xl border border-indigo-100 dark:border-indigo-800">
-                <h3 className="font-bold mb-4 text-sm uppercase text-indigo-500 tracking-wider">Direct Contact</h3>
-                <div className="flex items-center gap-3">
-                    <Mail size={20} className="text-indigo-600"/>
-                    <p className="font-bold text-slate-900 dark:text-white break-all">{job.contact_info}</p>
-                </div>
+            <div style={{ marginTop: 32 }}>
+                <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>Direct Contact</h3>
+                <p style={{ fontWeight: 700, overflowWrap: 'anywhere' }}>{job.contact_info}</p>
             </div>
         );
       }
 
-      return null; 
+      return null;
   };
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B0F19] text-slate-500">Loading details...</div>;
-  if (!job) return <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B0F19] text-slate-500">Job not found.</div>;
+  if (loading) return <div className="hs-wrap" style={{ paddingTop: 40, paddingBottom: 40 }}>Loading details...</div>;
+  if (!job) return <div className="hs-wrap" style={{ paddingTop: 40, paddingBottom: 40 }}>Job not found.</div>;
 
   // 🟢 Sirf DB flag: active=false matlab expired (60-din wala rule hataya gaya)
   const isExpired = job.active === false;
-  
+
   const sourceStyle = getSourceStyle(job.source);
 
   // 🟢 NEW SMART LOCATION ENGINE
   const smartLoc = getSmartLocationUI(job.location);
 
+  const applyLabel = isExpired ? "Applications Closed" : (job.link.includes('@') ? "Apply via Email" : "Apply Now");
+  const salaryHidden = !job.salary_range || job.salary_range === "N/A" || job.salary_range.toLowerCase() === "not disclosed";
+  const reportLabel = isReporting ? 'Reporting...' : hasReported ? 'Marked Expired' : 'Flag as Expired';
+
+  const textButtonStyle = {
+    background: 'none',
+    border: 0,
+    padding: 0,
+    font: 'inherit',
+    fontSize: 14,
+    cursor: 'pointer',
+  } as const;
+
+  const applyButton = (
+    <button
+      onClick={handleCheckAndApply}
+      disabled={isExpired}
+      className="hs-btn-green"
+      style={isExpired ? { background: '#cccccc', cursor: 'not-allowed' } : undefined}
+    >
+      {applyLabel}
+    </button>
+  );
+
+  const reportButton = !isExpired ? (
+    <button
+      onClick={handleReportExpired}
+      disabled={hasReported || isReporting}
+      className="hs-link"
+      style={{ ...textButtonStyle, color: hasReported ? '#008000' : '#990000', cursor: hasReported || isReporting ? 'not-allowed' : 'pointer' }}
+    >
+      {reportLabel}
+    </button>
+  ) : null;
+
   return (
-    <div className="min-h-screen pb-24 md:pb-0 bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 font-sans">
+    <div className="min-h-screen bg-white text-black pb-24 md:pb-0">
       <Navbar />
 
-      <div className="bg-white dark:bg-[#111625] border-b border-slate-200 dark:border-slate-800 pb-12 pt-24 px-4">
-        <div className="container mx-auto max-w-5xl">
-            <Link href="/" className="inline-flex items-center gap-2 text-slate-500 hover:text-indigo-600 mb-6 font-medium transition"><ArrowLeft size={16}/> Back to Jobs</Link>
-
-            <div className="flex flex-col md:flex-row justify-between items-start gap-6">
-                <div className="w-full md:w-auto">
-                    {/* 🔥 UPDATED: Top Company Logo / Source Badge */}
-                    <div className="flex flex-wrap items-center gap-3 mb-4">
-                        
-                        {/* 🔥 UPDATED: Top Company Logo / Source Badge */}
-                        {['reddit', 'upwork', 'hacker', 'yc'].some(s => job.source?.toLowerCase().includes(s)) ? (
-                            <span className={`px-3 py-1 text-[11px] md:text-xs font-bold uppercase rounded-full flex items-center gap-1.5 md:gap-2 ${sourceStyle.color}`}>
-                                {sourceStyle.icon} {sourceStyle.name}
-                            </span>
-                       ) : companyDetails?.logo_url ? (
-    <div className="w-16 h-16 md:w-20 md:h-20 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center flex-shrink-0 transition-transform hover:scale-105 overflow-hidden">
-        <img 
-    src={companyDetails.logo_url} 
-    alt={companyDetails.name || job.company} 
-    fetchPriority="high" 
-    loading="eager" 
-    className="w-full h-full object-contain" 
-/>
-    </div>
-) : null}
-                        
-                        {job.category && (
-                            <span className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase rounded-full">
-                                {job.category}
-                            </span>
-                        )}
-                        <span className="text-slate-400 text-sm flex items-center gap-1">
-                            <Clock size={14}/> {getRelativeTime(job.date_posted)}
-                        </span>
-                        {/* 🛑 GEO-WARNING POPUP */}
+      {/* 🛑 GEO-WARNING POPUP */}
       {showGeoWarning && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-in fade-in duration-200">
-           <div className="bg-white dark:bg-[#151B2B] w-full max-w-md rounded-3xl p-6 shadow-2xl border border-red-100 dark:border-red-900/30 animate-in zoom-in-95 relative">
-              
-              <button onClick={() => setShowGeoWarning(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2">
-                 <X size={20} />
+        <div style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.5)' }}>
+          <div style={{ background: '#ffffff', width: '100%', maxWidth: 448, border: '1px solid #dddddd', padding: 24, position: 'relative' }}>
+            <button
+              onClick={() => setShowGeoWarning(false)}
+              aria-label="Close"
+              style={{ ...textButtonStyle, position: 'absolute', top: 8, right: 12, fontSize: 20, color: '#777777' }}
+            >
+              ×
+            </button>
+            <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Location Mismatch</h3>
+            <p style={{ fontSize: 14, marginBottom: 16 }}>
+              You are in <strong>{userCountry}</strong>, but this job is in <strong>{job.location}</strong>.
+              <br /> Employers often reject applications from outside their target region.
+            </p>
+            <p style={{ marginBottom: 12 }}>
+              <button
+                onClick={() => setShowGeoWarning(false)}
+                style={{ ...textButtonStyle, border: '1px solid #999999', borderRadius: 4, padding: '9px 22px', fontSize: 16, fontWeight: 700, width: '100%' }}
+              >
+                Cancel &amp; Find Local Jobs
               </button>
-
-              <div className="flex flex-col items-center text-center">
-                 <div className="w-16 h-16 bg-red-50 dark:bg-red-900/20 rounded-full flex items-center justify-center mb-4 text-red-500">
-                    <AlertTriangle size={32} />
-                 </div>
-
-                 <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
-                    Location Mismatch 🌍
-                 </h3>
-
-                 <p className="text-slate-500 dark:text-slate-400 text-sm mb-6 leading-relaxed">
-                    You are in <strong>{userCountry}</strong>, but this job is in <strong>{job.location}</strong>. 
-                    <br/> Employers often reject applications from outside their target region.
-                 </p>
-
-                 <div className="flex flex-col w-full gap-3">
-                    <button 
-                       onClick={() => setShowGeoWarning(false)}
-                       className="w-full py-3.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition"
-                    >
-                       Cancel & Find Local Jobs
-                    </button>
-
-                    <button 
-                       onClick={proceedToApply} // 👈 Zabardasti apply karne ke liye
-                       className="w-full py-3 text-red-500 hover:text-red-600 dark:text-red-400 font-semibold text-sm flex items-center justify-center gap-2"
-                    >
-                       I understand, Apply Anyway <ExternalLink size={14} />
-                    </button>
-                 </div>
-              </div>
-           </div>
+            </p>
+            <p style={{ textAlign: 'center' }}>
+              <button
+                onClick={proceedToApply}
+                className="hs-link"
+                style={{ ...textButtonStyle, color: '#990000', fontWeight: 700 }}
+              >
+                I understand, Apply Anyway
+              </button>
+            </p>
+          </div>
         </div>
       )}
-                    </div>
-                    {isExpired && (
-  <div className="mb-6 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded-xl flex items-center gap-3 animate-in fade-in slide-in-from-top-2">
-    <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-full">
-       <Briefcase size={18} className="text-red-600 dark:text-red-400" />
-    </div>
-    <div>
-      <strong className="font-bold block">Applications Closed</strong>
-      <span className="text-sm opacity-90">This job is no longer accepting applications.</span>
-    </div>
-  </div>
-)}     
-                    <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight break-words">{job.title}</h1>
-                    
-                    {/* 👇 CLEANED UP METADATA SECTION */}
-                    <div className="flex flex-wrap items-center gap-2 md:gap-3 mt-4">
-                        
-                        {/* 1. Company Link (Button Style) */}
-                        {(job.company || companyDetails) && (
-                            <Link 
-                                href={`/companies/${getCompanySlug(job.company || companyDetails?.name)}`}
-                                className="group flex items-center gap-1.5 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-md px-3 py-1.5 rounded-lg transition-all text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold text-sm mr-1"
-                            >
-                                <Building size={16} className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
-                                {job.company || companyDetails?.name}
-                            </Link>
-                        )}
 
-                        {/* 2. Location (Soft Badges with Multi-Country & Flags) */}
-                        {job.location && smartLoc.matched.map((locItem: any, index: number) => (
-                            <div key={index} className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-md">
-                                {/* Sirf pehle tag ke sath MapPin aayega */}
-                                {index === 0 && (
-                                    <MapPin size={14} className={job.location.toLowerCase().includes('remote') ? "text-emerald-500 flex-shrink-0" : "text-indigo-500 flex-shrink-0"}/> 
-                                )}
-                                
-                                {/* 🇵🇰 Flag Logic */}
-                                {locItem.isImage ? (
-                                    <img 
-                                        src={`https://flagcdn.com/w40/${locItem.code.toLowerCase()}.png`}
-                                        alt={locItem.name}
-                                        className="w-3.5 h-2.5 object-cover rounded-sm shadow-sm flex-shrink-0"
-                                    />
-                                ) : (
-                                    <span className="text-[10px] leading-none">🌍</span>
-                                )}
-                                
-                                <span className="text-xs font-bold text-slate-600 dark:text-slate-300 truncate max-w-[100px] md:max-w-none">
-                                    {locItem.name}
-                                </span>
-                            </div>
-                        ))}
+      <main className="hs-wrap" style={{ paddingTop: 24, paddingBottom: 48 }}>
+        <p style={{ marginBottom: 16 }}>
+          <Link href="/" className="hs-link" style={{ fontSize: 14 }}>← Back to Jobs</Link>
+        </p>
 
-                        {/* 3. Job Type (Soft Badge) */}
-                        {job.job_type && (
-                            <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-md">
-                                <Briefcase size={14} className="text-blue-500"/> 
-                                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{job.job_type}</span>
-                            </div>
-                        )}
+        {/* Source / category / posted time — plain text */}
+        <p className="hs-meta" style={{ fontSize: 14, marginBottom: 8 }}>
+          {['reddit', 'upwork', 'hacker', 'yc'].some(s => job.source?.toLowerCase().includes(s)) && (
+            <span>{sourceStyle.name} · </span>
+          )}
+          {job.category && <span>{job.category} · </span>}
+          <span>{getRelativeTime(job.date_posted)}</span>
+        </p>
 
-                        {/* 4. Salary (Smart Logic - Soft Badge) */}
-                        {(() => {
-                            const isHidden = !job.salary_range || job.salary_range === "N/A" || job.salary_range.toLowerCase() === "not disclosed";
-                            return (
-                                <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md ${isHidden ? 'bg-slate-100 dark:bg-slate-800/80' : 'bg-emerald-50 dark:bg-emerald-500/10'}`}>
-                                    <DollarSign size={14} className={isHidden ? 'text-slate-400' : 'text-emerald-500'}/> 
-                                    <span className={`text-xs font-bold ${isHidden ? 'text-slate-500' : 'text-emerald-700 dark:text-emerald-400'}`}>
-                                        {isHidden ? "Not Disclosed" : formatSalary(job.salary_range)}
-                                    </span>
-                                </div>
-                            );
-                        })()}
-
-                        {/* 5. Experience (Soft Badge) */}
-                        {job.experience_level && (
-                            <div className="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1 rounded-md">
-                                <Star size={14} className="text-amber-500" /> 
-                                <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
-                                    {job.experience_level}
-                                </span>
-                            </div>
-                        )}
-
-                    </div>
-                </div>
-
-                {/* --- ACTION BUTTONS ROW START --- */}
-                {/* 🚀 FIX: Logged-in user ke liye mobile par yeh poora block hide kar diya taake whitespace na aaye */}
-                <div className={`w-full md:w-auto gap-4 items-center md:items-start justify-between md:justify-end md:mt-0 ${user ? 'hidden md:flex' : 'flex mt-8'}`}>
-                  
-                  {/* 1. Share & Save Group (Desktop & Guest Mobile) */}
-                  <div className="h-[54px] w-full md:w-auto flex items-center">
-                    
-                    {/* 👇 Yahan 'hidden md:flex' laga diya taake mobile pe gayab ho jaye aur future feature ke liye jagah khali rahe */}
-                    <div className="hidden md:flex bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-1 shadow-sm h-fit">
-                      <button onClick={toggleSave} className={`p-2.5 rounded-lg transition-all ${saved ? 'text-red-500 bg-red-50 dark:bg-red-500/10' : 'text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700'}`}>
-                          <Heart size={22} className={saved ? 'fill-current' : ''} />
-                      </button>
-                      
-                      <div className="w-[1px] bg-slate-200 dark:bg-slate-700 mx-1 my-2"></div>
-                      <button onClick={handleShare} className="p-2.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-all flex items-center gap-2">
-                          <Share2 size={22} />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* 2. Apply Button & Counter (Right Side on Mobile) */}
-                  <div className="flex flex-col items-end justify-center w-auto">
-                      
-                      {/* 👇 Desktop Apply Button (Mobile pe hidden hai) */}
-                      <div className="hidden md:flex flex-col items-end gap-2.5">
-                          <button 
-                            onClick={handleCheckAndApply} 
-                            disabled={isExpired}
-                            className={`w-fit md:w-auto px-6 h-[54px] font-bold rounded-xl shadow-[0_4px_14px_0_rgba(79,70,229,0.39)] flex items-center justify-center gap-2 transition-all whitespace-nowrap
-                              ${isExpired 
-                                ? "bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed border border-slate-200 dark:border-slate-700 shadow-none" 
-                                : "bg-indigo-600 hover:bg-indigo-700 text-white hover:scale-[1.02] active:scale-[0.98]"
-                              }`}
-                          >
-                            <span>{isExpired ? "Applications Closed" : (job.link.includes('@') ? "Apply via Email" : "Apply Now")}</span>
-                            {!isExpired && (job.link.includes('@') ? <Mail size={18} /> : <ExternalLink size={18} />)} 
-                          </button>
-
-                          {/* 🚀 UPGRADED BOUNCE RATE KILLER (Desktop) */}
-                          {isExpired && relatedJobs.length > 0 ? (
-                              <button 
-                                  onClick={(e) => {
-                                      e.preventDefault();
-                                      document.getElementById('similar-jobs')?.scrollIntoView({ behavior: 'smooth' });
-                                  }}
-                                  className="group flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-bold rounded-full border border-indigo-100 dark:border-indigo-500/30 transition-all animate-in fade-in slide-in-from-top-1 cursor-pointer"
-                              >
-                                  View Active {job.category} Jobs 
-                                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-                              </button>
-                          ) : (
-<div className="mt-0 md:mt-1 flex flex-col items-end">
-    <ApplicantStatus count={applyCount} />
-    
-    {/* 🚀 PREMIUM DESKTOP: Report Expired Button */}
-{!isExpired && (
-    <button 
-        onClick={handleReportExpired}
-        disabled={hasReported || isReporting}
-        className={`mt-3 group flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded-full border transition-all duration-300 shadow-sm ${
-            hasReported 
-            ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 cursor-not-allowed' 
-            : 'bg-white/50 dark:bg-slate-800/30 border-slate-200 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:border-red-200 dark:hover:border-red-900/30 hover:text-red-600 dark:hover:text-red-400'
-        }`}
-    >
-        {isReporting ? (
-            <Loader2 size={12} className="animate-spin" />
-        ) : hasReported ? (
-            <CheckCircle size={12} />
-        ) : (
-            <AlertTriangle size={12} className="opacity-70 group-hover:opacity-100 transition-opacity" />
+        {isExpired && (
+          <p style={{ color: '#990000', marginBottom: 16 }}>
+            <strong>Applications Closed</strong>
+            <br />
+            <span style={{ fontSize: 14 }}>This job is no longer accepting applications.</span>
+          </p>
         )}
-        <span>{isReporting ? 'Reporting...' : hasReported ? 'Marked Expired' : 'Flag as Expired'}</span>
-    </button>
-)}
-</div>
-                          )}
-                      </div>
-                  </div>
 
-                </div>
-                {/* --- ACTION BUTTONS ROW END --- */}
-            </div>
-        </div>
-      </div> 
-      <div className="container mx-auto max-w-5xl px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <div className="lg:col-span-2 space-y-8">
+        <h1 className="hs-h1" style={{ marginBottom: 8, overflowWrap: 'anywhere' }}>{job.title}</h1>
+
+        {/* Company – location */}
+        <p style={{ fontSize: 15, marginBottom: 4 }}>
+          {(job.company || companyDetails) && (
+            <Link
+              href={`/companies/${getCompanySlug(job.company || companyDetails?.name)}`}
+              className="hs-company"
+              style={{ fontWeight: 700 }}
+            >
+              {job.company || companyDetails?.name}
+            </Link>
+          )}
+          {(job.company || companyDetails) && job.location && <span> – </span>}
+          {job.location && (
+            <span className="hs-location">
+              {smartLoc.matched.map((locItem: any) => locItem.name).join(', ')}
+            </span>
+          )}
+        </p>
+
+        {job.job_type && <p style={{ fontSize: 14, marginBottom: 2 }}>{job.job_type}</p>}
+        <p style={{ fontSize: 14, marginBottom: 2 }} className={salaryHidden ? 'hs-meta' : 'hs-salary'}>
+          {salaryHidden ? 'Not Disclosed' : formatSalary(job.salary_range)}
+        </p>
+        {job.experience_level && <p style={{ fontSize: 14, marginBottom: 2 }}>{job.experience_level}</p>}
+
+        {/* Apply + counter + save/share/report */}
+        <div style={{ marginTop: 16, marginBottom: 8 }}>{applyButton}</div>
+        {isExpired && relatedJobs.length > 0 ? (
+          <p style={{ marginTop: 8 }}>
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('similar-jobs')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="hs-link"
+              style={{ ...textButtonStyle, fontWeight: 700 }}
+            >
+              View Active {job.category} Jobs →
+            </button>
+          </p>
+        ) : (
+          <ApplicantStatus count={applyCount} />
+        )}
+        <p style={{ marginTop: 12, fontSize: 14 }}>
+          <button onClick={toggleSave} className="hs-link" style={{ ...textButtonStyle, color: saved ? '#990000' : undefined }}>
+            {saved ? 'Saved' : 'Save job'}
+          </button>
+          <span className="hs-meta"> · </span>
+          <button onClick={handleShare} className="hs-link" style={textButtonStyle}>Share</button>
+          {reportButton && (
+            <>
+              <span className="hs-meta"> · </span>
+              {reportButton}
+            </>
+          )}
+        </p>
+
+        <hr className="hs-rule" style={{ margin: '24px 0' }} />
+
         {/* Lensa Connect backfill — Sponsored jobs right below the job header */}
         <LensaSponsoredJobs jobs={lensaJobs} />
-        <div className="mb-6 w-full flex justify-center">
-      <PixFutureLeaderboard />
-    </div>
-                <div className="bg-white dark:bg-[#111625] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            
-            {/* 👇 Description Heading */}
-            <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
-                <Briefcase className="text-indigo-500"/> Job Description
-            </h2>
-
-            {/* 📝 CATEGORY CONTEXT (HireSkys original) */}
-            {job.category && (
-              <p className="mb-8 text-slate-600 dark:text-slate-400 leading-relaxed">
-                {CATEGORY_BLURBS[job.category] || `Remote ${job.category} roles on HireSkys span a wide range of skills and seniority levels. Browse similar openings below to compare employers, requirements, and work arrangements before you apply.`}
-              </p>
-            )}
-
-
-            {/* 🚀 AI SKILL-GAP ANALYZER (Smart Routing: Logged-in vs Guest) */}
-            <div className="mb-8">
-              {(() => {
-                const rawJobSkills = job.skills || []; 
-                
-                const filteredJobSkills = rawJobSkills.filter((tag: string) => {
-                    const upperTag = tag.trim().toUpperCase();
-                    if (upperTag === "IT") return true; 
-                    const isCountry = !!countryMap[upperTag];
-                    const isGenericWord = ["GLOBAL", "WORLDWIDE", "ANYWHERE", "REMOTE"].includes(upperTag);
-                    return !isCountry && !isGenericWord; 
-                });
-
-                if (filteredJobSkills.length === 0) return null; // Agar koi skill hi nahi mili toh kuch mat dikhao
-
-                // Agar User Profile hai (Logged In) toh exact Match Score dikhao
-                if (userProfile) {
-                  return (
-                    <SkillGapAnalyzer 
-                      jobSkills={filteredJobSkills} 
-                      userSkills={userProfile.skills || []} 
-                    />
-                  );
-                } 
-                // Agar Guest hai (Logged Out) toh Upsell Banner dikhao
-                else {
-                  return (
-                    <GuestSkillAnalyzer 
-                      jobSkills={filteredJobSkills} 
-                    />
-                  );
-                }
-              })()}
-            </div>
-
-           {/* 👇 Original Description Text */}
-            <div 
-                className="job-content prose prose-slate dark:prose-invert max-w-none prose-a:text-indigo-600 prose-headings:text-slate-900 dark:prose-headings:text-white mt-8 prose-p:leading-loose prose-p:text-[15px] prose-p:text-slate-600 dark:prose-p:text-slate-300 prose-headings:mt-10 prose-headings:mb-4 prose-h2:text-xl prose-h3:text-lg prose-h4:text-base prose-headings:font-black prose-li:my-1.5 prose-ul:list-disc prose-ul:pl-5"
-                dangerouslySetInnerHTML={{ __html: getCleanHTML(job.description) }}
-            />
+        <div style={{ margin: '24px 0', textAlign: 'center' }}>
+          <PixFutureLeaderboard />
         </div>
-        <ReportJob jobId={job.id} />
-                {/* 📝 HOW APPLYING WORKS ON HIRESKYS */}
-                <div className="mt-12 border-t border-slate-200 dark:border-slate-800 pt-10">
-                    <h3 className="text-xl md:text-2xl font-black mb-6 text-slate-900 dark:text-white flex items-center gap-2">
-                        <Briefcase size={24} className="text-indigo-500" /> How applying works on HireSkys
-                    </h3>
-                    <ol className="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-                        <li className="flex gap-3"><span className="font-black text-indigo-500">1.</span><span><strong className="text-slate-900 dark:text-white">Click Apply.</strong> You go to the application — the employer&apos;s own page or form, or the HireSkys apply flow — and submit your profile as the employer asks.</span></li>
-                        <li className="flex gap-3"><span className="font-black text-indigo-500">2.</span><span><strong className="text-slate-900 dark:text-white">The employer reviews.</strong> Shortlisting is done by the employer, not by HireSkys, so the timeline and next steps come from them.</span></li>
-                        <li className="flex gap-3"><span className="font-black text-indigo-500">3.</span><span><strong className="text-slate-900 dark:text-white">Hear back directly.</strong> If shortlisted, the employer contacts you directly. Applying through HireSkys is free for jobseekers — never pay for a job application.</span></li>
-                    </ol>
-                </div>
 
+        <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 12 }}>Job Description</h2>
 
-                
-                {/* 🌟 SECTION 1: SIMILAR OPPORTUNITIES (2x2 Grid) */}
-                {relatedJobs.length > 0 && (
-                  <div id="similar-jobs" className="mt-16 scroll-mt-32 border-t border-slate-200 dark:border-slate-800 pt-10">
-                      <h3 className="text-xl md:text-2xl font-black mb-6 text-slate-900 dark:text-white flex items-center gap-2">
-                        <Briefcase size={24} className="text-indigo-500" /> Similar Opportunities
-                      </h3>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {relatedJobs.map((rJob) => {
-    const rSmartLoc = getSmartLocationUI(rJob.location || "");
-    return (
-        <Link 
-            key={rJob.id}
-            href={`/jobs/${createSlug(rJob.title, rJob.id)}`}
-            className="group flex flex-col h-full bg-white dark:bg-[#161C2D] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 md:p-7 hover:border-indigo-400 dark:hover:border-indigo-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-indigo-500/10 hover:-translate-y-1"
-        >
-            {/* 🚀 TOP: Logo */}
-            <div className="mb-4 md:mb-5">
-                <div className="h-14 w-14 md:h-16 md:w-16 bg-white dark:bg-[#1A2333] border border-slate-100 dark:border-slate-700/50 rounded-xl flex items-center justify-center p-1 shadow-sm transition-transform duration-300 group-hover:scale-105 overflow-hidden">
-                    {rJob.final_logo ? (
-                        <img 
-                            src={rJob.final_logo} 
-                            alt={rJob.company || rJob.source} 
-                            className="w-full h-full object-contain scale-[1.15]" 
-                        />
-                    ) : (
-                        <Building size={28} className="text-slate-400 group-hover:text-indigo-500 transition-colors" />
-                    )}
-                </div>
-            </div>
-            
-            {/* 🚀 MIDDLE: Title aur Company name khula aur clear */}
-            <div className="flex-1 min-w-0 mb-6">
-                <h4 className="font-extrabold text-lg md:text-[22px] text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2 leading-snug mb-2">
+        {/* 📝 CATEGORY CONTEXT (HireSkys original) */}
+        {job.category && (
+          <p style={{ marginBottom: 16 }}>
+            {CATEGORY_BLURBS[job.category] || `Remote ${job.category} roles on HireSkys span a wide range of skills and seniority levels. Browse similar openings below to compare employers, requirements, and work arrangements before you apply.`}
+          </p>
+        )}
+
+        {/* 🚀 AI SKILL-GAP ANALYZER (Smart Routing: Logged-in vs Guest) */}
+        <div style={{ marginBottom: 16 }}>
+          {(() => {
+            const rawJobSkills = job.skills || [];
+
+            const filteredJobSkills = rawJobSkills.filter((tag: string) => {
+                const upperTag = tag.trim().toUpperCase();
+                if (upperTag === "IT") return true;
+                const isCountry = !!countryMap[upperTag];
+                const isGenericWord = ["GLOBAL", "WORLDWIDE", "ANYWHERE", "REMOTE"].includes(upperTag);
+                return !isCountry && !isGenericWord;
+            });
+
+            if (filteredJobSkills.length === 0) return null;
+
+            if (userProfile) {
+              return (
+                <SkillGapAnalyzer
+                  jobSkills={filteredJobSkills}
+                  userSkills={userProfile.skills || []}
+                />
+              );
+            } else {
+              return (
+                <GuestSkillAnalyzer
+                  jobSkills={filteredJobSkills}
+                />
+              );
+            }
+          })()}
+        </div>
+
+        {/* 👇 Original Description Text */}
+        <div
+          className="job-content"
+          dangerouslySetInnerHTML={{ __html: getCleanHTML(job.description) }}
+        />
+
+        {/* Second Apply button after the description */}
+        <div style={{ marginTop: 24, marginBottom: 8 }}>{applyButton}</div>
+        {!isExpired && <ApplicantStatus count={applyCount} />}
+
+        <div style={{ marginTop: 24 }}>
+          <ReportJob jobId={job.id} />
+        </div>
+
+        {/* 📝 HOW APPLYING WORKS ON HIRESKYS */}
+        <hr className="hs-rule" style={{ margin: '32px 0 24px' }} />
+        <h3 style={{ fontSize: 19, fontWeight: 700, marginBottom: 12 }}>How applying works on HireSkys</h3>
+        <ol style={{ listStyleType: 'decimal', paddingLeft: 24 }}>
+          <li style={{ marginBottom: 8 }}><strong>Click Apply.</strong> You go to the application — the employer&apos;s own page or form, or the HireSkys apply flow — and submit your profile as the employer asks.</li>
+          <li style={{ marginBottom: 8 }}><strong>The employer reviews.</strong> Shortlisting is done by the employer, not by HireSkys, so the timeline and next steps come from them.</li>
+          <li style={{ marginBottom: 8 }}><strong>Hear back directly.</strong> If shortlisted, the employer contacts you directly. Applying through HireSkys is free for jobseekers — never pay for a job application.</li>
+        </ol>
+
+        {/* 🌟 SIMILAR OPPORTUNITIES — plain job rows */}
+        {relatedJobs.length > 0 && (
+          <div id="similar-jobs" style={{ marginTop: 32, scrollMarginTop: 32 }}>
+            <hr className="hs-rule" style={{ marginBottom: 24 }} />
+            <h3 style={{ fontSize: 19, fontWeight: 700, marginBottom: 16 }}>Similar Opportunities</h3>
+            {relatedJobs.map((rJob) => {
+              const rSmartLoc = getSmartLocationUI(rJob.location || "");
+              return (
+                <div key={rJob.id} style={{ marginBottom: 28 }}>
+                  <Link href={`/jobs/${createSlug(rJob.title, rJob.id)}`} className="hs-job-title">
                     {rJob.title}
-                </h4>
-                <p className="font-medium text-sm md:text-base text-slate-500 dark:text-slate-400 truncate">
-                    {rJob.company || rJob.source || "Company"}
-                </p>
-            </div>
-            
-            {/* 🚀 BOTTOM: Location & Time (Same styling as before) */}
-            <div className="mt-auto pt-4 md:pt-5 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/60">
-                <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-[#1A2333] px-3 py-1.5 rounded-lg border border-slate-200/60 dark:border-slate-700/50 flex-1 min-w-0 overflow-hidden">
-                    <MapPin size={16} className={(rJob.location || '').toLowerCase().includes('remote') ? "text-emerald-500 flex-shrink-0" : "text-indigo-500 flex-shrink-0"}/> 
-                    
-                    <div className="flex items-center gap-1 truncate">
-                        {rSmartLoc.matched.slice(0, 2).map((locItem: any, idx: number) => (
-                            <span key={idx} className="flex items-center gap-1 text-xs md:text-sm font-semibold text-slate-700 dark:text-slate-300">
-                                {locItem.isImage ? (
-                                    <img src={`https://flagcdn.com/w40/${locItem.code.toLowerCase()}.png`} alt={locItem.name} className="w-4 h-3 object-cover rounded-[2px] shadow-sm flex-shrink-0"/>
-                                ) : (
-                                    <span className="text-[11px] leading-none flex-shrink-0">🌍</span>
-                                )}
-                                <span className="truncate max-w-[70px] md:max-w-[100px]">{locItem.name}</span>
-                            </span>
-                        ))}
-                    </div>
-                    {rSmartLoc.hasMore && rSmartLoc.totalCount > 2 && (
-                        <span className="text-[11px] font-bold text-indigo-500 ml-auto flex-shrink-0">+{rSmartLoc.totalCount - 2}</span>
+                  </Link>
+                  <p style={{ fontSize: 14, marginTop: 2 }}>
+                    <span className="hs-company">{rJob.company || rJob.source || "Company"}</span>
+                    {rJob.location && (
+                      <>
+                        <span> – </span>
+                        <span className="hs-location">
+                          {rSmartLoc.matched.slice(0, 2).map((locItem: any) => locItem.name).join(', ')}
+                          {rSmartLoc.hasMore && rSmartLoc.totalCount > 2 ? ` +${rSmartLoc.totalCount - 2}` : ''}
+                        </span>
+                      </>
                     )}
+                    <span className="hs-meta"> · {getRelativeTime(rJob.date_posted)}</span>
+                  </p>
                 </div>
-                
-                <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 uppercase tracking-wider flex-shrink-0 whitespace-nowrap">
-                    <Clock size={14} className="text-slate-300 dark:text-slate-500 flex-shrink-0"/> {getRelativeTime(rJob.date_posted)}
-                </span>
-            </div>
-        </Link>
-    );
-})}
-                      </div>
-                  </div>
-                )}
-
-                            </div>
-
-            {/* 🚀 THE FIX: lg:sticky aur lg:top-24 add kiya hai taake scroll karne par chipak jaye */}
-        {/* 1. Main outer div se "lg:sticky", "lg:top-24", aur "self-start" HATA diya */}
-<div className="space-y-6">
-            
-    {/* SMART AUTHOR SECTION */}
-    {renderAuthorSection()}
-    
-    
-    {/* 🏢 COMPANY PROFILE CARD */}
-    {(job.company || companyDetails) && (
-        <div className="bg-white dark:bg-[#111625] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6 relative overflow-hidden">
-            <div className="relative flex items-center gap-4 mb-4">
-                <div className="h-16 w-16 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center text-indigo-600 font-bold text-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
-                    {companyDetails?.logo_url ? (
-                        <img src={companyDetails.logo_url} alt="logo" className="w-full h-full object-contain p-1" />
-                    ) : (
-                        (job.company || "C").charAt(0).toUpperCase()
-                    )}
-                </div>
-                <div>
-                    <h3 className="font-bold text-lg text-slate-900 dark:text-white leading-tight">
-                        {companyDetails?.name || job.company}
-                    </h3>
-                    <Link href={`/companies/${getCompanySlug(job.company || companyDetails?.name)}`} className="text-xs text-indigo-600 font-medium hover:underline flex items-center gap-1">
-                        View Company Profile <ArrowRight size={12}/>
-                    </Link>
-                </div>
-            </div>
-            
-            {/* Description */}
-            <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">
-                {companyDetails?.description || `Explore remote openings from ${companyDetails?.name || job.company || job.source} on HireSkys.`}
-            </p>
-        </div>
-    )}
-
-    {/* Safety First Card */}
-    <div className="bg-white dark:bg-[#111625] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-        <h3 className="font-bold mb-4 text-sm uppercase text-slate-400 tracking-wider">Safety First</h3>
-        <ul className="space-y-3 text-sm text-slate-500 dark:text-slate-400">
-            <li className="flex gap-2"><CheckCircle size={16} className="text-green-500 flex-shrink-0"/> Never pay for a job application.</li>
-            <li className="flex gap-2"><CheckCircle size={16} className="text-green-500 flex-shrink-0"/> Do not share sensitive bank info.</li>
-            <li className="flex gap-2"><CheckCircle size={16} className="text-green-500 flex-shrink-0"/> Verify the client before starting work.</li>
-        </ul>
-        
-        <Link 
-            href="/blog/ultimate-guide-remote-job-safety-2026" 
-            className="mt-5 flex items-center justify-center gap-2 w-full py-2.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 transition-all active:scale-95 group"
-        >
-            Learn More <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-        </Link>
-    </div>
-
-    {/* 📢 PIXFUTURE SIDEBAR DISPLAY AD (300x250) — sticky while scrolling */}
-    <div className="hidden lg:block lg:sticky lg:top-24">
-        <div className="bg-white dark:bg-[#111625] p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            <span className="block text-center text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
-            <PixFutureAd size="300x250" slot="ADSLOT1" />
-        </div>
-    </div>
-
-</div>
-      </div>
-      {/* 📱 STICKY MOBILE APPLY FOOTER (Sirf Mobile par dikhega) */}
-      <div ref={mobileFooterRef} className="md:hidden fixed bottom-0 left-0 w-full bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 p-4 z-[300] shadow-[0_-10px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_-10px_40px_rgba(0,0,0,0.3)]">
-       <div className="flex items-center gap-3 max-w-md mx-auto">
-          
-          {/* 🔖 Save Button */}
-          <button 
-            onClick={toggleSave} 
-            className={`p-3.5 rounded-xl border transition-all flex items-center justify-center active:scale-95 ${saved ? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-900/30 text-red-500' : 'bg-slate-100 dark:bg-[#1a2333] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}
-          >
-            <Heart size={22} className={saved ? 'fill-current' : ''} />
-          </button>
-
-          {/* 📤 NEW: Share Button (Center mein) */}
-          <button 
-            onClick={handleShare} 
-            className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1a2333] text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition-all flex items-center justify-center active:scale-95"
-          >
-            <Share2 size={22} />
-          </button>
-
-          {/* 🚀 Main Apply Button & Bounce Killer (Mobile) */}
-          <div className="flex-1 flex flex-col gap-2">
-              <button 
-                onClick={handleCheckAndApply} 
-                disabled={isExpired}
-                className={`w-full py-3.5 text-[15px] text-center font-extrabold rounded-xl transition-all flex justify-center items-center gap-2
-                  ${isExpired 
-                    ? "bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700 cursor-not-allowed shadow-none" 
-                    : "bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 active:scale-95"
-                  }`}
-              >
-                {isExpired ? "Closed" : (job.link.includes('@') ? "Apply via Email" : "Apply Now")}
-                {!isExpired && (job.link.includes('@') ? <Mail size={18} /> : <ExternalLink size={18} />)}
-              </button>
-
-             {/* 🚀 PREMIUM MOBILE: Report Expired Button */}
-{!isExpired && (
-    <button 
-        onClick={handleReportExpired}
-        disabled={hasReported || isReporting}
-        className={`w-full mt-2 flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] font-bold rounded-xl transition-all ${
-            hasReported 
-            ? 'text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-500/10 cursor-not-allowed border border-emerald-100 dark:border-emerald-800/30' 
-            : 'text-slate-500 dark:text-slate-400 bg-transparent border border-slate-200 dark:border-slate-700/50 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-500 hover:border-red-200 dark:hover:border-red-900/30'
-        }`}
-    >
-        {isReporting ? <Loader2 size={12} className="animate-spin" /> : hasReported ? <CheckCircle size={12} /> : <AlertTriangle size={12} />}
-        <span>{isReporting ? 'Reporting...' : hasReported ? 'Marked Expired' : 'Flag as Expired'}</span>
-    </button>
-)}
+              );
+            })}
           </div>
-          
+        )}
+
+        {/* 📢 PIXFUTURE DISPLAY AD (300x250) — in-flow, centred */}
+        <div style={{ marginTop: 32, textAlign: 'center' }}>
+          <span className="hs-meta" style={{ display: 'block', fontSize: 11, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>Sponsored</span>
+          <PixFutureAd size="300x250" slot="ADSLOT1" />
         </div>
+
+        {/* SMART AUTHOR SECTION */}
+        {renderAuthorSection()}
+
+        {/* 🏢 COMPANY PROFILE — plain text section */}
+        {(job.company || companyDetails) && (
+          <div style={{ marginTop: 32 }}>
+            <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>
+              {companyDetails?.name || job.company}
+            </h3>
+            <p style={{ marginBottom: 8 }}>
+              {companyDetails?.description || `Explore remote openings from ${companyDetails?.name || job.company || job.source} on HireSkys.`}
+            </p>
+            <p>
+              <Link href={`/companies/${getCompanySlug(job.company || companyDetails?.name)}`} className="hs-link" style={{ fontSize: 14 }}>
+                View Company Profile →
+              </Link>
+            </p>
+          </div>
+        )}
+
+        {/* Safety First — plain text section */}
+        <div style={{ marginTop: 32 }}>
+          <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>Safety First</h3>
+          <ul style={{ listStyleType: 'disc', paddingLeft: 24 }}>
+            <li style={{ marginBottom: 4 }}>Never pay for a job application.</li>
+            <li style={{ marginBottom: 4 }}>Do not share sensitive bank info.</li>
+            <li style={{ marginBottom: 4 }}>Verify the client before starting work.</li>
+          </ul>
+          <p style={{ marginTop: 12 }}>
+            <Link href="/blog/ultimate-guide-remote-job-safety-2026" className="hs-link" style={{ fontSize: 14 }}>
+              Learn More →
+            </Link>
+          </p>
+        </div>
+      </main>
+
+      {/* 📱 STICKY MOBILE APPLY FOOTER (Sirf Mobile par dikhega) */}
+      <div
+        ref={mobileFooterRef}
+        className="md:hidden"
+        style={{ position: 'fixed', bottom: 0, left: 0, width: '100%', background: '#ffffff', borderTop: '1px solid #dddddd', padding: '10px 16px', zIndex: 300 }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, maxWidth: 448, margin: '0 auto' }}>
+          <button onClick={toggleSave} className="hs-link" style={{ ...textButtonStyle, color: saved ? '#990000' : undefined, whiteSpace: 'nowrap' }}>
+            {saved ? 'Saved' : 'Save'}
+          </button>
+          <button onClick={handleShare} className="hs-link" style={{ ...textButtonStyle, whiteSpace: 'nowrap' }}>
+            Share
+          </button>
+          <button
+            onClick={handleCheckAndApply}
+            disabled={isExpired}
+            className="hs-btn-green"
+            style={{ flex: 1, ...(isExpired ? { background: '#cccccc', cursor: 'not-allowed' } : {}) }}
+          >
+            {isExpired ? "Closed" : applyLabel}
+          </button>
+        </div>
+        {reportButton && (
+          <p style={{ textAlign: 'center', marginTop: 6 }}>{reportButton}</p>
+        )}
       </div>
     </div>
   );

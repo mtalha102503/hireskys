@@ -108,33 +108,32 @@ export default function FAQPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-white font-sans text-black">
       <Navbar />
 
       {/* --- HERO HEADER --- */}
-      <div className="bg-[#111625] text-white pt-32 pb-16 px-4 text-center relative overflow-hidden">
+      <div className="bg-white text-black pt-32 pb-16 px-4 text-center relative overflow-hidden">
           {/* Background FX */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
           
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              <h1 className="text-4xl md:text-5xl font-black tracking-tight">Frequently Asked Questions</h1>
-              <p className="text-lg text-slate-400">Everything you need to know about the platform.</p>
+              <h1 className="hs-h1">Frequently Asked Questions</h1>
+              <p className="text-lg text-[#777777]">Everything you need to know about the platform.</p>
               
               {/* Search Bar */}
               <div className="relative max-w-lg mx-auto mt-8">
                   <input 
                     type="text" 
                     placeholder="Search e.g. 'Payment', 'WhatsApp'..." 
-                    className="w-full h-14 pl-12 pr-4 rounded-full bg-white/10 border border-white/10 backdrop-blur-md text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 outline-none transition"
+                    className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full pr-4 placeholder-slate-400"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
-                  <Search className="absolute left-4 top-4 text-slate-400" size={24} />
+                  <Search className="absolute left-4 top-4 text-[#777777]" size={24} />
               </div>
           </div>
       </div>
 
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
+      <div className="py-12 hs-wrap">
           
           {/* --- TABS (Categories) --- */}
           <div className="flex flex-wrap justify-center gap-2 mb-12">
@@ -142,10 +141,10 @@ export default function FAQPage() {
                   <button
                     key={cat}
                     onClick={() => { setActiveTab(cat); setOpenIndex(null); }}
-                    className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all border ${
+                    className={`px-5 py-2.5 rounded-full text-sm font-bold border${
                         activeTab === cat 
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-500/30' 
-                        : 'bg-white dark:bg-[#151b2d] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-indigo-300'
+                        ? 'bg-[#5cb85c] text-white border-[#999999]' 
+                        : 'bg-white text-[#555555] border-[#dddddd]'
                     }`}
                   >
                       {cat}
@@ -159,10 +158,10 @@ export default function FAQPage() {
                   filteredData.map((item, index) => (
                       <div 
                         key={index} 
-                        className={`bg-white dark:bg-[#151b2d] rounded-2xl border transition-all duration-300 overflow-hidden ${
+                        className={`bg-white rounded border overflow-hidden${
                             openIndex === index 
-                            ? 'border-indigo-500 shadow-md ring-1 ring-indigo-500/20' 
-                            : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                            ? 'border-[#999999]' 
+                            : 'border-[#dddddd] hover:border-slate-300'
                         }`}
                       >
                           <button 
@@ -171,20 +170,20 @@ export default function FAQPage() {
                           >
                               <div className="flex items-center gap-4">
                                   {/* Dynamic Icon based on Category */}
-                                  <div className={`p-2 rounded-lg shrink-0 ${openIndex === index ? 'bg-indigo-100 text-indigo-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+                                  <div className={`p-2 rounded-lg shrink-0${openIndex === index ? 'bg-[#eef4fb] text-[#0000cc]' : 'bg-white text-[#555555]'}`}>
                                       {item.category === 'Verification' ? <ShieldCheck size={20}/> :
                                        item.category === 'Job Alerts' ? <Zap size={20}/> :
                                        item.category === 'Payments' ? <DollarSign size={20}/> :
                                        item.category === 'Account' ? <Settings size={20}/> :
                                        <HelpCircle size={20}/>}
                                   </div>
-                                  <span className="font-bold text-lg text-slate-900 dark:text-white">{item.question}</span>
+                                  <span className="font-bold text-lg text-black">{item.question}</span>
                               </div>
-                              {openIndex === index ? <ChevronUp className="text-indigo-500"/> : <ChevronDown className="text-slate-400"/>}
+                              {openIndex === index ? <ChevronUp className="text-[#0000cc]"/> : <ChevronDown className="text-[#777777]"/>}
                           </button>
                           
                           <div 
-                            className={`px-6 md:pl-[5.5rem] text-slate-600 dark:text-slate-400 leading-relaxed overflow-hidden transition-all duration-300 ease-in-out ${
+                            className={`px-6 md:pl-[5.5rem] text-[#555555] leading-relaxed overflow-hidden${
                                 openIndex === index ? 'max-h-60 pb-6 opacity-100' : 'max-h-0 opacity-0'
                             }`}
                           >
@@ -194,19 +193,18 @@ export default function FAQPage() {
                   ))
               ) : (
                   <div className="text-center py-20">
-                      <p className="text-slate-500 text-lg">No questions found matching your search.</p>
-                      <button onClick={() => setSearchQuery("")} className="text-indigo-600 font-bold mt-2 hover:underline">Clear Search</button>
+                      <p className="text-[#555555] text-lg">No questions found matching your search.</p>
+                      <button onClick={() => setSearchQuery("")} className="text-[#0000cc] font-bold mt-2 hover:underline">Clear Search</button>
                   </div>
               )}
           </div>
 
           {/* --- STILL STUCK? --- */}
-          <div className="mt-20 p-8 md:p-12 bg-indigo-600 rounded-3xl text-center text-white relative overflow-hidden shadow-2xl">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
+          <div className="mt-20 p-8 md:p-12 bg-[#5cb85c] rounded text-center text-white relative overflow-hidden">
               <div className="relative z-10">
-                  <h2 className="text-3xl font-black mb-4">Still have questions?</h2>
+                  <h2 className="text-xl font-bold text-black mb-4">Still have questions?</h2>
                   <p className="text-indigo-100 mb-8 max-w-xl mx-auto">Can't find the answer you're looking for? Our support team is here to help you.</p>
-                  <Link href="/support" className="inline-flex items-center gap-2 px-8 py-4 bg-white text-indigo-600 font-bold rounded-xl shadow-lg hover:bg-indigo-50 transition transform hover:-translate-y-1">
+                  <Link href="/support" className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#0000cc] font-bold rounded hover:bg-[#eef4fb] transform">
                       Contact Support <User size={20}/>
                   </Link>
               </div>

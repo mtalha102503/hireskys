@@ -118,8 +118,8 @@ export default function EmbedJobBoard() {
   }, [jobs]);
 
 
-  if (loading) return <div className="flex justify-center p-10"><Loader2 className="animate-spin text-indigo-500" size={32} /></div>;
-  if (errorMsg) return <div className="text-red-500 text-center p-10 bg-red-50 font-bold rounded-2xl border border-red-200 max-w-2xl mx-auto mt-10">{errorMsg}</div>;
+  if (loading) return <div className="flex justify-center p-10"><Loader2 className="animate-spin text-[#0000cc]" size={32} /></div>;
+  if (errorMsg) return <div className="text-red-500 text-center p-10 bg-[#eef4fb] font-bold rounded border border-red-200 max-w-2xl mx-auto mt-10">{errorMsg}</div>;
 
   if (selectedJob) {
     return (
@@ -135,26 +135,26 @@ export default function EmbedJobBoard() {
         {jobs.map((job) => (
           <div 
             key={job.id} 
-            className="group flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 p-5 sm:p-6 bg-white border border-slate-200/70 rounded-2xl hover:border-indigo-300 hover:shadow-lg transition-all relative overflow-hidden"
+            className="group flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 p-5 sm:p-6 bg-white border border-slate-200/70 rounded relative overflow-hidden"
           >
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#5cb85c] opacity-0 group-hover:opacity-100"></div>
 
             <div className="flex-1 min-w-0 pl-2 sm:pl-1">
-              <h3 className="text-[1.1rem] sm:text-lg font-black text-slate-900 leading-tight group-hover:text-indigo-600 transition-colors line-clamp-2">
+              <h3 className="font-bold text-black">
                 {job.title}
               </h3>
               
-              <div className="flex flex-wrap items-center gap-2 mt-3 text-sm text-slate-500">
-                <span className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-md border border-slate-100 text-xs font-semibold max-w-full">
-                  <MapPin size={14} className="text-indigo-400 shrink-0"/> 
+              <div className="flex flex-wrap items-center gap-2 mt-3 text-sm text-[#555555]">
+                <span className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-md border border-[#dddddd] text-xs font-semibold max-w-full">
+                  <MapPin size={14} className="text-[#0000cc] shrink-0"/> 
                   <span className="line-clamp-1 break-all">{job.location || 'Remote'}</span>
                 </span>
                 
-                <span className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-md border border-slate-100 text-xs font-semibold whitespace-nowrap">
-                  <Briefcase size={14} className="text-indigo-400 shrink-0"/> {job.job_type || 'Full-time'}
+                <span className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-md border border-[#dddddd] text-xs font-semibold whitespace-nowrap">
+                  <Briefcase size={14} className="text-[#0000cc] shrink-0"/> {job.job_type || 'Full-time'}
                 </span>
 
-                <span className="flex items-center gap-1.5 bg-slate-50 text-slate-600 px-3 py-1.5 rounded-lg border border-slate-100 text-xs font-semibold tracking-wide">
+                <span className="flex items-center gap-1.5 bg-white text-[#555555] px-3 py-1.5 rounded-lg border border-[#dddddd] text-xs font-semibold tracking-wide">
                  <DollarSign size={14} className="text-emerald-400" /> {job.salary_range || 'Not Disclosed'}
                 </span>
               </div>
@@ -168,7 +168,7 @@ export default function EmbedJobBoard() {
                   window.parent.postMessage({ type: 'hireskys-scroll-to-top' }, '*');
                 }
               }} 
-              className="w-full md:w-auto shrink-0 px-6 py-3.5 bg-slate-900 text-white hover:bg-indigo-600 font-bold rounded-xl transition-all shadow-sm hover:shadow-indigo-500/20 active:scale-95 text-sm flex items-center justify-center"
+              className="w-full md:w-auto shrink-0 px-6 py-3.5 bg-white text-black hover:bg-[#4cae4c] font-bold rounded active:scale-95 text-sm flex items-center justify-center"
             >
               Apply Now 
             </button>
@@ -181,12 +181,12 @@ export default function EmbedJobBoard() {
           href={`https://www.hireskys.com?utm_source=embed_widget&utm_medium=powered_by_badge&utm_campaign=${slug || 'unknown'}`}
           target="_blank" 
           rel="noopener" 
-          className="group inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-slate-600 transition-all px-4 py-2 rounded-full hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-sm"
+          className="group inline-flex items-center gap-2 text-xs font-bold text-[#777777] hover:text-slate-600 px-4 py-2 rounded-full hover:bg-white border border-transparent hover:border-slate-200"
         >
           <span>Powered by</span>
           <div className="flex items-center gap-1.5">
-            <Image src="/logo2.png" alt="HireSkys" width={20} height={20} className="object-contain group-hover:scale-110 transition-transform" />
-            <span className="text-slate-900 font-black tracking-tight text-sm">HireSkys</span>
+            <Image src="/logo2.png" alt="HireSkys" width={20} height={20} className="object-contain" />
+            <span className="text-black font-bold tracking-tight text-sm">HireSkys</span>
           </div>
         </a>
       </div>

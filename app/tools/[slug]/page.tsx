@@ -9,8 +9,8 @@ import dynamic from 'next/dynamic';
 import SafetyWingClaimGuide from '@/components/SafetyWingClaimGuide';
 const YoutubeVideo = dynamic(() => import('@/components/YoutubeVideo'), {
   loading: () => (
-    <div className="w-full h-full bg-gray-100 dark:bg-gray-800 animate-pulse flex items-center justify-center">
-      <span className="text-gray-500 text-sm font-medium">Loading player...</span>
+    <div className="w-full h-full bg-white animate-pulse flex items-center justify-center">
+      <span className="text-[#555555] text-sm font-medium">Loading player...</span>
     </div>
   ),
 });
@@ -206,12 +206,12 @@ export default async function ToolDetailsPage({
       )}
 
       <Navbar />
-      <div className="min-h-screen bg-[#f8f9fc] dark:bg-[#0b0f19] text-gray-900 dark:text-gray-100 py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
+      <div className="min-h-screen bg-white text-black py-16 px-4 sm:px-6 lg:px-8">
+        <div className="hs-wrap">
           {/* Breadcrumb / Back Button */}
           <Link
             href="/tools"
-            className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-[#4F46E5] dark:hover:text-[#6366f1] mb-8 transition-colors"
+            className="inline-flex items-center text-sm font-medium text-[#555555] hover:text-[#4F46E5] mb-8"
           >
             <svg
               className="w-4 h-4 mr-2"
@@ -230,13 +230,13 @@ export default async function ToolDetailsPage({
           </Link>
 
           {/* Main Card Container */}
-          <div className="bg-white dark:bg-[#151b2b] rounded-3xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-800">
+          <div className="bg-white rounded overflow-hidden border border-[#dddddd]">
             {/* Header Section */}
-            <div className="p-8 md:p-12 border-b border-gray-100 dark:border-gray-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div className="p-8 md:p-12 border-b border-[#dddddd] flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
               <div className="flex-1 flex items-start gap-6">
                 {/* LOGO RENDERER — FIX: next/image for CLS/LCP */}
                 {tool.logo_url && (
-                  <div className="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 relative bg-white border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden shadow-sm flex items-center justify-center p-2">
+                  <div className="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 relative bg-white border border-[#dddddd] rounded overflow-hidden flex items-center justify-center p-2">
                     <Image
                       src={tool.logo_url}
                       alt={`${tool.name} logo`}
@@ -250,17 +250,17 @@ export default async function ToolDetailsPage({
                 {/* TITLE & BADGES */}
                 <div>
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="px-3 py-1 text-xs font-semibold text-[#4F46E5] bg-indigo-50 dark:bg-indigo-900/30 dark:text-indigo-300 rounded-full">
+                    <span className="px-3 py-1 text-xs font-semibold text-[#0000cc] bg-[#eef4fb] rounded-full">
                       {tool.category}
                     </span>
-                    <span className="px-3 py-1 text-xs font-semibold text-gray-500 bg-gray-100 dark:bg-gray-800 dark:text-gray-400 rounded-full">
+                    <span className="px-3 py-1 text-xs font-semibold text-[#555555] bg-white rounded-full">
                       {tool.pricing_model}
                     </span>
                   </div>
-                  <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-3">
+                  <h1 className="hs-h1 mb-3">
                     {tool.name}
                   </h1>
-                  <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-lg text-[#555555] leading-relaxed">
                     {tool.description}
                   </p>
                 </div>
@@ -272,11 +272,11 @@ export default async function ToolDetailsPage({
                   href={tool.affiliate_link}
                   target="_blank"
                   rel="sponsored nofollow noopener noreferrer"
-                  className="inline-flex items-center justify-center whitespace-nowrap px-7 py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-[#4F46E5] to-[#6366f1] hover:from-[#4338ca] hover:to-[#4F46E5] rounded-full transition-all duration-300 shadow-md hover:shadow-indigo-500/40 hover:-translate-y-1 w-full md:w-auto"
+                  className="inline-flex items-center justify-center whitespace-nowrap px-7 py-3.5 text-sm font-semibold text-black hover:from-[#4338ca] hover:to-[#4F46E5] rounded-full w-full md:w-auto"
                 >
                   Get {tool.name} Now
                   <svg
-                    className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1"
+                    className="w-4 h-4 ml-2 group-hover:translate-x-1"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -295,12 +295,12 @@ export default async function ToolDetailsPage({
             {/* 4. LIGHTWEIGHT YOUTUBE VIDEO (NO-INDEX & CACHED) */}
             {tool.youtube_video_id && (
               <div
-                className="bg-gray-50/50 dark:bg-[#0f1420]/50 p-6 md:p-12 border-b border-gray-100 dark:border-gray-800"
+                className="bg-gray-50/50 p-6 md:p-12 border-b border-[#dddddd]"
                 data-nosnippet
               >
                 <div className="max-w-3xl mx-auto">
                   <div className="flex items-center justify-center mb-6">
-                    <span className="bg-red-100 text-red-600 text-xs font-bold px-3 py-1 rounded-full flex items-center tracking-wide uppercase">
+                    <span className="bg-[#eef4fb] text-red-600 text-xs font-bold px-3 py-1 rounded-full flex items-center tracking-wide uppercase">
                       <svg
                         className="w-4 h-4 mr-1"
                         fill="currentColor"
@@ -311,7 +311,7 @@ export default async function ToolDetailsPage({
                       Demo Video
                     </span>
                   </div>
-                  <div className="rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-700 bg-black aspect-video relative">
+                  <div className="rounded overflow-hidden border border-[#dddddd] bg-black aspect-video relative">
                     <YoutubeVideo
                       id={tool.youtube_video_id}
                       title={`See how ${tool.name} works for remote teams`}
@@ -329,7 +329,7 @@ export default async function ToolDetailsPage({
             {tool.content && (
               <div className="p-8 md:p-12">
                 <div
-                  className="text-gray-800 dark:text-gray-200 leading-relaxed max-w-none"
+                  className="text-black leading-relaxed max-w-none"
                   dangerouslySetInnerHTML={{ __html: tool.content }}
                 />
               </div>

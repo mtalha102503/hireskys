@@ -125,15 +125,15 @@ export default function AdminSupportPanel() {
   };
 
   return (
-    <div className="h-screen bg-slate-50 dark:bg-[#050814] flex flex-col font-sans overflow-hidden">
+    <div className="h-screen bg-white flex flex-col font-sans overflow-hidden">
       
       {/* 📌 Navbar */}
-      <header className="h-16 bg-white dark:bg-[#111625] border-b border-slate-200 dark:border-slate-800 flex items-center px-6 shrink-0">
+      <header className="h-16 bg-white border-b border-[#dddddd] flex items-center px-6 shrink-0">
         <div className="flex items-center gap-3">
-          <div className="bg-indigo-600 p-2 rounded-lg text-white">
+          <div className="bg-[#5cb85c] p-2 rounded-lg text-white">
             <MessageSquare size={20} />
           </div>
-          <h1 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">HireSkys Support HQ</h1>
+          <h1 className="hs-h1">HireSkys Support HQ</h1>
         </div>
       </header>
 
@@ -141,37 +141,37 @@ export default function AdminSupportPanel() {
       <div className="flex flex-1 overflow-hidden">
         
         {/* 👈 LEFT SIDEBAR: Chat List */}
-        <aside className="w-80 bg-white dark:bg-[#0B0F19] border-r border-slate-200 dark:border-slate-800 flex flex-col">
-          <div className="p-4 border-b border-slate-100 dark:border-slate-800">
+        <aside className="w-80 bg-white border-r border-[#dddddd] flex flex-col">
+          <div className="p-4 border-b border-[#dddddd]">
             <div className="relative">
-              <Search className="absolute left-3 top-3 text-slate-400" size={16} />
+              <Search className="absolute left-3 top-3 text-[#777777]" size={16} />
               <input 
                 type="text" 
                 placeholder="Search employers..." 
-                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pl-10 pr-4 text-sm outline-none focus:border-indigo-500 transition-colors text-slate-900 dark:text-white"
+                className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-10 w-full pr-4"
               />
             </div>
           </div>
           
           <div className="flex-1 overflow-y-auto custom-scrollbar">
             {loadingRooms ? (
-              <div className="p-10 flex justify-center"><Loader2 className="animate-spin text-indigo-500" /></div>
+              <div className="p-10 flex justify-center"><Loader2 className="animate-spin text-[#0000cc]" /></div>
             ) : rooms.length === 0 ? (
-              <div className="p-10 text-center text-sm text-slate-500 font-medium">No active support chats.</div>
+              <div className="p-10 text-center text-sm text-[#555555] font-medium">No active support chats.</div>
             ) : (
-              <div className="divide-y divide-slate-50 dark:divide-slate-800/50">
+              <div className="divide-y divide-slate-50">
                 {rooms.map(room => (
                   <button 
                     key={room.id}
                     onClick={() => handleSelectRoom(room)}
-                    className={`w-full text-left p-4 flex items-center gap-3 transition-colors ${selectedRoom?.id === room.id ? 'bg-indigo-50 dark:bg-indigo-900/20 border-l-4 border-indigo-600' : 'hover:bg-slate-50 dark:hover:bg-slate-900/50 border-l-4 border-transparent'}`}
+                    className={`w-full text-left p-4 flex items-center gap-3${selectedRoom?.id === room.id ? 'bg-[#eef4fb] border-l-4 border-[#999999]' : 'hover:bg-[#eef4fb] border-l-4 border-transparent'}`}
                   >
-                    <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#eef4fb] flex items-center justify-center text-[#555555] shrink-0">
                       <User size={18} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">{room.company_name}</h4>
-                      <p className="text-xs text-slate-500 truncate">VIP Employer</p>
+                      <h4 className="text-sm font-bold text-black truncate">{room.company_name}</h4>
+                      <p className="text-xs text-[#555555] truncate">VIP Employer</p>
                     </div>
                   </button>
                 ))}
@@ -181,25 +181,25 @@ export default function AdminSupportPanel() {
         </aside>
 
         {/* 👉 RIGHT SIDE: Chat Interface */}
-        <main className="flex-1 flex flex-col bg-slate-50/50 dark:bg-[#050814]/50 relative">
+        <main className="flex-1 flex flex-col bg-slate-50/50 relative">
           
           {!selectedRoom ? (
-            <div className="flex-1 flex flex-col items-center justify-center text-slate-400">
+            <div className="flex-1 flex flex-col items-center justify-center text-[#777777]">
               <MessageSquare size={60} className="mb-4 opacity-20" />
-              <h2 className="text-xl font-bold text-slate-700 dark:text-slate-300">No Chat Selected</h2>
+              <h2 className="text-xl font-bold text-black">No Chat Selected</h2>
               <p className="text-sm mt-1">Select an employer from the left to start replying.</p>
             </div>
           ) : (
             <>
               {/* Chat Header */}
-              <div className="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111625] flex items-center px-6 shrink-0 shadow-sm z-10">
+              <div className="h-16 border-b border-[#dddddd] bg-white flex items-center px-6 shrink-0 z-10">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                  <div className="w-10 h-10 rounded-full bg-[#eef4fb] flex items-center justify-center text-[#0000cc]">
                     <User size={18} />
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 dark:text-white leading-tight">{selectedRoom.company_name}</h3>
-                    <p className="text-[10px] text-emerald-500 font-medium flex items-center gap-1">
+                    <h3 className="font-bold text-black">{selectedRoom.company_name}</h3>
+                    <p className="text-[10px] text-[#008000] font-medium flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online
                     </p>
                   </div>
@@ -209,25 +209,25 @@ export default function AdminSupportPanel() {
               {/* Messages Area */}
               <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
                 {loadingMessages ? (
-                  <div className="flex justify-center items-center h-full"><Loader2 className="animate-spin text-indigo-500" /></div>
+                  <div className="flex justify-center items-center h-full"><Loader2 className="animate-spin text-[#0000cc]" /></div>
                 ) : (
                   messages.map((msg, index) => {
                     const isAdmin = msg.sender_id === adminId; // Agar tumne bheja hai
 
                     return (
-                      <div key={index} className={`flex flex-col ${isAdmin ? 'items-end' : 'items-start'}`}>
-                        <div className={`max-w-[70%] p-4 rounded-2xl text-sm shadow-sm ${
+                      <div key={index} className={`flex flex-col${isAdmin ? 'items-end' : 'items-start'}`}>
+                        <div className={`max-w-[70%] p-4 rounded text-sm${
                           isAdmin 
-                            ? 'bg-indigo-600 text-white rounded-tr-sm' 
-                            : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-tl-sm'
+                            ? 'bg-[#5cb85c] text-white rounded-tr-sm' 
+                            : 'bg-white border border-[#dddddd] text-black rounded-tl-sm'
                         }`}>
                           {msg.content}
                         </div>
                         <div className="flex items-center gap-1 mt-1 px-1">
-                          <span className="text-[10px] text-slate-400 font-medium">
+                          <span className="text-[10px] text-[#777777] font-medium">
                             {isAdmin ? 'You' : 'Employer'} • {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
-                          {isAdmin && <CheckCircle2 size={12} className="text-indigo-400" />}
+                          {isAdmin && <CheckCircle2 size={12} className="text-[#0000cc]" />}
                         </div>
                       </div>
                     );
@@ -237,11 +237,11 @@ export default function AdminSupportPanel() {
               </div>
 
               {/* Input Area */}
-              <div className="p-4 bg-white dark:bg-[#111625] border-t border-slate-200 dark:border-slate-800 shrink-0">
-                <form onSubmit={handleSendMessage} className="max-w-4xl mx-auto flex gap-3 items-end">
+              <div className="p-4 bg-white border-t border-[#dddddd] shrink-0">
+                <form onSubmit={handleSendMessage} className="hs-wrap flex gap-3 items-end">
                   <textarea 
                     placeholder="Type your reply to the employer..." 
-                    className="flex-1 max-h-32 min-h-[50px] text-sm p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-colors resize-none text-slate-900 dark:text-white custom-scrollbar shadow-inner"
+                    className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black flex-1 max-h-32 min-h-[50px] resize-none text-black custom-scrollbar"
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     onKeyDown={(e) => {
@@ -254,7 +254,7 @@ export default function AdminSupportPanel() {
                   <button 
                     type="submit"
                     disabled={!newMessage.trim() || sending}
-                    className="w-12 h-12 shrink-0 bg-indigo-600 text-white rounded-full flex items-center justify-center hover:bg-indigo-700 hover:scale-105 transition-all disabled:opacity-50 disabled:hover:scale-100 shadow-lg shadow-indigo-500/30"
+                    className="hs-btn-green w-12 shrink-0 flex items-center justify-center disabled:opacity-50 disabled:hover:scale-100"
                   >
                     {sending ? <Loader2 size={20} className="animate-spin" /> : <Send size={18} className="-ml-0.5" />}
                   </button>

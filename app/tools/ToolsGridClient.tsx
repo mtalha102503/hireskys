@@ -31,10 +31,10 @@ export default function ToolsGridClient({ tools, categories, activeCategory }: T
             <Link
               key={category}
               href={href}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`px-5 py-2 rounded-full text-sm font-medium${
                 isActive
-                  ? 'bg-[#111827] text-white dark:bg-white dark:text-black shadow-md'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-[#151b2b] dark:text-gray-400 dark:border-gray-800 dark:hover:bg-gray-800'
+                  ? 'bg-[#5cb85c] text-white border border-[#5cb85c]'
+                  : 'bg-white text-[#555555] border border-[#dddddd] hover:bg-[#eef4fb]'
               }`}
             >
               {category}
@@ -48,18 +48,18 @@ export default function ToolsGridClient({ tools, categories, activeCategory }: T
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {tools.map((tool) => (
             <Link href={`/tools/${tool.slug}`} key={tool.slug}>
-              <div className="group bg-white dark:bg-[#151b2b] p-6 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-[#4F46E5] dark:hover:border-[#6366f1] hover:shadow-xl transition-all duration-300 h-full flex flex-col cursor-pointer">
+              <div className="group bg-white p-6 rounded border border-[#dddddd] hover:border-[#999999] h-full flex flex-col cursor-pointer">
                 <div className="flex justify-between items-start mb-4">
-                  <span className="inline-block px-3 py-1 text-xs font-semibold text-[#4F46E5] bg-indigo-50 dark:bg-indigo-900/30 dark:text-indigo-300 rounded-full">
+                  <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0000cc] bg-[#eef4fb] rounded-full">
                     {tool.category}
                   </span>
-                  <span className="inline-block px-3 py-1 text-xs font-semibold text-gray-500 bg-gray-100 dark:bg-gray-800 dark:text-gray-400 rounded-full">
+                  <span className="inline-block px-3 py-1 text-xs font-semibold text-[#555555] bg-white rounded-full">
                     {tool.pricing_model}
                   </span>
                 </div>
 
                 {tool.logo_url && (
-                  <div className="w-14 h-14 mb-4 relative bg-white border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-sm flex items-center justify-center p-2">
+                  <div className="w-14 h-14 mb-4 relative bg-white border border-[#dddddd] rounded overflow-hidden flex items-center justify-center p-2">
                     <Image
                       src={tool.logo_url}
                       alt={`${tool.name} logo`}
@@ -70,14 +70,14 @@ export default function ToolsGridClient({ tools, categories, activeCategory }: T
                   </div>
                 )}
 
-                <h2 className="text-2xl font-bold mb-2 group-hover:text-[#4F46E5] dark:group-hover:text-[#6366f1] transition-colors">
+                <h2 className="text-xl font-bold text-black mb-2">
                   {tool.name}
                 </h2>
-                <p className="text-gray-600 dark:text-gray-400 flex-grow text-sm leading-relaxed">
+                <p className="text-[#555555] flex-grow text-sm leading-relaxed">
                   {tool.description}
                 </p>
 
-                <div className="mt-6 flex items-center text-[#4F46E5] dark:text-[#6366f1] font-semibold text-sm">
+                <div className="mt-6 flex items-center text-[#0000cc] font-semibold text-sm">
                   View Details & Demo &rarr;
                 </div>
               </div>
@@ -85,7 +85,7 @@ export default function ToolsGridClient({ tools, categories, activeCategory }: T
           ))}
         </div>
       ) : (
-        <p className="text-center text-gray-500 py-10">No tools found for this category.</p>
+        <p className="text-center text-[#555555] py-10">No tools found for this category.</p>
       )}
     </div>
   );

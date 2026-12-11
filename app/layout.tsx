@@ -5,7 +5,6 @@ import ConditionalChat from '@/components/ConditionalChat';
 import { ThemeProvider } from "@/components/theme-provider";
 import Footer from "@/components/Footer";
 import AtsFooter from "@/components/AtsFooter";
-import NextTopLoader from 'nextjs-toploader';
 import PixFutureStickyFooter from "@/components/PixFutureStickyFooter";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -14,7 +13,7 @@ import PlatformFeedback from '@/components/PlatformFeedback';
 // 🎨 VIEWPORT SETTINGS — single light themeColor: the site no longer follows
 // the OS color scheme (see ThemeProvider below), so one value is enough.
 export const viewport: Viewport = {
-  themeColor: "#f8fafc",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -142,23 +141,9 @@ export default function RootLayout({
         />
         {/* ⚡ AD SPEED: PixFuture ad server se pehle hi connection tayyar rakho,
             taake ad scripts bina DNS/connection delay ke foran load hon */}
-        {/* Jost font via Google Fonts <link> (next/font hata diya — bundle slim) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+        {/* System font only (Arial/Helvetica) — no webfont, lightweight design */}
         <link rel="preconnect" href="https://served-by.pixfuture.com" />
         <link rel="dns-prefetch" href="https://served-by.pixfuture.com" />
-        {/* EZOIC: privacy (CMP) scripts + header tag - Ezoic docs order:
-            privacy scripts in <head>, header code before </head>. */}
-        <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js" />
-        <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js" />
-        <script async src="//www.ezojs.com/ezoic/sa.min.js" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];`,
-          }}
-        />
-        <script src="//ezoicanalytics.com/analytics.js" />
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
@@ -169,18 +154,10 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+      <body className="min-h-screen bg-white text-black font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <NextTopLoader 
-          color="#6366f1"
-          initialPosition={0.08}
-          crawlSpeed={200}
-          height={3}
-          showSpinner={false}
-          shadow="0 0 10px #6366f1,0 0 5px #6366f1"
         />
         <ThemeProvider
           attribute="class"
@@ -206,11 +183,11 @@ export default function RootLayout({
               still load unconditionally in this layout; wiring real consent
               gating (GA consent mode) is a separate follow-up. */}
           <div id="cookie-notice" className="fixed inset-x-0 bottom-[100px] z-50 hidden px-3 pb-2">
-            <p className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-slate-200 bg-white/95 px-4 py-2 text-center text-xs text-slate-600 shadow-lg backdrop-blur">
+            <p className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 border border-gray-300 bg-white px-4 py-2 text-center text-sm text-black">
               We use cookies for analytics &amp; ads.
-              <a href="/cookie-policy" className="font-semibold text-indigo-600 hover:underline">Cookie Policy</a>
-              <button type="button" data-consent="accepted" className="rounded-full bg-indigo-600 px-3 py-1 font-bold text-white">Accept</button>
-              <button type="button" data-consent="rejected" className="rounded-full bg-slate-100 px-3 py-1 font-bold text-slate-600">Reject</button>
+              <a href="/cookie-policy" className="hs-link">Cookie Policy</a>
+              <button type="button" data-consent="accepted" className="hs-btn-green" style={{ padding: "4px 14px", fontSize: 14 }}>Accept</button>
+              <button type="button" data-consent="rejected" className="hs-link" style={{ fontSize: 14 }}>Reject</button>
             </p>
           </div>
           <script

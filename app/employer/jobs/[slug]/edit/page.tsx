@@ -185,38 +185,38 @@ const formatLocation = (loc: string) => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-[70vh] gap-3">
-        <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
-        <p className="text-slate-500 font-medium animate-pulse">Loading job details...</p>
+        <Loader2 className="w-8 h-8 text-[#0000cc] animate-spin" />
+        <p className="text-[#555555] font-medium animate-pulse">Loading job details...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto pb-10 animate-in fade-in duration-500">
+    <div className="hs-wrap pb-10 animate-in fade-in">
       
       {/* 📌 Header */}
       <div className="flex items-center gap-4 mb-8">
-        <Link href="/employer/jobs" className="p-2.5 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-xl text-slate-500 hover:text-indigo-600 transition-colors">
+        <Link href="/employer/jobs" className="p-2.5 bg-white border border-[#dddddd] rounded text-[#555555] hover:text-[#0000cc]">
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+          <h1 className="hs-h1">
             Edit Job 
-            <span className="text-xs font-bold bg-amber-100 text-amber-600 px-3 py-1 rounded-full uppercase tracking-wider ml-2 border border-amber-200">Edit Mode</span>
+            <span className="text-xs font-bold bg-[#eef4fb] text-[#333333] px-3 py-1 rounded-full uppercase tracking-wider ml-2 border border-amber-200">Edit Mode</span>
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1 font-medium text-sm">
+          <p className="text-[#555555] mt-1 font-medium text-sm">
             Update your job details below. Core details are locked to prevent abuse.
           </p>
         </div>
       </div>
 
       {success ? (
-        <div className="bg-white dark:bg-[#111625] p-10 rounded-3xl border border-emerald-200 dark:border-emerald-900/50 text-center shadow-xl">
-          <div className="h-20 w-20 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6">
+        <div className="bg-white p-10 rounded border border-emerald-200 text-center">
+          <div className="h-20 w-20 bg-[#eef4fb] text-[#008000] rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle size={40} />
           </div>
-          <h2 className="text-3xl font-bold mb-3 text-slate-900 dark:text-white">Job Updated Successfully!</h2>
-          <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-md mx-auto">
+          <h2 className="text-xl font-bold text-black mb-3">Job Updated Successfully!</h2>
+          <p className="text-[#555555] mb-8 max-w-md mx-auto">
             Your changes have been saved and are now live. Redirecting back to your postings...
           </p>
         </div>
@@ -224,9 +224,9 @@ const formatLocation = (loc: string) => {
         <form onSubmit={handleUpdate} className="space-y-8">
           
           {/* SECTION 1: JOB DETAILS */}
-          <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            <h2 className="text-xl font-bold flex items-center gap-3 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
-              <div className="p-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg text-indigo-600 dark:text-indigo-400">
+          <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd]">
+            <h2 className="text-xl font-bold text-black mb-6">
+              <div className="p-2 bg-[#eef4fb] rounded-lg text-[#0000cc]">
                 <Briefcase size={20}/> 
               </div>
               Job Details
@@ -235,9 +235,9 @@ const formatLocation = (loc: string) => {
             <div className="space-y-6">
               {/* 🔒 LOCKED TITLE */}
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2 flex justify-between items-center">
+                <label className="block text-xs font-bold uppercase text-[#555555] mb-2 flex justify-between items-center">
                   <span>Job Title *</span>
-                  <span className="flex items-center gap-1 text-[10px] bg-red-50 text-red-500 border border-red-200 px-2 py-0.5 rounded uppercase tracking-wider font-bold">
+                  <span className="flex items-center gap-1 text-[10px] bg-[#eef4fb] text-red-500 border border-red-200 px-2 py-0.5 rounded uppercase tracking-wider font-bold">
                     <Lock size={10} /> Locked
                   </span>
                 </label>
@@ -246,7 +246,7 @@ const formatLocation = (loc: string) => {
                     type="text" 
                     value={formData.title}
                     disabled={true}
-                    className="w-full p-4 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 cursor-not-allowed dark:bg-[#0a0d16] dark:border-slate-800 dark:text-slate-500 font-medium text-lg"
+                    className="hs-input w-full text-[#555555] cursor-not-allowed font-medium"
                   />
                 </div>
                 <div className="mt-2 flex items-center justify-between">
@@ -256,7 +256,7 @@ const formatLocation = (loc: string) => {
                   <Link 
                     href="/blog/how-hireskys-ats-works#locked-fields" 
                     target="_blank"
-                    className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold hover:underline"
+                    className="text-[10px] text-[#0000cc] font-bold hover:underline"
                   >
                     Learn why
                   </Link>
@@ -266,13 +266,13 @@ const formatLocation = (loc: string) => {
               {/* Editable Fields Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-2">Location</label>
+                  <label className="block text-xs font-bold uppercase text-[#777777] mb-2">Location</label>
                   <div className="relative">
-                    <MapPin className="absolute left-4 top-4 text-slate-400" size={18}/>
+                    <MapPin className="absolute left-4 top-4 text-[#777777]" size={18}/>
                     <input 
                       type="text" 
                       placeholder="e.g. Remote (PST)"
-                      className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white"
+                      className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full"
                       value={formData.location}
                       onChange={(e) => setFormData({...formData, location: e.target.value})}
                     />
@@ -280,11 +280,11 @@ const formatLocation = (loc: string) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-2">Job Type</label>
+                  <label className="block text-xs font-bold uppercase text-[#777777] mb-2">Job Type</label>
                   <div className="relative">
-                    <Clock className="absolute left-4 top-4 text-slate-400" size={18}/>
+                    <Clock className="absolute left-4 top-4 text-[#777777]" size={18}/>
                     <select 
-                      className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all appearance-none text-slate-900 dark:text-white"
+                      className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full appearance-none"
                       value={formData.jobType}
                       onChange={(e) => setFormData({...formData, jobType: e.target.value})}
                     >
@@ -294,13 +294,13 @@ const formatLocation = (loc: string) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-2">Salary Range</label>
+                  <label className="block text-xs font-bold uppercase text-[#777777] mb-2">Salary Range</label>
                   <div className="relative">
-                    <DollarSign className="absolute left-4 top-4 text-slate-400" size={18}/>
+                    <DollarSign className="absolute left-4 top-4 text-[#777777]" size={18}/>
                     <input 
                       type="text" 
                       placeholder="e.g. $80k - $120k" 
-                      className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white"
+                      className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full"
                       value={formData.salary}
                       onChange={(e) => setFormData({...formData, salary: e.target.value})}
                     />
@@ -308,11 +308,11 @@ const formatLocation = (loc: string) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-400 mb-2">Experience Level</label>
+                  <label className="block text-xs font-bold uppercase text-[#777777] mb-2">Experience Level</label>
                   <div className="relative">
-                    <Award className="absolute left-4 top-4 text-slate-400" size={18}/>
+                    <Award className="absolute left-4 top-4 text-[#777777]" size={18}/>
                     <select 
-                      className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all appearance-none text-slate-900 dark:text-white"
+                      className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full appearance-none"
                       value={formData.experience}
                       onChange={(e) => setFormData({...formData, experience: e.target.value})}
                     >
@@ -325,36 +325,36 @@ const formatLocation = (loc: string) => {
           </div>
 
           {/* SECTION 2: DESCRIPTION (Editable) */}
-          <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4 relative z-10">
-                <h2 className="text-xl font-bold flex items-center gap-3">
-                  <div className="p-2 bg-pink-100 dark:bg-pink-900/30 rounded-lg text-pink-600 dark:text-pink-400">
+          <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-[#dddddd] pb-4 relative z-10">
+                <h2 className="text-xl font-bold text-black">
+                  <div className="p-2 bg-[#eef4fb] rounded-lg text-[#333333]">
                     <FileText size={20}/> 
                   </div>
                   Job Description *
                 </h2>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 transition-all duration-300 bg-white dark:bg-[#0B0F19]">
+            <div className="rounded overflow-hidden border-2 border-[#dddddd] focus-within:border-indigo-500 bg-white">
               <ReactQuill 
                 theme="snow"
                 value={formData.description}
                 onChange={(value) => setFormData({...formData, description: value})}
                 modules={modules}
-                className="text-slate-900 dark:text-white"
+                className="text-black"
               />
             </div>
           </div>
 
           {/* SECTION 2.5: SCREENING QUESTIONS (Editable) */}
-          <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            <h2 className="text-xl font-bold flex items-center gap-3 mb-2">
-              <div className="p-2 bg-fuchsia-100 dark:bg-fuchsia-900/30 rounded-lg text-fuchsia-600 dark:text-fuchsia-400">
+          <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd]">
+            <h2 className="text-xl font-bold text-black mb-2">
+              <div className="p-2 bg-[#eef4fb] rounded-lg text-[#333333]">
                 <HelpCircle size={20}/> 
               </div>
               Screening Questions
             </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <p className="text-sm text-[#555555] mb-6 border-b border-[#dddddd] pb-4">
               Add or remove screening questions for candidates.
             </p>
 
@@ -362,7 +362,7 @@ const formatLocation = (loc: string) => {
               <input 
                 type="text" 
                 placeholder="Type your question here..." 
-                className="flex-1 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium"
+                className="hs-input flex-1 text-black font-medium"
                 value={newQuestion}
                 onChange={(e) => setNewQuestion(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addQuestion(); } }}
@@ -371,26 +371,26 @@ const formatLocation = (loc: string) => {
                 type="button"
                 onClick={addQuestion}
                 disabled={!newQuestion.trim()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 font-bold rounded-xl hover:bg-indigo-100 transition-colors disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#eef4fb] text-[#0000cc] font-bold rounded hover:bg-[#eef4fb] disabled:opacity-50"
               >
                 <Plus size={18} /> Add
               </button>
             </div>
 
             {formData.screeningQuestions.length > 0 && (
-              <div className="space-y-3 animate-in fade-in duration-300">
+              <div className="space-y-3 animate-in fade-in">
                 {formData.screeningQuestions.map((q, index) => (
-                  <div key={index} className="flex items-start justify-between gap-4 p-4 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700">
+                  <div key={index} className="flex items-start justify-between gap-4 p-4 rounded bg-white border border-[#dddddd]">
                     <div className="flex gap-3">
-                      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-400 shrink-0 mt-0.5">
+                      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#eef4fb] text-xs font-bold text-[#555555] shrink-0 mt-0.5">
                         {index + 1}
                       </span>
-                      <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{q}</p>
+                      <p className="text-sm font-medium text-[#333333]">{q}</p>
                     </div>
                     <button 
                       type="button" 
                       onClick={() => removeQuestion(index)}
-                      className="text-slate-400 hover:text-red-500 transition-colors p-1"
+                      className="text-[#777777] hover:text-red-500 p-1"
                     >
                       <Trash2 size={18} />
                     </button>
@@ -401,15 +401,15 @@ const formatLocation = (loc: string) => {
           </div>
 
           {/* SECTION 3: 🔒 LOCKED CATEGORY & SKILLS */}
-          <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
-            <h2 className="text-xl font-bold flex items-center justify-between gap-3 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4 relative z-10">
+          <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd] relative overflow-hidden">
+            <h2 className="text-xl font-bold text-black mb-6">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg text-orange-600 dark:text-orange-400">
+                <div className="p-2 bg-[#eef4fb] rounded-lg text-[#333333]">
                   <Layers size={20}/> 
                 </div>
                 Category & Skills
               </div>
-              <span className="flex items-center gap-1 text-[10px] bg-red-50 text-red-500 border border-red-200 px-2 py-0.5 rounded uppercase tracking-wider font-bold">
+              <span className="flex items-center gap-1 text-[10px] bg-[#eef4fb] text-red-500 border border-red-200 px-2 py-0.5 rounded uppercase tracking-wider font-bold">
                 <Lock size={10} /> Locked
               </span>
             </h2>
@@ -425,19 +425,19 @@ const formatLocation = (loc: string) => {
                     key={catName} 
                     type="button"
                     disabled={true}
-                    className={`relative flex flex-col items-center justify-center p-5 rounded-2xl border-2 transition-all cursor-not-allowed ${
+                    className={`relative flex flex-col items-center justify-center p-5 rounded border-2 cursor-not-allowed${
                       isSelected 
-                      ? 'bg-indigo-50 dark:bg-indigo-500/10 border-indigo-500 shadow-sm' 
-                      : 'bg-slate-50 dark:bg-[#0B0F19] border-slate-200 dark:border-slate-800'
+                      ? 'bg-[#eef4fb] border-[#999999]' 
+                      : 'bg-white border-[#dddddd]'
                     }`}
                   >
                     {isSelected && (
-                      <div className="absolute top-3 right-3 text-indigo-500">
+                      <div className="absolute top-3 right-3 text-[#0000cc]">
                         <CheckCircle size={16} strokeWidth={3} />
                       </div>
                     )}
-                    <Icon size={28} className={`mb-3 ${isSelected ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`}/>
-                    <span className={`text-sm font-bold text-center ${isSelected ? 'text-indigo-900 dark:text-indigo-100' : 'text-slate-600 dark:text-slate-400'}`}>
+                    <Icon size={28} className={`mb-3${isSelected ? 'text-[#0000cc]' : 'text-[#777777]'}`}/>
+                    <span className={`text-sm font-bold text-center${isSelected ? 'text-indigo-900' : 'text-[#555555]'}`}>
                       {catName}
                     </span>
                   </button>
@@ -446,13 +446,13 @@ const formatLocation = (loc: string) => {
             </div>
 
             {/* Locked Tags */}
-            <div className="bg-slate-50 dark:bg-[#0B0F19] p-6 rounded-2xl border border-slate-100 dark:border-slate-800/50 opacity-70">
-              <label className="text-sm font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider mb-4 block">
+            <div className="bg-white p-6 rounded border border-[#dddddd] opacity-70">
+              <label className="text-sm font-bold uppercase text-[#555555] tracking-wider mb-4 block">
                 Selected Skills (Locked)
               </label>
               <div className="flex flex-wrap gap-3">
                 {formData.tags.map((tag) => (
-                  <div key={tag} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-indigo-600 border border-indigo-600 text-white cursor-not-allowed">
+                  <div key={tag} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-[#5cb85c] border border-[#999999] text-white cursor-not-allowed">
                     {tag} <CheckCircle size={16} />
                   </div>
                 ))}
@@ -460,16 +460,16 @@ const formatLocation = (loc: string) => {
             </div>
           </div>
           {/* SECTION 4: ⚙️ APPLICATION FORM SETTINGS */}
-          <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4 relative z-10">
+          <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-[#dddddd] pb-4 relative z-10">
               <div>
-                <h2 className="text-xl font-bold flex items-center gap-3">
-                  <div className="p-2 bg-teal-100 dark:bg-teal-900/30 rounded-lg text-teal-600 dark:text-teal-400">
+                <h2 className="text-xl font-bold text-black">
+                  <div className="p-2 bg-[#eef4fb] rounded-lg text-[#333333]">
                     <FileText size={20}/> 
                   </div>
                   Application Form Settings
                 </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 ml-1">
+                <p className="text-sm text-[#555555] mt-2 ml-1">
                   Customize what candidates see when they apply for this role.
                 </p>
               </div>
@@ -477,13 +477,13 @@ const formatLocation = (loc: string) => {
 
             <div className="space-y-4">
               {/* Cover Letter Setting */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-[#0B0F19]/50 hover:border-teal-200 dark:hover:border-teal-900/50 transition-colors gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded border border-[#dddddd] bg-slate-50/50 hover:border-teal-200 gap-4">
                 <div>
-                  <h4 className="font-bold text-sm text-slate-800 dark:text-slate-200">Cover Letter</h4>
-                  <p className="text-[11px] text-slate-500">Ask candidates to write a custom cover letter.</p>
+                  <h4 className="font-bold text-sm text-black">Cover Letter</h4>
+                  <p className="text-[11px] text-[#555555]">Ask candidates to write a custom cover letter.</p>
                 </div>
                 <select 
-                  className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 py-2 pl-3 pr-8 rounded-lg focus:outline-none focus:border-teal-500 cursor-pointer"
+                  className="hs-input text-xs font-bold text-[#333333] pl-3 pr-8 cursor-pointer"
                   value={formData.formConfig.coverLetter}
                   onChange={(e) => setFormData({
                     ...formData, 
@@ -497,13 +497,13 @@ const formatLocation = (loc: string) => {
               </div>
 
               {/* Portfolio Setting */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-[#0B0F19]/50 hover:border-teal-200 dark:hover:border-teal-900/50 transition-colors gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded border border-[#dddddd] bg-slate-50/50 hover:border-teal-200 gap-4">
                 <div>
-                  <h4 className="font-bold text-sm text-slate-800 dark:text-slate-200">Portfolio / Website</h4>
-                  <p className="text-[11px] text-slate-500">Useful for design, dev, or writing roles.</p>
+                  <h4 className="font-bold text-sm text-black">Portfolio / Website</h4>
+                  <p className="text-[11px] text-[#555555]">Useful for design, dev, or writing roles.</p>
                 </div>
                 <select 
-                  className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 py-2 pl-3 pr-8 rounded-lg focus:outline-none focus:border-teal-500 cursor-pointer"
+                  className="hs-input text-xs font-bold text-[#333333] pl-3 pr-8 cursor-pointer"
                   value={formData.formConfig.portfolio}
                   onChange={(e) => setFormData({
                     ...formData, 
@@ -517,13 +517,13 @@ const formatLocation = (loc: string) => {
               </div>
 
               {/* LinkedIn Setting */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-[#0B0F19]/50 hover:border-teal-200 dark:hover:border-teal-900/50 transition-colors gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded border border-[#dddddd] bg-slate-50/50 hover:border-teal-200 gap-4">
                 <div>
-                  <h4 className="font-bold text-sm text-slate-800 dark:text-slate-200">LinkedIn Profile</h4>
-                  <p className="text-[11px] text-slate-500">Link to candidate's professional profile.</p>
+                  <h4 className="font-bold text-sm text-black">LinkedIn Profile</h4>
+                  <p className="text-[11px] text-[#555555]">Link to candidate's professional profile.</p>
                 </div>
                 <select 
-                  className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 py-2 pl-3 pr-8 rounded-lg focus:outline-none focus:border-teal-500 cursor-pointer"
+                  className="hs-input text-xs font-bold text-[#333333] pl-3 pr-8 cursor-pointer"
                   value={formData.formConfig.linkedin}
                   onChange={(e) => setFormData({
                     ...formData, 
@@ -543,7 +543,7 @@ const formatLocation = (loc: string) => {
             <button 
               type="submit" 
               disabled={saving}
-              className="px-10 py-4 bg-indigo-600 text-white text-lg font-bold rounded-2xl hover:bg-indigo-700 transition-all shadow-xl hover:-translate-y-1 flex items-center justify-center gap-3 disabled:opacity-70"
+              className="hs-btn-green flex items-center justify-center gap-3 disabled:opacity-70"
             >
               {saving ? <Loader2 className="animate-spin" /> : 'Save Changes'}
             </button>

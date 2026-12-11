@@ -9,7 +9,7 @@ import { Send, Bot, Sparkles, User, ArrowLeft, Globe, Loader2, ExternalLink, Arr
 
 const markdownComponents = {
   a: (props: any) => (
-    <a {...props} target="_blank" className="text-violet-500 underline break-all" />
+    <a {...props} target="_blank" className="text-[#0000cc] underline break-all" />
   ),
   p: (props: any) => (
     <p {...props} className="break-words" />
@@ -34,10 +34,10 @@ const SourceCard = ({ src }: { src: { title: string; url: string } }) => {
       href={src.url} 
       target="_blank" 
       rel="noopener noreferrer"
-      className="flex flex-col justify-between p-3 rounded-xl bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-violet-500/50 hover:bg-white dark:hover:bg-white/10 transition-all group min-w-[140px] max-w-[180px] h-full shadow-sm dark:shadow-none"
+      className="flex flex-col justify-between p-3 rounded bg-white/50 border border-[#dddddd] hover:bg-white group min-w-[140px] max-w-[180px] h-full"
     >
       <div className="flex items-start justify-between mb-2">
-        <div className="p-1.5 bg-white dark:bg-white/10 rounded-lg group-hover:scale-110 transition-transform shadow-sm">
+        <div className="p-1.5 bg-white rounded-lg">
             <img 
                 src={faviconUrl} 
                 alt="icon" 
@@ -45,14 +45,14 @@ const SourceCard = ({ src }: { src: { title: string; url: string } }) => {
                 onError={(e) => { e.currentTarget.style.display = 'none'; }} 
             />
         </div>
-        <ExternalLink size={14} className="text-slate-400 group-hover:text-violet-500 dark:group-hover:text-violet-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+        <ExternalLink size={14} className="text-[#777777] group-hover:text-violet-500 opacity-0 group-hover:opacity-100" />
       </div>
       
       <div>
-        <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1 truncate">
+        <p className="text-[10px] font-bold text-[#777777] uppercase tracking-wider mb-1 truncate">
             {domain}
         </p>
-        <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-2 leading-relaxed group-hover:text-violet-600 dark:group-hover:text-violet-200 transition-colors">
+        <p className="text-xs font-semibold text-[#333333] line-clamp-2 leading-relaxed group-hover:text-violet-600">
             {src.title}
         </p>
       </div>
@@ -148,27 +148,25 @@ function HyrizonContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 font-sans flex flex-col relative overflow-hidden selection:bg-violet-500/30">
+    <div className="min-h-screen bg-white text-black font-sans flex flex-col relative overflow-hidden">
       
       {/* Background Glows */}
       <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-violet-500/10 dark:bg-violet-600/10 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-fuchsia-500/10 dark:bg-fuchsia-600/10 rounded-full blur-[120px]" />
       </div>
 
       <Navbar />
 
       {/* Header */}
       <div className="pt-24 pb-2 px-4 sticky top-0 z-30 pointer-events-none">
-        <div className="max-w-4xl mx-auto flex items-center justify-between pointer-events-auto">
+        <div className="hs-wrap flex items-center justify-between pointer-events-auto">
             <button 
                 onClick={() => router.push('/')} 
-                className="group flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/70 dark:bg-[#151b2d]/70 backdrop-blur-md border border-slate-200 dark:border-white/10 shadow-sm hover:shadow-md hover:border-violet-500/30 dark:hover:border-violet-500/50 transition-all duration-300"
+                className="group flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/70 border border-[#dddddd]"
             >
-                <div className="p-1 rounded-full bg-slate-100 dark:bg-white/5 group-hover:bg-violet-100 dark:group-hover:bg-violet-500/20 transition-colors">
-                    <ArrowLeft size={14} className="text-slate-500 dark:text-slate-400 group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors group-hover:-translate-x-0.5 transform duration-300" /> 
+                <div className="p-1 rounded-full bg-white group-hover:bg-violet-100">
+                    <ArrowLeft size={14} className="text-[#555555] group-hover:text-violet-600 group-hover:-translate-x-0.5 transform" /> 
                 </div>
-                <span className="text-sm font-semibold text-slate-600 dark:text-slate-300 group-hover:text-violet-600 dark:group-hover:text-white transition-colors">
+                <span className="text-sm font-semibold text-[#555555] group-hover:text-violet-600">
                     Back to Jobs
                 </span>
             </button>
@@ -179,23 +177,23 @@ function HyrizonContent() {
 
       {/* Chat Area */}
       <div className="flex-1 overflow-y-auto p-4 custom-scrollbar relative z-10 scroll-smooth">
-        <div className="max-w-4xl mx-auto space-y-8 pb-32">
+        <div className="hs-wrap space-y-8 pb-32">
             
             {/* Welcome Screen */}
             {messages.length === 0 && !loading && (
-                <div className="text-center mt-8 md:mt-16 space-y-8 animate-in fade-in zoom-in-95 duration-700">
+                <div className="text-center mt-8 md:mt-16 space-y-8 animate-in fade-in zoom-in-95">
                     <div className="relative inline-block group cursor-default">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-violet-600 to-pink-600 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
-                        <div className="relative w-24 h-24 bg-white dark:bg-[#151b2d] rounded-full flex items-center justify-center border border-slate-200 dark:border-white/10 ring-4 ring-slate-50 dark:ring-black/50 shadow-xl">
+                        <div className="absolute -inset-1 rounded-full blur opacity-25 group-hover:opacity-75 group-hover:duration-200"></div>
+                        <div className="relative w-24 h-24 bg-white rounded-full flex items-center justify-center border border-[#dddddd]">
                             <img src="/iconai.png" alt="Logo"className="w-full h-full object-contain scale-[2.2] translate-y-1 translate-x-[2px]" />
                         </div>
                     </div>
                     
                     <div className="space-y-4">
-                        <h1 className="text-4xl md:text-6xl font-black tracking-tight text-slate-900 dark:text-white drop-shadow-sm dark:drop-shadow-2xl">
-                            Ask <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-600 dark:from-violet-400 dark:to-fuchsia-400">Hyrizon.</span>
+                        <h1 className="hs-h1">
+                            Ask <span className="">Hyrizon.</span>
                         </h1>
-                        <p className="text-slate-600 dark:text-slate-400 text-lg max-w-lg mx-auto leading-relaxed font-medium">
+                        <p className="text-[#555555] text-lg max-w-lg mx-auto leading-relaxed font-medium">
                             Real-time Job Market Intelligence.
                         </p>
                     </div>
@@ -205,10 +203,10 @@ function HyrizonContent() {
                             <button 
                                 key={idx}
                                 onClick={() => { setQuery(suggestion); handleSearch(suggestion); }}
-                                className="p-4 text-sm font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 rounded-xl hover:bg-slate-50 dark:hover:bg-white/10 hover:border-violet-400 dark:hover:border-violet-500/50 hover:shadow-lg dark:hover:shadow-[0_0_20px_-5px_rgba(139,92,246,0.3)] transition-all text-left group flex items-center justify-between"
+                                className="p-4 text-sm font-semibold text-[#555555] bg-white border border-[#dddddd] rounded hover:bg-[#eef4fb] text-left group flex items-center justify-between"
                             >
                                 <span className="truncate">{suggestion}</span>
-                                <ArrowRight className="text-violet-400 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300" size={16}/>
+                                <ArrowRight className="text-[#0000cc] opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0" size={16}/>
                             </button>
                         ))}
                     </div>
@@ -217,22 +215,22 @@ function HyrizonContent() {
 
             {/* Messages Loop */}
             {messages.map((msg, i) => (
-                <div key={i} className={`flex gap-4 md:gap-6 animate-in slide-in-from-bottom-4 duration-500 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div key={i} className={`flex gap-4 md:gap-6 animate-in slide-in-from-bottom-4${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                     
                     {msg.role === 'ai' && (
-                        <div className="w-10 h-10 rounded-full bg-white dark:bg-gradient-to-br dark:from-violet-600 dark:to-indigo-600 border border-slate-200 dark:border-white/10 flex items-center justify-center flex-shrink-0 mt-1 shadow-md dark:shadow-lg dark:shadow-violet-500/20">
+                        <div className="w-10 h-10 rounded-full bg-white border border-[#dddddd] flex items-center justify-center flex-shrink-0 mt-1">
                             <img src="/iconai.png" alt="AI" className="w-full h-full object-contain p-1.5" />
                         </div>
                     )}
 
-                    <div className={`max-w-[90%] md:max-w-[80%] rounded-3xl p-5 md:p-6 text-sm md:text-base leading-relaxed shadow-sm ${
+                    <div className={`max-w-[90%] md:max-w-[80%] rounded p-5 md:p-6 text-sm md:text-base leading-relaxed${
                         msg.role === 'user' 
-                        ? 'bg-gradient-to-br from-indigo-600 to-violet-600 text-white rounded-tr-none shadow-indigo-500/20' 
-                        : 'bg-white dark:bg-[#1e2433] border border-slate-100 dark:border-white/5 text-slate-700 dark:text-slate-200 rounded-tl-none'
+                        ? 'text-black rounded-tr-none' 
+                        : 'bg-white border border-[#dddddd] text-[#333333] rounded-tl-none'
                     }`}>
                         {msg.role === 'ai' ? (
                             <>
-                                <div className="prose prose-slate dark:prose-invert max-w-none break-words"> 
+                                <div className="prose prose-slate max-w-none break-words"> 
                                     {i === messages.length - 1 && !msg.sources ? (
                                         <Typewriter content={msg.content} />
                                     ) : (
@@ -243,9 +241,9 @@ function HyrizonContent() {
                                 </div>
                                 
                                 {msg.sources && msg.sources.length > 0 && (
-                                    <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10 animate-in fade-in duration-700">
-                                        <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 mb-3 uppercase tracking-widest flex items-center gap-1.5">
-                                            <Globe size={12} className="text-violet-500" /> Sources
+                                    <div className="mt-6 pt-4 border-t border-[#dddddd] animate-in fade-in">
+                                        <p className="text-[10px] font-bold text-[#777777] mb-3 uppercase tracking-widest flex items-center gap-1.5">
+                                            <Globe size={12} className="text-[#0000cc]" /> Sources
                                         </p>
                                         <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
                                             {msg.sources.map((src: any, idx: number) => (
@@ -261,8 +259,8 @@ function HyrizonContent() {
                     </div>
 
                     {msg.role === 'user' && (
-                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-[#1e2433] border border-slate-300 dark:border-white/10 flex items-center justify-center flex-shrink-0 mt-1">
-                            <User size={20} className="text-slate-600 dark:text-slate-400" />
+                        <div className="w-10 h-10 rounded-full bg-[#eef4fb] border border-[#dddddd] flex items-center justify-center flex-shrink-0 mt-1">
+                            <User size={20} className="text-[#555555]" />
                         </div>
                     )}
                 </div>
@@ -270,14 +268,14 @@ function HyrizonContent() {
 
             {loading && (
                 <div className="flex gap-4 animate-pulse">
-                    <div className="w-10 h-10 rounded-full bg-white dark:bg-[#1e2433] border border-slate-200 dark:border-white/5 flex items-center justify-center flex-shrink-0">
-                        <Loader2 size={20} className="text-violet-600 dark:text-violet-500 animate-spin" />
+                    <div className="w-10 h-10 rounded-full bg-white border border-[#dddddd] flex items-center justify-center flex-shrink-0">
+                        <Loader2 size={20} className="text-[#0000cc] animate-spin" />
                     </div>
-                    <div className="bg-white dark:bg-[#1e2433] border border-slate-100 dark:border-white/5 rounded-3xl rounded-tl-none px-6 py-4 flex items-center gap-3 shadow-sm">
+                    <div className="bg-white border border-[#dddddd] rounded rounded-tl-none px-6 py-4 flex items-center gap-3">
                         <span className="flex gap-1">
-                            <span className="w-2 h-2 bg-violet-500 rounded-full animate-bounce"></span>
-                            <span className="w-2 h-2 bg-violet-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                            <span className="w-2 h-2 bg-violet-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                            <span className="w-2 h-2 bg-[#5cb85c] rounded-full"></span>
+                            <span className="w-2 h-2 bg-[#5cb85c] rounded-full [animation-delay:0.2s]"></span>
+                            <span className="w-2 h-2 bg-[#5cb85c] rounded-full [animation-delay:0.4s]"></span>
                         </span>
                     </div>
                 </div>
@@ -286,27 +284,27 @@ function HyrizonContent() {
         </div>
       </div>
 
-      <div className="p-4 bg-white/90 dark:bg-[#0B0F19]/90 backdrop-blur-xl border-t border-slate-200 dark:border-white/5 relative z-20">
-        <form onSubmit={handleSubmit} className="max-w-4xl mx-auto relative group">
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-2xl opacity-10 dark:opacity-20 group-hover:opacity-30 dark:group-hover:opacity-50 transition duration-500 blur"></div>
-            <div className="relative flex items-center bg-slate-50 dark:bg-[#151b2d] rounded-2xl border border-slate-200 dark:border-transparent focus-within:border-violet-500 transition-colors">
+      <div className="p-4 bg-white/90 border-t border-[#dddddd] relative z-20">
+        <form onSubmit={handleSubmit} className="hs-wrap relative group">
+            <div className="absolute -inset-0.5 rounded opacity-10 group-hover:opacity-30 blur"></div>
+            <div className="relative flex items-center bg-white rounded border border-[#dddddd] focus-within:border-violet-500">
                 <input 
                     type="text" 
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Ask anything..."
-                    className="w-full h-16 pl-6 pr-16 bg-transparent outline-none text-slate-900 dark:text-white placeholder:text-slate-400 text-lg font-medium"
+                    className="hs-input w-full pl-6 pr-16 text-black placeholder:text-[#777777] font-medium"
                 />
                 <button 
                     type="submit" 
                     disabled={loading || !query.trim()}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-3 bg-slate-900 dark:bg-white text-white dark:text-black rounded-xl hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 transition-all shadow-lg"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-3 bg-white text-black rounded active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
                 >
                     {loading ? <Loader2 size={20} className="animate-spin" /> : <Send size={20} fill="currentColor" />}
                 </button>
             </div>
             
-            <p className="text-center text-[10px] text-slate-400 dark:text-slate-600 mt-3 font-medium select-none">
+            <p className="text-center text-[10px] text-[#777777] mt-3 font-medium select-none">
                 Hyrizon can make mistakes. Please verify important information.
             </p>
         </form>
@@ -320,8 +318,8 @@ function HyrizonContent() {
 export default function HyrizonPage() {
   return (
     <Suspense fallback={
-      <div className="flex h-screen w-full items-center justify-center bg-slate-50 dark:bg-[#0B0F19]">
-        <Loader2 className="w-10 h-10 text-violet-600 animate-spin" />
+      <div className="flex h-screen w-full items-center justify-center bg-white">
+        <Loader2 className="w-10 h-10 text-[#0000cc] animate-spin" />
       </div>
     }>
       <HyrizonContent />

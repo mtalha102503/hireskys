@@ -145,24 +145,24 @@ export default function SkillTest() {
     }
   }
 
-  if (loading) return <div className="h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-white"><Loader2 className="animate-spin text-indigo-500" size={40} /></div>;
+  if (loading) return <div className="h-screen flex items-center justify-center bg-white text-black"><Loader2 className="animate-spin text-[#0000cc]" size={40} /></div>;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-white font-sans selection:bg-indigo-500/30 transition-colors duration-300">
+    <div className="min-h-screen bg-white text-black font-sans">
 
       {/* 🚨 TAB SWITCH PUNISHMENT MODAL */}
       {violation && (
-        <div className="fixed inset-0 z-[150] bg-red-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 animate-in fade-in zoom-in duration-300">
-            <div className="bg-red-900/50 border-2 border-red-500 p-10 rounded-3xl max-w-lg w-full text-center shadow-[0_0_50px_rgba(239,68,68,0.5)]">
+        <div className="fixed inset-0 z-[150] bg-red-950/95 flex flex-col items-center justify-center p-6 animate-in fade-in zoom-in">
+            <div className="bg-red-900/50 border-2 border-red-500 p-10 rounded max-w-lg w-full text-center">
                 <div className="relative inline-block mb-6">
-                    <div className="absolute inset-0 bg-red-500 rounded-full animate-ping opacity-75"></div>
+                    <div className="absolute inset-0 bg-red-500 rounded-full opacity-75"></div>
                     <div className="relative bg-red-600 p-6 rounded-full">
-                        <Siren size={64} className="text-white"/>
+                        <Siren size={64} className="text-black"/>
                     </div>
                 </div>
-                <h2 className="text-4xl font-black text-white mb-2 tracking-tight">VIOLATION DETECTED</h2>
+                <h2 className="text-xl font-bold text-black mb-2">VIOLATION DETECTED</h2>
                 <p className="text-red-200 text-lg font-mono mb-8 border-b border-red-500/30 pb-4">
-                    Action: <span className="font-bold text-white">{violation}</span>
+                    Action: <span className="font-bold text-black">{violation}</span>
                 </p>
                 <p className="text-red-100/80 mb-8 text-sm">
                     Leaving the test window is strictly prohibited.<br/>
@@ -170,7 +170,7 @@ export default function SkillTest() {
                 </p>
                 <button 
                     onClick={confirmTermination}
-                    className="w-full bg-white text-red-900 font-black text-xl py-4 rounded-xl hover:scale-105 transition-transform shadow-xl"
+                    className="w-full bg-white text-red-900 font-bold text-xl py-4 rounded"
                 >
                     ACKNOWLEDGE & TERMINATE
                 </button>
@@ -180,17 +180,17 @@ export default function SkillTest() {
 
       {/* 🛑 FINAL CHEAT SCREEN (Lock) */}
       {stage === 'cheat' && !violation && (
-        <div className="fixed inset-0 z-[100] bg-white/90 dark:bg-[#0B0F19]/90 flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-300 backdrop-blur-sm">
-            <div className="bg-red-50 dark:bg-red-500/10 p-8 rounded-3xl border border-red-200 dark:border-red-500/50 max-w-md w-full shadow-2xl">
-                <ShieldAlert size={80} className="mx-auto text-red-600 dark:text-red-500 mb-6" />
-                <h2 className="text-3xl font-bold text-red-600 dark:text-red-500 mb-2">Test Terminated</h2>
-                <p className="text-slate-700 dark:text-slate-300 mb-8 leading-relaxed">
+        <div className="fixed inset-0 z-[100] bg-white/90 flex flex-col items-center justify-center p-6 text-center animate-in fade-in">
+            <div className="bg-[#eef4fb] p-8 rounded border border-red-200 max-w-md w-full">
+                <ShieldAlert size={80} className="mx-auto text-red-600 mb-6" />
+                <h2 className="text-xl font-bold text-black mb-2">Test Terminated</h2>
+                <p className="text-[#333333] mb-8 leading-relaxed">
                    Security violation detected (Tab Switching). <br/>
                    This attempt has been invalidated.
                 </p>
                 <button 
                     onClick={() => window.location.reload()} 
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-red-500/20"
+                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded"
                 >
                     Return to Dashboard
                 </button>
@@ -204,32 +204,32 @@ export default function SkillTest() {
 
         {/* --- STAGE: INTRO --- */}
         {stage === 'intro' && (
-             <div className="max-w-5xl w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+             <div className="max-w-5xl w-full animate-in fade-in slide-in-from-bottom-4">
                 <div className="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
                     <div>
-                        <h1 className="text-4xl md:text-6xl font-black capitalize text-slate-900 dark:text-white">
-                            {cleanSkill} <span className="text-indigo-600 dark:text-[#6366f1]">Test</span>
+                        <h1 className="hs-h1">
+                            {cleanSkill} <span className="text-[#0000cc]">Test</span>
                         </h1>
-                        <p className="text-slate-600 dark:text-slate-400 mt-2 text-lg">Official Skill Verification</p>
+                        <p className="text-[#555555] mt-2 text-lg">Official Skill Verification</p>
                     </div>
-                    <div className="flex items-center gap-3 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 px-6 py-3 rounded-xl shadow-sm">
-                        <span className="text-slate-500 dark:text-slate-400 text-sm">Your Rating:</span>
-                        <div className="flex items-center gap-1 text-yellow-500 dark:text-yellow-400 font-bold text-xl">
+                    <div className="flex items-center gap-3 bg-white border border-[#dddddd] px-6 py-3 rounded">
+                        <span className="text-[#555555] text-sm">Your Rating:</span>
+                        <div className="flex items-center gap-1 text-[#333333] font-bold text-xl">
                             <Zap size={20} fill="currentColor" /> {currentScore}/10
                         </div>
                     </div>
                 </div>
 
                 {/* ⚠️ Warning Box (Sirf Tab Switching ka batayega) */}
-                <div className="mb-12 bg-white dark:bg-[#111625] border-l-4 border-red-500 p-6 rounded-r-xl shadow-lg border-y border-r border-slate-200 dark:border-slate-800">
+                <div className="mb-12 bg-white border-l-4 border-red-500 p-6 rounded-r-xl border-y border-r border-[#dddddd]">
                     <div className="flex items-start gap-4">
                         <AlertTriangle className="text-red-500 shrink-0 mt-1" size={28} />
                         <div>
-                            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Important Rule</h3>
-                            <p className="text-slate-600 dark:text-slate-300 mb-2 leading-relaxed">
+                            <h3 className="font-bold text-black mb-2">Important Rule</h3>
+                            <p className="text-[#555555] mb-2 leading-relaxed">
                                 This test is monitored for <b>Window/Tab Switching</b>.
                             </p>
-                            <ul className="grid md:grid-cols-1 gap-y-2 text-sm text-red-600/80 dark:text-red-300 font-medium list-disc pl-4">
+                            <ul className="grid md:grid-cols-1 gap-y-2 text-sm text-red-600/80 font-medium list-disc pl-4">
                                 <li>Do not switch tabs or minimize the browser during the test.</li>
                                 <li>Doing so will result in <b>immediate termination</b>.</li>
                             </ul>
@@ -247,37 +247,37 @@ export default function SkillTest() {
 
         {/* --- STAGE: MCQ (Easy/Medium) --- */}
         {(stage === 'easy' || stage === 'medium') && testData && (
-             <div className="max-w-3xl w-full flex-1 flex flex-col justify-center animate-in zoom-in-95 duration-300">
+             <div className="max-w-3xl w-full flex-1 flex flex-col justify-center animate-in zoom-in-95">
                 <div className="flex justify-between items-center mb-6">
-                    <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">
+                    <div className="flex items-center gap-2 text-[#0000cc] font-bold uppercase tracking-wider">
                         {stage === 'easy' ? <Cloud size={18}/> : <Code size={18}/>}
                         {stage} Level
                     </div>
-                    <span className="text-slate-500 dark:text-slate-400 font-mono text-sm">
+                    <span className="text-[#555555] font-mono text-sm">
                         Q{answers.length + 1} / {testData.questions?.length || 0}
                     </span>
                 </div>
                 
                 {testData.questions && testData.questions.length > 0 ? (
                     <>
-                         <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full mb-10 overflow-hidden">
+                         <div className="w-full h-2 bg-[#eef4fb] rounded-full mb-10 overflow-hidden">
                             <div 
-                                className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-500 ease-out" 
+                                className="h-full" 
                                 style={{ width: `${((answers.length) / (testData.questions.length || 1)) * 100}%` }}
                             />
                         </div>
 
                         {answers.length < testData.questions.length ? (
-                             <div className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700/60 p-8 md:p-10 rounded-2xl shadow-xl relative">
-                                <h2 className="text-2xl font-bold mb-10 leading-snug relative z-10 text-slate-900 dark:text-white">
+                             <div className="bg-white border border-[#dddddd] p-8 md:p-10 rounded relative">
+                                <h2 className="text-xl font-bold text-black mb-10">
                                     {testData.questions[answers.length]?.question}
                                 </h2>
                                 <div className="grid gap-4 relative z-10">
                                     {testData.questions[answers.length]?.options?.map((opt: string, idx: number) => (
-                                        <button key={idx} onClick={() => setAnswers([...answers, idx])} className="group flex items-center justify-between text-left p-6 bg-slate-50 dark:bg-slate-800/40 hover:bg-indigo-50 dark:hover:bg-indigo-600/10 border border-slate-200 dark:border-slate-700/60 hover:border-indigo-300 dark:hover:border-indigo-500/60 rounded-xl transition-all duration-200">
+                                        <button key={idx} onClick={() => setAnswers([...answers, idx])} className="group flex items-center justify-between text-left p-6 bg-white hover:bg-[#eef4fb] border border-[#dddddd] rounded">
                                             <div className="flex items-center gap-4">
-                                                <div className="w-8 h-8 rounded-full border border-slate-300 dark:border-slate-600 group-hover:border-indigo-500 dark:group-hover:border-indigo-400 flex items-center justify-center text-xs text-slate-500 dark:text-slate-500 font-mono">{String.fromCharCode(65 + idx)}</div>
-                                                <span className="font-medium text-slate-700 dark:text-slate-300 group-hover:text-indigo-700 dark:group-hover:text-white text-lg">{opt}</span>
+                                                <div className="w-8 h-8 rounded-full border border-[#dddddd] group-hover:border-indigo-500 flex items-center justify-center text-xs text-[#555555] font-mono">{String.fromCharCode(65 + idx)}</div>
+                                                <span className="font-medium text-[#333333] group-hover:text-indigo-700 text-lg">{opt}</span>
                                             </div>
                                         </button>
                                     ))}
@@ -285,11 +285,11 @@ export default function SkillTest() {
                              </div>
                         ) : (
                              <div className="text-center py-12">
-                                <div className="bg-indigo-100 dark:bg-indigo-500/20 p-8 rounded-full inline-block mb-8 animate-pulse">
-                                    <CheckCircle size={80} className="text-indigo-600 dark:text-indigo-500" />
+                                <div className="bg-[#eef4fb] p-8 rounded-full inline-block mb-8 animate-pulse">
+                                    <CheckCircle size={80} className="text-[#0000cc]" />
                                 </div>
-                                <h2 className="text-4xl font-bold mb-4 text-slate-900 dark:text-white">Answers Recorded</h2>
-                                <button onClick={submitLevel} disabled={isSubmitting} className="bg-indigo-600 hover:bg-indigo-700 text-white px-12 py-5 rounded-full font-bold text-lg shadow-xl hover:scale-105 transition-transform">
+                                <h2 className="text-xl font-bold text-black mb-4">Answers Recorded</h2>
+                                <button onClick={submitLevel} disabled={isSubmitting} className="hs-btn-green">
                                     {isSubmitting ? "Processing..." : "Submit & Continue"}
                                 </button>
                              </div>
@@ -298,9 +298,9 @@ export default function SkillTest() {
                 ) : (
                     <div className="flex flex-col items-center justify-center p-10 text-center">
                         <AlertTriangle size={50} className="text-red-500 mb-4" />
-                        <h2 className="text-2xl font-bold mb-2">System Error</h2>
-                        <p className="text-slate-500 mb-6">Failed to load questions. Please reload.</p>
-                        <button onClick={() => window.location.reload()} className="bg-slate-800 text-white px-6 py-2 rounded-lg hover:bg-slate-700">Reload Test</button>
+                        <h2 className="text-xl font-bold text-black mb-2">System Error</h2>
+                        <p className="text-[#555555] mb-6">Failed to load questions. Please reload.</p>
+                        <button onClick={() => window.location.reload()} className="bg-white text-black px-6 py-2 rounded-lg hover:bg-slate-700">Reload Test</button>
                     </div>
                 )}
              </div>
@@ -308,23 +308,23 @@ export default function SkillTest() {
 
         {/* --- STAGE: PRACTICAL (Hard) --- */}
         {stage === 'hard' && testData && testData.practical && (
-            <div className="w-full max-w-[90rem] h-[80vh] flex flex-col md:flex-row gap-6 animate-in fade-in duration-500">
-                <div className="w-full md:w-1/3 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700/60 rounded-2xl flex flex-col overflow-hidden shadow-lg">
-                    <div className="bg-slate-50 dark:bg-slate-900/80 p-5 border-b border-slate-200 dark:border-slate-700/60 flex items-center gap-3">
+            <div className="w-full max-w-[90rem] h-[80vh] flex flex-col md:flex-row gap-6 animate-in fade-in">
+                <div className="w-full md:w-1/3 bg-white border border-[#dddddd] rounded flex flex-col overflow-hidden">
+                    <div className="bg-white p-5 border-b border-[#dddddd] flex items-center gap-3">
                         <ShieldAlert className="text-red-500" size={20} />
-                        <span className="font-bold text-slate-700 dark:text-slate-200">EXPERT CHALLENGE</span>
+                        <span className="font-bold text-[#333333]">EXPERT CHALLENGE</span>
                     </div>
                     <div className="p-8 overflow-y-auto flex-1 custom-scrollbar">
-                        <h2 className="text-2xl font-bold mb-6 text-slate-900 dark:text-white">{testData.practical.title}</h2>
-                        <div className="prose prose-slate dark:prose-invert prose-lg max-w-none">
+                        <h2 className="text-xl font-bold text-black mb-6">{testData.practical.title}</h2>
+                        <div className="prose prose-slate prose-lg max-w-none">
                             <p className="whitespace-pre-wrap">{testData.practical.description}</p>
                         </div>
                     </div>
                 </div>
 
-                <div className="w-full md:w-2/3 bg-[#1e1e1e] rounded-2xl border border-slate-700/60 flex flex-col overflow-hidden shadow-2xl">
+                <div className="w-full md:w-2/3 bg-[#1e1e1e] rounded border border-slate-700/60 flex flex-col overflow-hidden">
                     <div className="bg-[#252526] px-4 py-3 flex items-center justify-between border-b border-black/40">
-                        <div className="flex items-center gap-2 text-xs text-slate-300 bg-[#1e1e1e] px-4 py-1.5 rounded-t-md border-t-2 border-indigo-500">
+                        <div className="flex items-center gap-2 text-xs text-[#777777] bg-[#1e1e1e] px-4 py-1.5 rounded-t-md border-t-2 border-[#999999]">
                             {testData.practical.test_type === 'code' ? <Code size={14}/> : <FileText size={14}/>}
                             <span>Solution</span>
                         </div>
@@ -341,14 +341,14 @@ export default function SkillTest() {
                             />
                         ) : (
                             <textarea 
-                                className="w-full h-full bg-[#1e1e1e] text-slate-300 p-8 resize-none focus:outline-none font-mono text-lg"
+                                className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black text-[#777777] resize-none font-mono"
                                 placeholder="Type your strategy here..."
                                 onChange={(e) => setPracticalResponse(e.target.value)}
                             ></textarea>
                         )}
                     </div>
                     <div className="bg-[#252526] p-4 border-t border-black/40 flex justify-end gap-4">
-                        <button onClick={submitLevel} disabled={isSubmitting} className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-bold shadow-lg flex items-center gap-2">
+                        <button onClick={submitLevel} disabled={isSubmitting} className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2">
                             {isSubmitting ? <Loader2 className="animate-spin" size={18}/> : <Zap size={18} fill="currentColor"/>}
                             Submit Final Project
                         </button>
@@ -359,16 +359,16 @@ export default function SkillTest() {
 
         {/* --- STAGE: RESULT --- */}
         {stage === 'result' && (
-            <div className="flex flex-col items-center w-full animate-in zoom-in-95 duration-500">
+            <div className="flex flex-col items-center w-full animate-in zoom-in-95">
                 <div className="text-center mb-8">
-                    <h1 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-green-500 to-emerald-700 dark:from-green-400 dark:to-emerald-600 mb-6">Certified!</h1>
+                    <h1 className="hs-h1 mb-6">Certified!</h1>
                     <p>You have officially mastered <span className="font-bold">{cleanSkill}</span>.</p>
                 </div>
-                <div className="bg-white p-2 rounded-lg shadow-2xl scale-[0.6] md:scale-90 origin-top mb-[-100px] md:mb-0 border border-slate-100">
+                <div className="bg-white p-2 rounded-lg scale-[0.6] md:scale-90 origin-top mb-[-100px] md:mb-0 border border-[#dddddd]">
                      <Certificate userName={userName} skill={cleanSkill} date={new Date().toLocaleDateString()} />
                 </div>
                 <div className="flex gap-4 mt-8">
-                    <button onClick={() => router.push('/profile')} className="flex items-center gap-2 bg-[#6366f1] hover:bg-[#4f46e5] text-white px-8 py-4 rounded-full font-bold shadow-lg transition-all">
+                    <button onClick={() => router.push('/profile')} className="flex items-center gap-2 bg-[#6366f1] hover:bg-[#4f46e5] text-black px-8 py-4 rounded-full font-bold">
                         <ArrowRight size={20}/> Go to Dashboard
                     </button>
                 </div>
@@ -385,29 +385,29 @@ function LevelCard({ title, desc, scoreReq, targetScore, currentScore, onClick, 
     const isLocked = currentScore < scoreReq;
     const isCompleted = currentScore >= targetScore;
     const styles: any = {
-        indigo: { border: 'border-indigo-500/50', bg: 'bg-indigo-500', glow: 'shadow-[0_0_20px_rgba(99,102,241,0.15)]' },
-        blue: { border: 'border-blue-500/50', bg: 'bg-blue-500', glow: 'shadow-[0_0_20px_rgba(59,130,246,0.15)]' },
-        red: { border: 'border-red-500/50', bg: 'bg-red-500', glow: 'shadow-[0_0_20px_rgba(239,68,68,0.15)]' }
+        indigo: { border: 'border-[#dddddd]', bg: 'bg-[#5cb85c]', glow: '' },
+        blue: { border: 'border-[#dddddd]', bg: 'bg-[#5cb85c]', glow: '' },
+        red: { border: 'border-[#dddddd]', bg: 'bg-[#5cb85c]', glow: '' }
     };
     const theme = styles[color];
-    const borderClass = isLocked ? 'border-slate-200 dark:border-slate-800' : isCompleted ? 'border-green-500/50' : theme.border;
-    const bgClass = isLocked ? 'bg-slate-50 dark:bg-[#111625]/50' : isCompleted ? 'bg-green-50 dark:bg-green-500/10' : `bg-white dark:bg-[#111625]`;
+    const borderClass = isLocked ? 'border-[#dddddd]' : isCompleted ? 'border-green-500/50' : theme.border;
+    const bgClass = isLocked ? 'bg-white' : isCompleted ? 'bg-[#eef4fb]' : 'bg-white';
 
     return (
-        <button onClick={onClick} disabled={isLocked || isCompleted} className={`relative p-8 rounded-3xl border-2 ${borderClass} ${bgClass} ${!isLocked && !isCompleted ? theme.glow : ''} text-left transition-all duration-300 hover:scale-[1.02] disabled:hover:scale-100 disabled:cursor-not-allowed group h-full flex flex-col shadow-sm`}>
+        <button onClick={onClick} disabled={isLocked || isCompleted} className={`relative p-8 rounded border-2${borderClass} ${bgClass} ${!isLocked && !isCompleted ? theme.glow : ''}text-left disabled:hover:scale-100 disabled:cursor-not-allowed group h-full flex flex-col`}>
             <div className="flex justify-between items-start mb-6">
-                <div className={`p-4 rounded-2xl ${isLocked ? 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-600' : isCompleted ? 'bg-green-500 text-white' : `${theme.bg} text-white`}`}>
+                <div className={`p-4 rounded border border-[#dddddd] ${isLocked ? 'bg-[#eef4fb] text-[#555555]' : isCompleted ? 'bg-green-500 text-white' : `${theme.bg} text-white`}`}>
                     {isCompleted ? <CheckCircle size={28}/> : icon}
                 </div>
-                {isLocked && <Lock className="text-slate-400 dark:text-slate-600" size={24} />}
+                {isLocked && <Lock className="text-[#777777]" size={24} />}
             </div>
-            <h3 className={`text-2xl font-bold mb-2 ${isLocked ? 'text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'}`}>{title}</h3>
-            <p className="text-base text-slate-500 dark:text-slate-500 mb-8 flex-1 leading-relaxed">{desc}</p>
-            <div className="mt-auto pt-6 border-t border-slate-200 dark:border-slate-700/50 flex items-center justify-between w-full">
-                <span className={`text-xs font-black uppercase tracking-widest ${isCompleted ? 'text-green-600 dark:text-green-500' : 'text-slate-400 dark:text-slate-500'}`}>
+            <h3 className={`text-2xl font-bold mb-2${isLocked ? 'text-[#777777]' : 'text-black'}`}>{title}</h3>
+            <p className="text-base text-[#555555] mb-8 flex-1 leading-relaxed">{desc}</p>
+            <div className="mt-auto pt-6 border-t border-[#dddddd] flex items-center justify-between w-full">
+                <span className={`text-xs font-bold uppercase tracking-widest${isCompleted ? 'text-[#008000]' : 'text-[#777777]'}`}>
                     {isCompleted ? 'COMPLETED' : isLocked ? 'LOCKED' : 'AVAILABLE'}
                 </span>
-                {!isLocked && !isCompleted && <ArrowRight size={20} className={`${theme.text} group-hover:translate-x-2 transition-transform`} />}
+                {!isLocked && !isCompleted && <ArrowRight size={20} className={`${theme.text}group-hover:translate-x-2`} />}
             </div>
         </button>
     );

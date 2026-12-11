@@ -7,11 +7,6 @@ import { typesenseSearchClient } from '@/lib/typesenseClient';
 import Image from 'next/image'; // ✅ SEO: Performance ke liye zaroori
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
-import { 
-  Globe, MapPin, Users, Calendar, 
-  CheckCircle, Briefcase, Building2, ArrowUpRight,
-  ExternalLink, DollarSign, Share2
-} from 'lucide-react';
 // ✅ ISKO BAQI IMPORTS KE SATH UPAR LAGA DO
 import PixFutureLeaderboard from '@/components/PixFutureLeaderboard';
 // Salary parsing/formatting — annual-only rules live in lib/salary.ts
@@ -122,7 +117,6 @@ export default async function CompanyPage({ params, searchParams }: Props) {
   const description = manualData.description || `We connect top-tier professionals with flexible opportunities.`;
   const website = manualData.website || "#";
   const location = manualData.location || "Remote";
-  const isVerified = manualData.verified || false;
   
   const industry = manualData.industry || "Technology";
   let itemListSchema = null;
@@ -230,8 +224,8 @@ export default async function CompanyPage({ params, searchParams }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans pb-20">
-      
+    <div className="pb-20">
+
       {/* 🚀 THE CRITICAL SEO FIX: INJECTING SCHEMAS FOR GOOGLE */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -242,288 +236,214 @@ export default async function CompanyPage({ params, searchParams }: Props) {
       )}
       <Navbar />
 
-      {/* 🌟 VVIP HEADER SECTION (Logo + Info + Tabs) */}
-      <div className="bg-white dark:bg-[#131b2b] border-b border-gray-200 dark:border-gray-800">
-        
+      <div className="hs-wrap py-6">
         {/* Company Info Header */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-8 sm:pt-10">
-          <div className="flex flex-col sm:flex-row items-start sm:items-start gap-5 pb-6">
-            
-            {/* Big Logo Overlap */}
-            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-white dark:bg-[#0B0F19] border-4 border-white dark:border-[#131b2b] shadow-xl p-3 flex-shrink-0 relative overflow-hidden z-10">
-              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-gray-50 dark:bg-gray-800/50 flex items-center justify-center">
-                <Image src={companyLogo} alt={`${companyName} Logo`} fill className="object-contain p-2" sizes="160px" />
-              </div>
-              {isVerified && (
-                <div className="absolute -bottom-1 -right-1 bg-white dark:bg-[#0B0F19] rounded-full p-1.5 z-10">
-                  <CheckCircle size={24} className="text-indigo-500 fill-indigo-500/20" />
-                </div>
-              )}
-            </div>
-
-            {/* Title & Details */}
-            <div className="flex-1 w-full pt-4 sm:pt-6">
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-2 leading-tight">
-                {companyName}
-              </h1>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600 dark:text-gray-400 font-medium">
-                <span className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-lg text-gray-700 dark:text-gray-300">
-                  <Building2 size={16}/> {industry}
-                </span>
-                <span className="flex items-center gap-1.5 bg-white dark:bg-gray-800 px-3 py-1 rounded-lg border border-gray-200 dark:border-gray-700">
-                  <MapPin size={16}/> {location}
-                </span>
-              </div>
-            </div>
-
-            {/* Visit Website Button (Mobile pe hidden) */}
-            <div className="hidden sm:block w-full sm:w-auto mt-2 sm:mt-6">
-               {website !== "#" && (
-                <a href={website} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-indigo-500/25 active:scale-95">
-                  Visit Website <ArrowUpRight size={18} />
-                </a>
-              )}
-            </div>
-
+        <div className="flex items-start gap-4">
+          <div className="relative w-20 h-20 flex-shrink-0">
+            <Image src={companyLogo} alt={`${companyName} Logo`} fill className="object-contain" sizes="80px" />
           </div>
-
-          {/* 🎯 THE NAVIGATION TABS (Premium Pill Buttons) */}
-          <div className="flex overflow-x-auto hide-scrollbar gap-3 border-t border-gray-100 dark:border-gray-800/60 pt-6 mt-4 pb-2">
-            
-            <Link href="?tab=overview" className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${currentTab === 'overview' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-600' : 'bg-white dark:bg-[#1a2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'}`}>
-              Overview
-            </Link>
-            
-            <Link href="?tab=jobs" className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 flex items-center gap-2 ${currentTab === 'jobs' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-600' : 'bg-white dark:bg-[#1a2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'}`}>
-              Jobs 
-              <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${currentTab === 'jobs' ? 'bg-white/20 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400'}`}>
-                {jobList.length}
-              </span>
-            </Link>
-            
-
-            <Link href="?tab=salaries" className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${currentTab === 'salaries' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-600' : 'bg-white dark:bg-[#1a2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'}`}>
-              Salaries
-            </Link>
-
+          <div className="flex-1">
+            <h1 className="hs-h1">
+              {companyName}
+            </h1>
+            <p className="text-sm mt-1">
+              <span className="hs-company">{industry}</span>
+              {' – '}
+              <span className="hs-location">{location}</span>
+            </p>
+            {website !== "#" && (
+              <p className="mt-3 hidden sm:block">
+                <a href={website} target="_blank" rel="noopener noreferrer" className="hs-btn-green">
+                  Visit Website
+                </a>
+              </p>
+            )}
           </div>
         </div>
-      </div>
 
-      {/* 🌟 DYNAMIC CONTENT AREA (SEO HACK APPLIED) */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-        <PixFutureLeaderboard />
+        {/* Navigation Tabs */}
+        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="?tab=overview" className={currentTab === 'overview' ? 'font-bold' : 'hs-link'}>
+            Overview
+          </Link>
+          <Link href="?tab=jobs" className={currentTab === 'jobs' ? 'font-bold' : 'hs-link'}>
+            Jobs ({jobList.length})
+          </Link>
+          <Link href="?tab=salaries" className={currentTab === 'salaries' ? 'font-bold' : 'hs-link'}>
+            Salaries
+          </Link>
+        </p>
+        <hr className="hs-rule mt-3" />
+
+        <div className="mt-6">
+          <PixFutureLeaderboard />
+        </div>
+
         {/* TAB 1: OVERVIEW */}
-<div className={currentTab === 'overview' ? 'block animate-in fade-in duration-500' : 'hidden'}>
-  <div className="bg-white dark:bg-[#131b2b] rounded-3xl p-8 border border-gray-200 dark:border-gray-800 shadow-sm max-w-4xl">
-    <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">About {companyName}</h2>
-    
-    {/* ✅ FIX: dangerouslySetInnerHTML se HTML parse hogi aur Tailwind Typography (prose) usko automatically style kar dega */}
-    <div 
-      className="prose prose-sm sm:prose-base dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:underline hover:prose-a:text-indigo-500"
-      dangerouslySetInnerHTML={{ __html: description }}
-    />
-            <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-gray-100 dark:border-gray-800">
-              <div>
-                <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Founded In</span>
-                <span className="font-semibold text-gray-900 dark:text-white">
-                  {manualData.founded_year || "Not Disclosed"}
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Company Size</span>
-                <span className="font-semibold text-gray-900 dark:text-white">
-                  {manualData.company_size ? `${manualData.company_size}` : "Growing Fast"}
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Industry</span>
-                <span className="font-semibold text-gray-900 dark:text-white">{industry}</span>
-              </div>
+        <div className={currentTab === 'overview' ? 'block' : 'hidden'}>
+          <h2 className="text-lg font-bold mt-2 mb-3">About {companyName}</h2>
+          <div
+            className="job-content"
+            dangerouslySetInnerHTML={{ __html: description }}
+          />
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div>
+              <span className="hs-meta block text-sm">Founded In</span>
+              <span className="font-bold">
+                {manualData.founded_year || "Not Disclosed"}
+              </span>
+            </div>
+            <div>
+              <span className="hs-meta block text-sm">Company Size</span>
+              <span className="font-bold">
+                {manualData.company_size ? `${manualData.company_size}` : "Growing Fast"}
+              </span>
+            </div>
+            <div>
+              <span className="hs-meta block text-sm">Industry</span>
+              <span className="font-bold">{industry}</span>
             </div>
           </div>
         </div>
 
         {/* TAB 2: JOBS */}
-        <div className={currentTab === 'jobs' ? 'block animate-in fade-in duration-500' : 'hidden'}>
-          <div className="max-w-4xl space-y-4">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center justify-between">
-              Open Positions
-              <span className="text-sm font-medium text-gray-500 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-lg">
-                {jobList.length} Roles
-              </span>
-            </h2>
+        <div className={currentTab === 'jobs' ? 'block' : 'hidden'}>
+          <h2 className="text-lg font-bold mt-2 mb-4">
+            Open Positions <span className="hs-meta text-sm font-normal">({jobList.length} Roles)</span>
+          </h2>
 
-            {jobList.length > 0 ? jobList.map((job: any) => (
-              <Link key={job.id} href={`/jobs/${createSlug(job.title, job.id)}`} className="block group">
-                <div className="relative bg-white dark:bg-[#131b2b] p-6 sm:p-7 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-indigo-500/50 hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(79,70,229,0.12)] hover:-translate-y-1 transition-all duration-300">
-                  <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
-                    <div className="flex-1">
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug mb-4">
-                        {job.title}
-                      </h3>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-100 dark:border-gray-800">
-                          <MapPin size={14} className="text-gray-500 dark:text-gray-400"/>
-                          <span className="text-[13px] font-bold text-gray-700 dark:text-gray-300">{job.location || 'Remote'}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-500/10 rounded-lg border border-emerald-100 dark:border-emerald-500/20">
-                          <DollarSign size={14} className="text-emerald-600 dark:text-emerald-400"/>
-                          <span className="text-[13px] font-bold text-emerald-900 dark:text-emerald-200">
-                            {job.salary_range && !job.salary_range.toLowerCase().includes('not disclosed') ? job.salary_range : 'Salary Not Disclosed'}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="w-full sm:w-auto mt-4 sm:mt-0 flex justify-end">
-                      <span className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300">
-                        View Role <ArrowUpRight size={16} />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            )) : (
-               <div className="py-16 bg-white dark:bg-[#131b2b] rounded-2xl text-center border border-dashed border-gray-300 dark:border-gray-700">
-                  <Briefcase size={40} className="mx-auto text-gray-300 dark:text-gray-600 mb-4" />
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">No active roles right now</h3>
-               </div>
-            )}
-          </div>
+          {jobList.length > 0 ? jobList.map((job: any) => (
+            <div key={job.id} className="mb-7">
+              <h3>
+                <Link href={`/jobs/${createSlug(job.title, job.id)}`} className="hs-job-title">
+                  {job.title}
+                </Link>
+              </h3>
+              <div className="text-sm mt-0.5">
+                <span className="hs-company">{companyName}</span>
+                {' – '}
+                <span className="hs-location">{job.location || 'Remote'}</span>
+              </div>
+              <p className="text-sm mt-1">
+                {job.salary_range && !job.salary_range.toLowerCase().includes('not disclosed') ? (
+                  <span className="hs-salary">{job.salary_range}</span>
+                ) : (
+                  <span className="hs-meta">Salary Not Disclosed</span>
+                )}
+                {' • '}
+                <Link href={`/jobs/${createSlug(job.title, job.id)}`} className="hs-link">
+                  View Role
+                </Link>
+              </p>
+            </div>
+          )) : (
+            <h3 className="font-bold">No active roles right now</h3>
+          )}
         </div>
 
         {/* TAB 4: SALARIES */}
-        <div className={currentTab === 'salaries' ? 'block animate-in fade-in duration-500' : 'hidden'}>
-          <div className="max-w-4xl space-y-8">
-            
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                Salary ranges at {companyName}
-              </h2>
-              <p className="text-slate-600 dark:text-slate-400 text-[15px]">
-                Estimated compensation ranges based on {jobsWithSalary.length} of {jobList.length} postings with disclosed annual salaries.
+        <div className={currentTab === 'salaries' ? 'block' : 'hidden'}>
+          <h2 className="text-lg font-bold mt-2 mb-2">
+            Salary ranges at {companyName}
+          </h2>
+          <p className="mb-6">
+            Estimated compensation ranges based on {jobsWithSalary.length} of {jobList.length} postings with disclosed annual salaries.
+          </p>
+
+          {jobsWithSalary.length > 0 ? (
+            <>
+              <p className="mb-2">
+                <span className="hs-meta">Highest Compensation:</span>{' '}
+                <strong className="text-2xl">{highestSalaryFormatted}</strong>
+              </p>
+              <p className="mb-8">
+                <span className="hs-meta">Data Availability:</span>{' '}
+                <strong className="text-2xl">{Math.round((rawJobsWithSalary.length / jobList.length) * 100)}%</strong>{' '}
+                of open roles have disclosed salaries.
+              </p>
+
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                <h3 className="font-bold">
+                  Salary ranges by position
+                </h3>
+                <span className="hs-meta text-sm">
+                  <span className="inline-block w-2.5 h-2.5 bg-[#bcd3f2]"></span> Min{'  '}
+                  <span className="inline-block w-2.5 h-2.5 bg-[#0000cc]"></span> Max
+                </span>
+              </div>
+              <div>
+                {jobsWithSalary.map((job: any) => {
+                  const leftPercent = (job.parsedMin / chartMaxScale) * 100;
+                  const widthPercent = Math.max(2, ((job.parsedMax - job.parsedMin) / chartMaxScale) * 100);
+
+                  return (
+                    <div key={job.id} className="mb-6">
+                      <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                        <div className="w-full md:w-1/3 flex-shrink-0">
+                          <Link href={`/jobs/${createSlug(job.title, job.id)}`} className="hs-link font-bold">
+                            {job.title}
+                          </Link>
+                        </div>
+
+                        <div className="flex-1 h-5 bg-[#eef4fb] border border-[#dddddd] relative w-full hidden md:block">
+                          <div
+                            className="absolute h-full bg-[#0000cc]"
+                            style={{ left: `${leftPercent}%`, width: `${widthPercent}%` }}
+                          ></div>
+                        </div>
+
+                        <div className="w-full md:w-1/4 flex-shrink-0 md:text-right">
+                          <span className="hs-salary">
+                            {job.salary_range}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="w-full h-4 bg-[#eef4fb] border border-[#dddddd] relative block md:hidden mt-2">
+                        <div
+                          className="absolute h-full bg-[#0000cc]"
+                          style={{ left: `${leftPercent}%`, width: `${widthPercent}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="hs-meta mt-4 flex justify-between text-sm">
+                <span>{axisSymbol}0</span>
+                <span>{axisSymbol}{(globalMax / 1000).toFixed(0)}k+</span>
+              </div>
+            </>
+          ) : (
+            <div>
+              <h3 className="font-bold mb-2">No salary data available</h3>
+              <p>
+                {rawJobsWithSalary.length > 0
+                  ? `${companyName} lists salaries for its current open roles as hourly, daily or other non-annual rates, so no annual salary ranges can be shown here.`
+                  : `${companyName} hasn't disclosed salaries for their current open roles. We'll update this section automatically as soon as data becomes available.`}
               </p>
             </div>
-
-            {jobsWithSalary.length > 0 ? (
-              <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-                  <div className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border border-indigo-100 dark:border-indigo-800/50 rounded-3xl p-6 relative overflow-hidden flex flex-col justify-center items-center text-center">
-                    <span className="block text-xs font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider mb-2">
-                      Highest Compensation
-                    </span>
-                    <h3 className="text-4xl sm:text-5xl font-black text-gray-900 dark:text-white mb-1 drop-shadow-sm">
-                      {highestSalaryFormatted}
-                    </h3>
-                  </div>
-
-                  <div className="bg-white dark:bg-[#131b2b] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 flex flex-col justify-center items-center text-center shadow-sm">
-                    <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                      Data Availability
-                    </span>
-                    <h3 className="text-4xl sm:text-5xl font-black text-emerald-500 mb-1">
-                      {Math.round((rawJobsWithSalary.length / jobList.length) * 100)}%
-                    </h3>
-                    <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                      of open roles have disclosed salaries.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="bg-white dark:bg-[#131b2b] rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden p-6 sm:p-8">
-                  <div className="flex justify-between items-end mb-8 border-b border-gray-100 dark:border-gray-800/60 pb-4">
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-                      Salary ranges by position
-                    </h3>
-                    <div className="flex items-center gap-4 text-xs font-bold text-gray-500 uppercase tracking-wider">
-                      <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-indigo-200 dark:bg-indigo-900"></span> Min</span>
-                      <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Max</span>
-                    </div>
-                  </div>
-                  <div className="space-y-8">
-                    {jobsWithSalary.map((job: any) => {
-                      const leftPercent = (job.parsedMin / chartMaxScale) * 100;
-                      const widthPercent = Math.max(2, ((job.parsedMax - job.parsedMin) / chartMaxScale) * 100);
-
-                      return (
-                        <div key={job.id} className="group relative">
-                          <div className="flex flex-col md:flex-row md:items-center gap-4 mb-2">
-                            <div className="w-full md:w-1/3 flex-shrink-0">
-                              <Link href={`/jobs/${createSlug(job.title, job.id)}`} className="text-[15px] font-bold text-gray-900 dark:text-white hover:text-indigo-500 transition-colors line-clamp-1">
-                                {job.title}
-                              </Link>
-                            </div>
-                            
-                            <div className="flex-1 h-6 bg-gray-50 dark:bg-gray-800/50 rounded-full relative w-full overflow-hidden border border-gray-100 dark:border-gray-800 hidden md:block">
-                              <div 
-                                className="absolute h-full bg-gradient-to-r from-indigo-300 to-indigo-500 dark:from-indigo-600 dark:to-indigo-400 rounded-full transition-all duration-700 ease-out group-hover:opacity-80"
-                                style={{ left: `${leftPercent}%`, width: `${widthPercent}%` }}
-                              ></div>
-                            </div>
-
-                            <div className="w-full md:w-1/4 flex-shrink-0 text-right">
-                              <span className="font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 rounded-lg text-sm">
-                                {job.salary_range}
-                              </span>
-                            </div>
-                          </div>
-                          
-                          <div className="w-full h-4 bg-gray-50 dark:bg-gray-800/50 rounded-full relative overflow-hidden border border-gray-100 dark:border-gray-800 block md:hidden mt-2">
-                              <div 
-                                className="absolute h-full bg-gradient-to-r from-indigo-300 to-indigo-500 dark:from-indigo-600 dark:to-indigo-400 rounded-full"
-                                style={{ left: `${leftPercent}%`, width: `${widthPercent}%` }}
-                              ></div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  
-                  <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800/60 flex justify-between text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    <span>{axisSymbol}0</span>
-                    <span>{axisSymbol}{(globalMax / 1000).toFixed(0)}k+</span>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <div className="py-20 bg-white dark:bg-[#131b2b] rounded-3xl text-center border border-dashed border-gray-300 dark:border-gray-700 shadow-sm">
-                 <div className="text-5xl mb-4 opacity-40">💸</div>
-                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No salary data available</h3>
-                 <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto text-[15px] leading-relaxed">
-                   {rawJobsWithSalary.length > 0
-                     ? `${companyName} lists salaries for its current open roles as hourly, daily or other non-annual rates, so no annual salary ranges can be shown here.`
-                     : `${companyName} hasn't disclosed salaries for their current open roles. We'll update this section automatically as soon as data becomes available.`}
-                 </p>
-              </div>
-            )}
-          </div>
-        </div>
-
-      </div>
-      {/* 📱 STICKY MOBILE CTA (Company Page) - Cleaned Up */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 w-full bg-white/90 dark:bg-[#0b0f19]/90 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 p-4 z-[9999] shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
-        <div className="flex items-center justify-center max-w-md mx-auto">
-          
-          {/* 🚀 Main Action: Visit Website ya Jobs Tab (Sirf Akela Button) */}
-          {website !== "#" ? (
-            <a 
-              href={website} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white text-[15px] text-center font-extrabold rounded-xl shadow-lg shadow-indigo-500/25 active:scale-95 transition-all flex justify-center items-center gap-2"
-            >
-              Visit Website <ArrowUpRight size={18} />
-            </a>
-          ) : (
-            <Link 
-              href="?tab=jobs"
-              className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white text-[15px] text-center font-extrabold rounded-xl shadow-lg shadow-indigo-500/25 active:scale-95 transition-all flex justify-center items-center gap-2"
-            >
-              View {jobList.length} Jobs
-            </Link>
           )}
-          
         </div>
+      </div>
+
+      {/* Sticky Mobile CTA (Company Page) */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 w-full bg-white border-t border-[#dddddd] p-3 z-[9999]">
+        {website !== "#" ? (
+          <a
+            href={website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hs-btn-green block w-full"
+          >
+            Visit Website
+          </a>
+        ) : (
+          <Link href="?tab=jobs" className="hs-btn-green block w-full">
+            View {jobList.length} Jobs
+          </Link>
+        )}
       </div>
     </div>
   );

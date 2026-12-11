@@ -278,7 +278,7 @@ const handleSubmit = async (e: React.FormEvent) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans text-slate-900 dark:text-slate-100 pb-20">
+    <div className="min-h-screen bg-white font-sans text-black pb-20">
        <Navbar />
 
       <style jsx global>{`
@@ -295,25 +295,25 @@ const handleSubmit = async (e: React.FormEvent) => {
       <div className="container mx-auto px-4 py-12 max-w-3xl pt-24">
         
         {!success && (
-          <div className="text-center mb-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="text-center mb-10 animate-in fade-in slide-in-from-bottom-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef4fb] text-[#008000] text-xs font-bold uppercase tracking-wider mb-4">
               <Sparkles size={14} /> 100% Free For Now
             </div>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4 text-slate-900 dark:text-white">
-              Hire Elite <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-500">Remote Talent</span>
+            <h1 className="hs-h1 mb-4">
+              Hire Elite <span className="">Remote Talent</span>
             </h1>
             
             {/* 🚀 STEP INDICATOR (WIZARD) */}
             <div className="flex items-center justify-center gap-4 mt-8">
-              <div className={`flex items-center gap-2 font-bold ${currentStep === 1 ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${currentStep === 1 ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-800'}`}>1</div>
+              <div className={`flex items-center gap-2 font-bold${currentStep === 1 ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm${currentStep === 1 ? 'bg-[#5cb85c] text-white' : 'bg-[#eef4fb]'}`}>1</div>
                 Job Details
               </div>
-              <div className="w-12 h-1 bg-slate-200 dark:bg-slate-800 rounded-full">
-                <div className={`h-full bg-indigo-600 rounded-full transition-all duration-500 ${currentStep === 2 ? 'w-full' : 'w-0'}`}></div>
+              <div className="w-12 h-1 bg-[#eef4fb] rounded-full">
+                <div className={`h-full bg-[#5cb85c] rounded-full${currentStep === 2 ? 'w-full' : 'w-0'}`}></div>
               </div>
-              <div className={`flex items-center gap-2 font-bold ${currentStep === 2 ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${currentStep === 2 ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-800'}`}>2</div>
+              <div className={`flex items-center gap-2 font-bold${currentStep === 2 ? 'text-[#0000cc]' : 'text-[#777777]'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm${currentStep === 2 ? 'bg-[#5cb85c] text-white' : 'bg-[#eef4fb]'}`}>2</div>
                 Company Profile
               </div>
             </div>
@@ -322,41 +322,40 @@ const handleSubmit = async (e: React.FormEvent) => {
         )}
 
         {success ? (
-          <div className="bg-white dark:bg-[#111625] p-10 rounded-3xl border border-emerald-200 dark:border-emerald-900/50 text-center shadow-2xl animate-in zoom-in-95 duration-500">
-            <div className="h-24 w-24 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+          <div className="bg-white p-10 rounded border border-emerald-200 text-center animate-in zoom-in-95">
+            <div className="h-24 w-24 bg-[#eef4fb] text-[#008000] rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle size={48} />
             </div>
-            <h2 className="text-3xl font-black mb-3">Job Submitted Successfully! 🎉</h2>
-            <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-md mx-auto leading-relaxed text-lg">
+            <h2 className="text-xl font-bold text-black mb-3">Job Submitted Successfully! 🎉</h2>
+            <p className="text-[#555555] mb-8 max-w-md mx-auto leading-relaxed text-lg">
               Your listing has been sent to our expert team. We will format it perfectly and make it live shortly!
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <button 
                 onClick={() => setSuccess(false)} 
-                className="px-8 py-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+                className="px-8 py-4 bg-white text-[#333333] rounded font-bold hover:bg-slate-200"
               >
                 Submit Another Job
               </button>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
+          <form onSubmit={handleSubmit} className="space-y-6 animate-in fade-in slide-in-from-bottom-8">
             
             {/* =========================================================
                 ===================== STEP 1 ==========================
                 ========================================================= */}
             {currentStep === 1 && (
-              <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+              <div className="animate-in fade-in slide-in-from-right-8">
                 {/* 🪄 PHASE 0: THE MAGIC LINK BOX */}
-                <div className={`bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/10 p-6 md:p-8 rounded-3xl border ${isLocked ? 'border-emerald-400 dark:border-emerald-500' : 'border-indigo-200 dark:border-indigo-800/30'} mb-8 shadow-sm relative overflow-hidden transition-colors duration-500`}>
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-purple-400/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                <div className={`p-6 md:p-8 rounded border${isLocked ? 'border-emerald-400' : 'border-[#999999]'}mb-8 relative overflow-hidden`}>
                   
                   <div className="relative z-10">
-                    <h3 className="text-xl font-black flex items-center gap-2 text-indigo-900 dark:text-indigo-300 mb-2">
-                      <Wand2 size={24} className={isLocked ? 'text-emerald-500' : 'text-indigo-600 dark:text-indigo-400'} />
+                    <h3 className="font-bold text-black mb-2">
+                      <Wand2 size={24} className={isLocked ? 'text-[#008000]' : 'text-[#0000cc]'} />
                       {isLocked ? 'Magic Link Accepted! ✨' : 'Paste & Relax'}
                     </h3>
-                    <p className="text-sm text-indigo-700/80 dark:text-indigo-300/70 mb-5 font-medium">
+                    <p className="text-sm text-indigo-700/80 mb-5 font-medium">
                       {isLocked 
                         ? "We've locked the job details. Our expert team will manually extract and format your job post from this link." 
                         : "Save time! Paste your ATS link (Workable, Lever, Greenhouse) and we'll manually format everything for you."}
@@ -364,11 +363,11 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                     <div className="flex flex-col sm:flex-row gap-3">
                       <div className="relative flex-1">
-                        <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400" size={18}/>
+                        <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0000cc]" size={18}/>
                         <input 
                           type="url" 
                           placeholder="https://jobs.lever.co/your-company/..." 
-                          className="w-full pl-12 p-4 rounded-xl bg-white dark:bg-[#0B0F19] border border-indigo-200 dark:border-indigo-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all font-medium text-slate-800 dark:text-white placeholder:text-slate-400 shadow-inner"
+                          className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium placeholder:text-[#777777]"
                           value={magicLink}
                           onChange={(e) => setMagicLink(e.target.value)}
                           readOnly={isLocked}
@@ -378,7 +377,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                         <button 
                           type="button"
                           onClick={handleMagicLock}
-                          className="px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 transition-all active:scale-95 flex items-center justify-center gap-2 min-w-[140px]"
+                          className="hs-btn-green flex items-center justify-center gap-2"
                         >
                           <Lock size={18} /> Lock Form
                         </button>
@@ -386,7 +385,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                         <button 
                           type="button"
                           onClick={handleManualUnlock}
-                          className="px-6 py-4 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-white font-bold rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 min-w-[140px]"
+                          className="px-6 py-4 bg-[#eef4fb] hover:bg-slate-300 text-[#333333] font-bold rounded active:scale-95 flex items-center justify-center gap-2 min-w-[140px]"
                         >
                           <Unlock size={18} /> Edit Link
                         </button>
@@ -398,31 +397,31 @@ const handleSubmit = async (e: React.FormEvent) => {
                 {/* 🔒 WRAPPER FOR JOB DETAILS, DESCRIPTION & CATEGORY */}
                 <div className="relative mb-8">
                   {isLocked && (
-                    <div className="absolute inset-[-10px] bg-slate-50/60 dark:bg-[#0B0F19]/60 backdrop-blur-sm z-20 rounded-3xl flex flex-col items-center justify-center border border-slate-200/50 dark:border-slate-700/50">
-                      <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-2xl text-center mb-4 border border-slate-100 dark:border-slate-700 animate-in zoom-in-95 max-w-sm">
-                        <CheckCircle className="text-emerald-500 w-16 h-16 mx-auto mb-4" />
-                        <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">We've Got This! 🚀</h3>
-                        <p className="text-sm text-slate-500 mb-4 leading-relaxed">Our team will extract the title, description, and perfectly categorize this job from your link.</p>
-                        <div className="bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 px-4 py-2 rounded-xl text-sm font-bold border border-emerald-200 dark:border-emerald-800/30">
+                    <div className="absolute inset-[-10px] bg-slate-50/60 z-20 rounded flex flex-col items-center justify-center border border-slate-200/50">
+                      <div className="bg-white p-6 rounded text-center mb-4 border border-[#dddddd] animate-in zoom-in-95 max-w-sm">
+                        <CheckCircle className="text-[#008000] w-16 h-16 mx-auto mb-4" />
+                        <h3 className="font-bold text-black mb-2">We've Got This! 🚀</h3>
+                        <p className="text-sm text-[#555555] mb-4 leading-relaxed">Our team will extract the title, description, and perfectly categorize this job from your link.</p>
+                        <div className="bg-[#eef4fb] text-[#008000] px-4 py-2 rounded text-sm font-bold border border-emerald-200">
                           Move to Step 2 below ⬇️
                         </div>
                       </div>
                       <button 
                         type="button" 
                         onClick={handleManualUnlock}
-                        className="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 bg-white/50 dark:bg-slate-900/50 px-4 py-2 rounded-full"
+                        className="text-sm font-bold text-[#0000cc] hover:underline flex items-center gap-1 bg-white/50 px-4 py-2 rounded-full"
                       >
                         <Unlock size={14} /> I want to write manually instead
                       </button>
                     </div>
                   )}
 
-                  <div className={`space-y-6 transition-opacity duration-500 ${isLocked ? 'opacity-30 pointer-events-none' : 'opacity-100'}`}>
+                  <div className={`space-y-6${isLocked ? 'opacity-30 pointer-events-none' : 'opacity-100'}`}>
                     
                     {/* SECTION 1: JOB DETAILS */}
-                    <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                      <h2 className="text-xl font-black flex items-center gap-3 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
-                        <div className="p-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg text-indigo-600 dark:text-indigo-400">
+                    <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd]">
+                      <h2 className="text-xl font-bold text-black mb-6">
+                        <div className="p-2 bg-[#eef4fb] rounded-lg text-[#0000cc]">
                           <Briefcase size={20}/> 
                         </div>
                         Job Details
@@ -431,23 +430,23 @@ const handleSubmit = async (e: React.FormEvent) => {
                       <div className="space-y-5">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                           <div>
-                            <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Job Title {!isLocked && '*'}</label>
+                            <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Job Title {!isLocked && '*'}</label>
                             <input 
                               type="text" 
                               placeholder="e.g. Senior React Developer" 
-                              className="w-full p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-medium transition-all"
+                              className="hs-input w-full font-medium"
                               value={formData.title}
                               onChange={(e) => setFormData({...formData, title: e.target.value})}
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">How to Apply (Link or Email) {!isLocked && '*'}</label>
+                            <label className="block text-xs font-bold uppercase text-[#555555] mb-2">How to Apply (Link or Email) {!isLocked && '*'}</label>
                             <div className="relative">
-                              <Send className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                              <Send className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                               <input 
                                 type="text" 
                                 placeholder="https://... or jobs@..." 
-                                className="w-full pl-12 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-medium transition-all"
+                                className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                                 value={formData.applicationLink}
                                 onChange={(e) => setFormData({...formData, applicationLink: e.target.value})}
                               />
@@ -457,13 +456,13 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                           <div>
-                            <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Location</label>
+                            <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Location</label>
                             <div className="relative">
-                              <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                              <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                               <input 
                                 type="text" 
                                 placeholder="Worldwide"
-                                className="w-full pl-10 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium text-sm"
+                                className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-10 w-full font-medium"
                                 value={formData.location}
                                 onChange={(e) => setFormData({...formData, location: e.target.value})}
                               />
@@ -471,11 +470,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Job Type</label>
+                            <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Job Type</label>
                             <div className="relative">
-                              <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                              <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                               <select 
-                                className="w-full pl-10 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all appearance-none cursor-pointer font-medium text-sm"
+                                className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-10 w-full appearance-none cursor-pointer font-medium"
                                 value={formData.jobType}
                                 onChange={(e) => setFormData({...formData, jobType: e.target.value})}
                               >
@@ -488,11 +487,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                           
                           {/* 🌟 NAYA: EXPERIENCE LEVEL */}
                           <div>
-                            <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Experience</label>
+                            <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Experience</label>
                             <div className="relative">
-                              <Award className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                              <Award className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                               <select 
-                                className="w-full pl-10 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all appearance-none cursor-pointer font-medium text-sm"
+                                className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-10 w-full appearance-none cursor-pointer font-medium"
                                 value={formData.experienceLevel}
                                 onChange={(e) => setFormData({...formData, experienceLevel: e.target.value})}
                               >
@@ -504,13 +503,13 @@ const handleSubmit = async (e: React.FormEvent) => {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Salary</label>
+                            <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Salary</label>
                             <div className="relative">
-                              <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                              <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                               <input 
                                 type="text" 
                                 placeholder="$50k - $80k" 
-                                className="w-full pl-10 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium text-sm"
+                                className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-10 w-full font-medium"
                                 value={formData.salary}
                                 onChange={(e) => setFormData({...formData, salary: e.target.value})}
                               />
@@ -521,14 +520,14 @@ const handleSubmit = async (e: React.FormEvent) => {
                     </div>
 
                     {/* SECTION 2: DESCRIPTION */}
-                    <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                      <h2 className="text-xl font-black flex items-center gap-3 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
-                        <div className="p-2 bg-pink-100 dark:bg-pink-900/30 rounded-lg text-pink-600 dark:text-pink-400">
+                    <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd]">
+                      <h2 className="text-xl font-bold text-black mb-6">
+                        <div className="p-2 bg-[#eef4fb] rounded-lg text-[#333333]">
                           <FileText size={20}/> 
                         </div>
                         Job Description {!isLocked && '*'}
                       </h2>
-                      <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500 transition-all">
+                      <div className="rounded overflow-hidden border border-[#dddddd] focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500">
                           <ReactQuill 
                               theme="snow"
                               value={formData.description}
@@ -542,9 +541,9 @@ const handleSubmit = async (e: React.FormEvent) => {
                     </div>
 
                     {/* SECTION 3: CATEGORY & SKILLS */}
-                    <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                      <h2 className="text-xl font-black flex items-center gap-3 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
-                        <div className="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg text-orange-600 dark:text-orange-400">
+                    <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd]">
+                      <h2 className="text-xl font-bold text-black mb-6">
+                        <div className="p-2 bg-[#eef4fb] rounded-lg text-[#333333]">
                           <Layers size={20}/> 
                         </div>
                         Category & Skills {!isLocked && '*'}
@@ -561,10 +560,10 @@ const handleSubmit = async (e: React.FormEvent) => {
                                   key={catName}
                                   type="button"
                                   onClick={() => setFormData({...formData, category: catName, tags: []})}
-                                  className={`flex flex-col items-center justify-center p-4 rounded-xl border transition-all duration-200 ${
+                                  className={`flex flex-col items-center justify-center p-4 rounded border${
                                     isSelected 
-                                      ? 'bg-indigo-600 text-white border-transparent shadow-lg shadow-indigo-500/30 scale-[1.02]' 
-                                      : 'bg-slate-50 dark:bg-[#151b2d] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-slate-800'
+                                      ? 'bg-[#5cb85c] text-white border-transparent scale-[1.02]' 
+                                      : 'bg-white text-[#555555] border-[#dddddd] hover:bg-white'
                                   }`}
                                 >
                                   <Icon size={24} className="mb-2"/>
@@ -576,8 +575,8 @@ const handleSubmit = async (e: React.FormEvent) => {
                         </div>
 
                         {formData.category && (
-                          <div className="animate-in fade-in slide-in-from-top-4 duration-300">
-                            <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-3">
+                          <div className="animate-in fade-in slide-in-from-top-4">
+                            <label className="block text-xs font-bold uppercase text-[#555555] mb-3">
                               Select Skills (Max 3)
                             </label>
                             <div className="flex flex-wrap gap-2">
@@ -588,10 +587,10 @@ const handleSubmit = async (e: React.FormEvent) => {
                                     key={tag}
                                     type="button"
                                     onClick={() => toggleTag(tag)}
-                                    className={`px-4 py-2 rounded-full text-sm font-bold border transition-all duration-200 ${
+                                    className={`px-4 py-2 rounded-full text-sm font-bold border${
                                       isSelected
-                                        ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-700'
-                                        : 'bg-slate-50 dark:bg-[#151b2d] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-500'
+                                        ? 'bg-[#eef4fb] text-[#0000cc] border-[#999999]'
+                                        : 'bg-white text-[#555555] border-[#dddddd] hover:border-slate-300'
                                     }`}
                                   >
                                     {tag} {isSelected && '✓'}
@@ -611,7 +610,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 <button 
                   type="button" 
                   onClick={handleNextStep}
-                  className="w-full py-5 bg-indigo-600 text-white text-xl font-black rounded-2xl hover:bg-indigo-700 transition-all shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-[0.98] flex items-center justify-center gap-3"
+                  className="hs-btn-green w-full flex items-center justify-center gap-3"
                 >
                   Next: Company Profile <ArrowRight />
                 </button>
@@ -622,11 +621,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                 ===================== STEP 2 ==========================
                 ========================================================= */}
             {currentStep === 2 && (
-              <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+              <div className="animate-in fade-in slide-in-from-right-8">
                 {/* 🏢 SECTION 3: COMPANY DETAILS (PAGE 2) */}
-                <div className="bg-white dark:bg-[#111625] p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
-                  <h2 className="text-xl font-black flex items-center gap-3 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
-                    <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg text-blue-600 dark:text-blue-400">
+                <div className="bg-white p-6 md:p-8 rounded border border-[#dddddd] mb-8">
+                  <h2 className="text-xl font-bold text-black mb-6">
+                    <div className="p-2 bg-[#eef4fb] rounded-lg text-[#0000cc]">
                       <Building size={20}/> 
                     </div>
                     Company Profile
@@ -635,13 +634,13 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Company Name *</label>
+                        <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Company Name *</label>
                         <div className="relative">
-                          <Building className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                          <Building className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                           <input 
                             type="text" 
                             placeholder="e.g. Acme Corp" 
-                            className="w-full pl-12 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium"
+                            className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                             value={formData.companyName}
                             onChange={(e) => setFormData({...formData, companyName: e.target.value})}
                             required
@@ -649,13 +648,13 @@ const handleSubmit = async (e: React.FormEvent) => {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Company Website</label>
+                        <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Company Website</label>
                         <div className="relative">
-                          <Globe className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                          <Globe className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                           <input 
                             type="url" 
                             placeholder="https://acme.com" 
-                            className="w-full pl-12 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium"
+                            className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                             value={formData.companyWebsite}
                             onChange={(e) => setFormData({...formData, companyWebsite: e.target.value})}
                           />
@@ -666,13 +665,13 @@ const handleSubmit = async (e: React.FormEvent) => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       {/* 🌟 NAYA: COMPANY SOCIALS */}
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Twitter / LinkedIn</label>
+                        <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Twitter / LinkedIn</label>
                         <div className="relative">
-                          <AtSign className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                          <AtSign className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                           <input 
                             type="text" 
                             placeholder="@company or linkedin.com/..." 
-                            className="w-full pl-12 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium"
+                            className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                             value={formData.companySocial}
                             onChange={(e) => setFormData({...formData, companySocial: e.target.value})}
                           />
@@ -680,13 +679,13 @@ const handleSubmit = async (e: React.FormEvent) => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Your Private Email * <span className="text-indigo-500 font-normal normal-case">- Hidden from public</span></label>
+                        <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Your Private Email * <span className="text-[#0000cc] font-normal normal-case">- Hidden from public</span></label>
                         <div className="relative">
-                          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18}/>
+                          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777]" size={18}/>
                           <input 
                             type="email" 
                             placeholder="founder@acme.com" 
-                            className="w-full pl-12 p-4 rounded-xl bg-slate-50 dark:bg-[#151b2d] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-medium"
+                            className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                             value={formData.companyEmail}
                             onChange={(e) => setFormData({...formData, companyEmail: e.target.value})}
                             required
@@ -696,9 +695,9 @@ const handleSubmit = async (e: React.FormEvent) => {
                     </div>
 
                     {/* 🖼️ LOGO & BRAND COLOR EXTRACTOR */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-[#dddddd]">
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Company Logo</label>
+                        <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Company Logo</label>
                         
                         <input 
                           type="file" 
@@ -709,12 +708,12 @@ const handleSubmit = async (e: React.FormEvent) => {
                         />
 
                         {formData.companyLogoUrl ? (
-                          <div className="relative border-2 border-slate-200 dark:border-slate-700 rounded-xl p-2 flex items-center justify-center bg-white dark:bg-[#0B0F19] h-[88px] group">
+                          <div className="relative border-2 border-[#dddddd] rounded p-2 flex items-center justify-center bg-white h-[88px] group">
                             <img src={formData.companyLogoUrl} alt="Logo" className="max-h-full max-w-full object-contain" />
                             <button 
                               type="button" 
                               onClick={removeLogo}
-                              className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-md"
+                              className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100"
                             >
                               <X size={14} />
                             </button>
@@ -724,14 +723,14 @@ const handleSubmit = async (e: React.FormEvent) => {
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
                             disabled={uploadingLogo}
-                            className="w-full border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 flex flex-col items-center justify-center bg-slate-50 dark:bg-[#151b2d] text-slate-500 hover:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all h-[88px]"
+                            className="w-full border-2 border-dashed border-[#dddddd] rounded p-4 flex flex-col items-center justify-center bg-white text-[#555555] hover:bg-[#eef4fb] h-[88px]"
                           >
                             {uploadingLogo ? (
-                              <Loader2 size={24} className="animate-spin text-indigo-500" />
+                              <Loader2 size={24} className="animate-spin text-[#0000cc]" />
                             ) : (
                               <>
-                                <UploadCloud size={24} className="mb-1 text-indigo-500"/>
-                                <span className="text-sm font-bold text-slate-700 dark:text-slate-300">Click to Upload Logo</span>
+                                <UploadCloud size={24} className="mb-1 text-[#0000cc]"/>
+                                <span className="text-sm font-bold text-[#333333]">Click to Upload Logo</span>
                               </>
                             )}
                           </button>
@@ -740,30 +739,30 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                       {/* 🎨 VIP JADOO: Locked Brand Color */}
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Brand Color <span className="font-normal normal-case text-indigo-500">(Auto-Extracted)</span></label>
+                        <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Brand Color <span className="font-normal normal-case text-[#0000cc]">(Auto-Extracted)</span></label>
                         <div className="flex items-center gap-3 h-[88px]">
                           
                           {/* Color Picker Box */}
-                          <div className={`relative w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden shadow-inner border-2 ${brandColorPaid ? 'border-fuchsia-500' : 'border-slate-200 dark:border-slate-700 opacity-60'}`}>
+                          <div className={`relative w-16 h-16 flex-shrink-0 rounded overflow-hidden border-2${brandColorPaid ? 'border-fuchsia-500' : 'border-[#dddddd] opacity-60'}`}>
                             <input 
                               type="color" 
                               value={formData.brandColor}
                               onChange={(e) => setFormData({...formData, brandColor: e.target.value})}
                               disabled={!brandColorPaid}
                               title={!brandColorPaid ? "Enable Premium Brand Color below to unlock" : "Pick your color"}
-                              className={`absolute -top-2 -left-2 w-24 h-24 border-0 p-0 ${brandColorPaid ? 'cursor-pointer' : 'cursor-not-allowed'}`}
+                              className={`absolute -top-2 -left-2 w-24 h-24 border-0 p-0${brandColorPaid ? 'cursor-pointer' : 'cursor-not-allowed'}`}
                             />
                             {!brandColorPaid && (
-                              <div className="absolute inset-0 bg-slate-900/10 dark:bg-black/40 flex items-center justify-center backdrop-blur-[1px] pointer-events-none">
-                                <Lock size={16} className="text-slate-500" />
+                              <div className="absolute inset-0 bg-slate-900/10 flex items-center justify-center pointer-events-none">
+                                <Lock size={16} className="text-[#555555]" />
                               </div>
                             )}
                           </div>
 
                           {/* Hex Code Display Box */}
-                          <div className={`flex-1 p-4 rounded-xl border text-sm font-bold font-mono flex items-center justify-between h-16 transition-all ${brandColorPaid ? 'bg-fuchsia-50 dark:bg-fuchsia-900/10 border-fuchsia-200 dark:border-fuchsia-800/50 text-fuchsia-700 dark:text-fuchsia-400' : 'bg-slate-50 dark:bg-[#151b2d] border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'}`}>
+                          <div className={`flex-1 p-4 rounded border text-sm font-bold font-mono flex items-center justify-between h-16${brandColorPaid ? 'bg-[#eef4fb] border-fuchsia-200 text-[#333333]' : 'bg-white border-[#dddddd] text-[#555555]'}`}>
                             {formData.brandColor.toUpperCase()}
-                            {!brandColorPaid && <span className="text-[10px] text-slate-400 normal-case font-medium">Locked</span>}
+                            {!brandColorPaid && <span className="text-[10px] text-[#777777] normal-case font-medium">Locked</span>}
                           </div>
 
                         </div>
@@ -773,72 +772,71 @@ const handleSubmit = async (e: React.FormEvent) => {
                   </div>
                   </div>
                 {/* 🟢 VIP JADOO: Updated Green Info Box */}
-                <div className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/10 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-800/30 flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left mb-6">
-                  <div className="bg-emerald-100 dark:bg-emerald-800/50 p-3 rounded-2xl text-emerald-600 dark:text-emerald-400 flex-shrink-0 shadow-sm">
+                <div className="p-6 rounded border border-emerald-200 flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left mb-6">
+                  <div className="bg-[#eef4fb] p-3 rounded text-[#008000] flex-shrink-0">
    <CheckCircle size={28} strokeWidth={2.5} />
 </div>
                   <div>
-                     <h3 className="font-black text-emerald-900 dark:text-emerald-300 text-lg">Basic Post is 100% Free 🚀</h3>
-                     <p className="text-sm text-emerald-700 dark:text-emerald-400/80 mt-1.5 mb-4 font-medium leading-relaxed">
+                     <h3 className="font-bold text-black">Basic Post is 100% Free 🚀</h3>
+                     <p className="text-sm text-[#008000] mt-1.5 mb-4 font-medium leading-relaxed">
                        Your job will be listed on our board for 30 days. Want to hire 5x faster? Check out the optional premium boosts below.
                      </p>
 
                      <Link 
                        href="/blog/transparent-job-posting-refund-policy" 
                        target="_blank" 
-                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-sm font-bold rounded-xl shadow-md hover:bg-emerald-700 hover:shadow-lg transition-all active:scale-95 w-max mx-auto sm:mx-0"
+                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-sm font-bold rounded hover:bg-emerald-700 active:scale-95 w-max mx-auto sm:mx-0"
                      >
                         Read Transparency & Refund Policy <ArrowRight size={16} />
                      </Link>
                   </div>
                 </div>
                 {/* 🚀 VIP JADOO: BOOST YOUR JOB (UPSells) */}
-                <div className="bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:to-[#111625] p-6 md:p-8 rounded-3xl border border-indigo-200 dark:border-indigo-500/30 shadow-lg dark:shadow-2xl mb-8 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-400/10 dark:bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+                <div className="bg-white p-6 md:p-8 rounded border border-[#999999] mb-8 relative overflow-hidden">
                   
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <Zap className="text-amber-500 dark:text-amber-400 fill-amber-500 dark:fill-amber-400" size={24} /> Boost Your Reach
+                  <h3 className="font-bold text-black mb-2">
+                    <Zap className="text-[#333333] fill-amber-500" size={24} /> Boost Your Reach
                   </h3>
-                  <p className="text-slate-500 dark:text-slate-400 text-sm mb-6 font-medium">Stand out from the crowd and hire 5x faster.</p>
+                  <p className="text-[#555555] text-sm mb-6 font-medium">Stand out from the crowd and hire 5x faster.</p>
 
                   <div className="space-y-4 relative z-10">
                     
                     {/* Duration Toggle */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-slate-50 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer" onClick={() => setDuration(duration === 30 ? 60 : 30)}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white rounded border border-[#dddddd] hover:bg-[#eef4fb] cursor-pointer" onClick={() => setDuration(duration === 30 ? 60 : 30)}>
                       <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">Extend Duration to 60 Days</h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Keep your job board active for twice as long.</p>
+                        <h4 className="font-bold text-black text-sm">Extend Duration to 60 Days</h4>
+                        <p className="text-xs text-[#555555] mt-1">Keep your job board active for twice as long.</p>
                       </div>
                       <div className="flex items-center gap-3 mt-3 sm:mt-0">
-                        <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">+$25</span>
-                        <div className={`w-10 h-6 rounded-full p-1 transition-colors ${duration === 60 ? 'bg-indigo-500' : 'bg-slate-300 dark:bg-slate-700'}`}>
-                          <div className={`w-4 h-4 bg-white rounded-full transition-transform ${duration === 60 ? 'translate-x-4' : 'translate-x-0'}`}></div>
+                        <span className="text-sm font-bold text-[#008000]">+$25</span>
+                        <div className={`w-10 h-6 rounded-full p-1${duration === 60 ? 'bg-[#5cb85c]' : 'bg-[#eef4fb]'}`}>
+                          <div className={`w-4 h-4 bg-white rounded-full${duration === 60 ? 'translate-x-4' : 'translate-x-0'}`}></div>
                         </div>
                       </div>
                     </div>
 
                     {/* Email Newsletter Blast Toggle */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-slate-50 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer" onClick={() => setNewsletterPaid(!newsletterPaid)}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white rounded border border-[#dddddd] hover:bg-[#eef4fb] cursor-pointer" onClick={() => setNewsletterPaid(!newsletterPaid)}>
                       <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">Blast to Talent Network <Mail size={14} className="text-blue-500 dark:text-blue-400" /></h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Feature this job in our weekly email to 10,000+ remote workers.</p>
+                        <h4 className="font-bold text-black text-sm flex items-center gap-2">Blast to Talent Network <Mail size={14} className="text-[#0000cc]" /></h4>
+                        <p className="text-xs text-[#555555] mt-1">Feature this job in our weekly email to 10,000+ remote workers.</p>
                       </div>
                       <div className="flex items-center gap-3 mt-3 sm:mt-0">
-                        <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">+$50</span>
-                        <div className={`w-10 h-6 rounded-full p-1 transition-colors ${newsletterPaid ? 'bg-blue-500' : 'bg-slate-300 dark:bg-slate-700'}`}>
-                          <div className={`w-4 h-4 bg-white rounded-full transition-transform ${newsletterPaid ? 'translate-x-4' : 'translate-x-0'}`}></div>
+                        <span className="text-sm font-bold text-[#008000]">+$50</span>
+                        <div className={`w-10 h-6 rounded-full p-1${newsletterPaid ? 'bg-[#5cb85c]' : 'bg-[#eef4fb]'}`}>
+                          <div className={`w-4 h-4 bg-white rounded-full${newsletterPaid ? 'translate-x-4' : 'translate-x-0'}`}></div>
                         </div>
                       </div>
                     </div>
 
                     {/* Pin to Top Dropdown */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-slate-50 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white rounded border border-[#dddddd]">
                       <div className="mb-3 sm:mb-0">
-                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">Pin to Top of the Board</h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Get 10x more views by staying at the #1 spot.</p>
+                        <h4 className="font-bold text-black text-sm">Pin to Top of the Board</h4>
+                        <p className="text-xs text-[#555555] mt-1">Get 10x more views by staying at the #1 spot.</p>
                       </div>
                       <select 
-                        className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 rounded-lg py-2 px-3 text-sm font-bold outline-none focus:border-indigo-500 cursor-pointer"
+                        className="hs-input text-black font-bold cursor-pointer"
                         value={pinDays}
                         onChange={(e) => setPinDays(Number(e.target.value))}
                       >
@@ -850,15 +848,15 @@ const handleSubmit = async (e: React.FormEvent) => {
                     </div>
 
                     {/* Brand Color Toggle */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-slate-50 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer" onClick={() => setBrandColorPaid(!brandColorPaid)}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white rounded border border-[#dddddd] hover:bg-[#eef4fb] cursor-pointer" onClick={() => setBrandColorPaid(!brandColorPaid)}>
                       <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">Enable Premium Brand Color <Sparkles size={14} className="text-fuchsia-500 dark:text-fuchsia-400" /></h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Highlight your post with your extracted hex color.</p>
+                        <h4 className="font-bold text-black text-sm flex items-center gap-2">Enable Premium Brand Color <Sparkles size={14} className="text-[#333333]" /></h4>
+                        <p className="text-xs text-[#555555] mt-1">Highlight your post with your extracted hex color.</p>
                       </div>
                       <div className="flex items-center gap-3 mt-3 sm:mt-0">
-                        <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">+$20</span>
-                        <div className={`w-10 h-6 rounded-full p-1 transition-colors ${brandColorPaid ? 'bg-fuchsia-500' : 'bg-slate-300 dark:bg-slate-700'}`}>
-                          <div className={`w-4 h-4 bg-white rounded-full transition-transform ${brandColorPaid ? 'translate-x-4' : 'translate-x-0'}`}></div>
+                        <span className="text-sm font-bold text-[#008000]">+$20</span>
+                        <div className={`w-10 h-6 rounded-full p-1${brandColorPaid ? 'bg-fuchsia-500' : 'bg-[#eef4fb]'}`}>
+                          <div className={`w-4 h-4 bg-white rounded-full${brandColorPaid ? 'translate-x-4' : 'translate-x-0'}`}></div>
                         </div>
                       </div>
                     </div>
@@ -870,7 +868,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <button 
                     type="button" 
                     onClick={handlePrevStep}
-                    className="py-5 px-8 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-lg font-bold rounded-2xl hover:bg-slate-300 dark:hover:bg-slate-700 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                    className="py-5 px-8 bg-[#eef4fb] text-[#333333] text-lg font-bold rounded hover:bg-slate-300 active:scale-[0.98] flex items-center justify-center gap-2"
                   >
                     <ArrowLeft size={20} /> Back
                   </button>
@@ -879,10 +877,10 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <button 
                     type="submit" 
                     disabled={loading}
-                    className={`flex-1 py-5 text-xl font-black rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed ${
+                    className={`flex-1 py-5 text-xl font-bold rounded active:scale-[0.98] flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed${
                       totalPrice > 0 
-                        ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/30' 
-                        : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200'
+                        ? 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white' 
+                        : 'bg-white text-black hover:bg-slate-800'
                     }`}
                   >
                     {loading ? (

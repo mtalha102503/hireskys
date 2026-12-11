@@ -185,11 +185,11 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
   };
 
   if (loading) {
-    return <div className="flex flex-col justify-center items-center py-20 gap-4 bg-slate-50 dark:bg-[#0B0F19]"><Loader2 className="animate-spin text-indigo-600 w-10 h-10" /> <p className="text-slate-500 font-bold animate-pulse">Loading Application...</p></div>;
+    return <div className="flex flex-col justify-center items-center py-20 gap-4 bg-white"><Loader2 className="animate-spin text-[#0000cc] w-10 h-10" /> <p className="text-[#555555] font-bold animate-pulse">Loading Application...</p></div>;
   }
 
   if (!job) {
-    return<div className="flex justify-center items-center py-20 text-2xl font-black text-slate-800 dark:text-white bg-slate-50 dark:bg-[#0B0F19]">Job Not Found 😢</div>;
+    return<div className="flex justify-center items-center py-20 text-2xl font-bold text-black bg-white">Job Not Found 😢</div>;
   }
 
   // 🟢 VIP JADOO: Job se config nikalo (Agar na ho tou default set kardo)
@@ -200,45 +200,45 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
   };
 
   return (
-    <div className="h-full w-full bg-slate-50 dark:bg-[#0B0F19] animate-in fade-in duration-500">
+    <div className="h-full w-full bg-white animate-in fade-in">
 
       {/* MAIN CONTAINER */}
       <div className="py-10 px-4">
-        <div className="max-w-4xl mx-auto">
+        <div className="hs-wrap">
           <button 
             onClick={onBack}
-            className="mb-6 flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors"
+            className="mb-6 flex items-center gap-2 text-sm font-bold text-[#555555] hover:text-[#0000cc]"
           >
             <ArrowLeft size={18} />
             Back to Jobs
           </button>
           {success ? (
-          <div className="bg-white dark:bg-[#111625] p-12 rounded-3xl border border-emerald-200 dark:border-emerald-900/50 text-center shadow-2xl animate-in zoom-in-95">
-            <div className="h-24 w-24 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="bg-white p-12 rounded border border-emerald-200 text-center animate-in zoom-in-95">
+            <div className="h-24 w-24 bg-[#eef4fb] text-[#008000] rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle size={48} />
             </div>
-            <h2 className="text-3xl font-black mb-4 text-slate-900 dark:text-white">Application Submitted! 🎉</h2>
-            <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-md mx-auto text-lg">
+            <h2 className="text-xl font-bold text-black mb-4">Application Submitted! 🎉</h2>
+            <p className="text-[#555555] mb-8 max-w-md mx-auto text-lg">
               Great job! Your profile has been sent to the employer. We'll notify you when they review it.
             </p>
-            <Link href="/" className="px-8 py-4 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-colors shadow-lg hover:shadow-indigo-500/30">
+            <Link href="/" className="hs-btn-green">
               Explore More Jobs
             </Link>
           </div>
         ) : (
-          <div className="bg-white dark:bg-[#111625] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+          <div className="bg-white rounded border border-[#dddddd] overflow-hidden">
             
             {/* 🎨 CENTRAL ELITE HEADER (One Time Render) */}
-            <div className="p-8 md:p-12 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/10 flex flex-col items-center text-center">
+            <div className="p-8 md:p-12 border-b border-[#dddddd] bg-white flex flex-col items-center text-center">
               <Link 
                 href={`/companies/${job.companies?.slug || (job.source || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')}`}
-                className="w-24 h-24 bg-white dark:bg-slate-800 rounded-3xl shadow-xl flex items-center justify-center border-2 border-slate-100 dark:border-slate-700 mb-6 group transition-all hover:scale-105 hover:shadow-2xl overflow-hidden cursor-pointer"
+                className="w-24 h-24 bg-white rounded flex items-center justify-center border-2 border-[#dddddd] mb-6 group overflow-hidden cursor-pointer"
               >
                 {job.companies && job.companies.logo_url ? (
                   <img src={job.companies.logo_url} alt={`${job.companies.name} Logo`} className="w-16 h-16 object-contain p-2" />
                 ) : (
-                  <div className="w-full h-full bg-indigo-50 dark:bg-indigo-900/40 flex items-center justify-center">
-                    <span className="text-4xl font-black text-indigo-600 dark:text-indigo-400 uppercase">
+                  <div className="w-full h-full bg-[#eef4fb] flex items-center justify-center">
+                    <span className="text-2xl font-bold text-[#0000cc] uppercase">
                       {job.source ? job.source.charAt(0) : (job.companies?.name ? job.companies.name.charAt(0) : 'C')}
                     </span>
                   </div>
@@ -246,17 +246,17 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
               </Link>
 
               <div className="flex flex-col items-center text-center mt-2">
-                <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-4">
+                <h1 className="hs-h1 mb-4">
                   {job.title}
                 </h1>
                 
                 <div className="flex flex-col items-center justify-center">
-                  <span className="text-sm md:text-base text-slate-500 dark:text-slate-400 font-semibold mb-1 uppercase tracking-wider">
+                  <span className="text-sm md:text-base text-[#555555] font-semibold mb-1 uppercase tracking-wider">
                     Applying for a role at
                   </span>
                   <Link 
                     href={`/companies/${job.companies?.slug || (job.source || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')}`}
-                    className="text-2xl md:text-3xl text-indigo-600 dark:text-indigo-400 font-black hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline cursor-pointer transition-colors"
+                    className="text-2xl md:text-3xl text-[#0000cc] font-bold hover:text-[#0000cc] hover:underline cursor-pointer"
                   >
                     {job.companies?.name || job.source || 'Company'}
                   </Link>
@@ -265,23 +265,23 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
             </div>
 
             {/* 🟢 ASHBY STYLE TOGGLE TABS */}
-            <div ref={tabsRef} className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#111625]">
+            <div ref={tabsRef} className="flex border-b border-[#dddddd] bg-slate-50/50">
               <button 
                 onClick={() => setShowForm(false)}
-                className={`flex-1 py-5 text-sm md:text-base font-black uppercase tracking-wide transition-all border-b-2 ${
+                className={`flex-1 py-5 text-sm md:text-base font-bold uppercase tracking-wide border-b-2${
                   !showForm 
-                  ? 'border-indigo-600 text-indigo-600 bg-white dark:bg-slate-800/50' 
-                  : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+                  ? 'border-[#999999] text-[#0000cc] bg-white' 
+                  : 'border-transparent text-[#555555] hover:text-slate-700'
                 }`}
               >
                 Job Description
               </button>
               <button 
                 onClick={() => setShowForm(true)}
-                className={`flex-1 py-5 text-sm md:text-base font-black uppercase tracking-wide transition-all border-b-2 ${
+                className={`flex-1 py-5 text-sm md:text-base font-bold uppercase tracking-wide border-b-2${
                   showForm 
-                  ? 'border-indigo-600 text-indigo-600 bg-white dark:bg-slate-800/50' 
-                  : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+                  ? 'border-[#999999] text-[#0000cc] bg-white' 
+                  : 'border-transparent text-[#555555] hover:text-slate-700'
                 }`}
               >
                 Application Form
@@ -291,25 +291,21 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
             {/* CONTENT AREA */}
             {!showForm ? (
               // 📝 PREMIUM DESCRIPTION VIEW
-              <div className="p-8 md:p-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <div className="p-8 md:p-12 animate-in fade-in slide-in-from-bottom-4">
                 
-                <div className="prose prose-lg dark:prose-invert max-w-none mb-12 break-words overflow-hidden w-full
-                  prose-headings:font-black prose-headings:text-slate-900 dark:prose-headings:text-white prose-headings:tracking-tight 
-                  prose-p:text-slate-600 dark:prose-p:text-slate-300 prose-p:leading-relaxed 
-                  prose-a:text-indigo-600 dark:prose-a:text-indigo-400 hover:prose-a:text-indigo-500 
-                  prose-li:text-slate-600 dark:prose-li:text-slate-300 prose-li:marker:text-indigo-500"
+                <div className="job-content max-w-none mb-12 break-words w-full"
                   dangerouslySetInnerHTML={{ __html: job.description }} 
                 />
                 
                 {/* Apply Action at Bottom of Description */}
-                <div className="flex justify-center pt-10 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex justify-center pt-10 border-t border-[#dddddd]">
                   <button 
                     onClick={() => {
                       setShowForm(true);
                       // Scroll to tabs smoothly
                       tabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="px-10 py-4 bg-indigo-600 text-white text-lg font-black rounded-2xl hover:bg-indigo-700 transition-all shadow-xl hover:-translate-y-1 shadow-indigo-500/30 w-full md:w-2/3"
+                    className="hs-btn-green w-full"
                   >
                     Start Application
                   </button>
@@ -318,19 +314,19 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
               </div>
             ) : (
               // 📑 FORM VIEW (No redundant headers)
-              <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+              <div className="animate-in fade-in slide-in-from-right-8">
                 <form onSubmit={handleSubmit} className="p-8 md:p-12 space-y-8">
                   
                   {/* Row 1: Name & Email */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Full Name *</label>
+                      <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Full Name *</label>
                       <div className="relative">
-                        <User className="absolute left-4 top-4 text-slate-400" size={18}/>
+                        <User className="absolute left-4 top-4 text-[#777777]" size={18}/>
                         <input 
                           type="text" required
                           placeholder="John Doe" 
-                          className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium"
+                          className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                           value={formData.fullName}
                           onChange={(e) => setFormData({...formData, fullName: e.target.value})}
                         />
@@ -338,13 +334,13 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Email Address *</label>
+                      <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Email Address *</label>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-4 text-slate-400" size={18}/>
+                        <Mail className="absolute left-4 top-4 text-[#777777]" size={18}/>
                         <input 
                           type="email" required
                           placeholder="john@example.com" 
-                          className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium"
+                          className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                           value={formData.email}
                           onChange={(e) => setFormData({...formData, email: e.target.value})}
                         />
@@ -355,13 +351,13 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                   {/* Row 2: Phone & LinkedIn (Required) */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Phone / WhatsApp *</label>
+                      <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Phone / WhatsApp *</label>
                       <div className="relative">
-                        <Phone className="absolute left-4 top-4 text-slate-400" size={18}/>
+                        <Phone className="absolute left-4 top-4 text-[#777777]" size={18}/>
                         <input 
                           type="tel" required
                           placeholder="+1 (555) 000-0000" 
-                          className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium"
+                          className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                           value={formData.phone}
                           onChange={(e) => setFormData({...formData, phone: e.target.value})}
                         />
@@ -372,17 +368,17 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                      {/* 🟢 LinkedIn Profile (Dynamic) */}
                     {formConfig.linkedin !== 'off' && (
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2 flex items-center justify-between">
+                        <label className="block text-xs font-bold uppercase text-[#555555] mb-2 flex items-center justify-between">
                           <span>LinkedIn Profile {formConfig.linkedin === 'required' && <span className="text-red-500">*</span>}</span>
-                          {formConfig.linkedin === 'optional' && <span className="text-[10px] font-bold bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">Optional</span>}
+                          {formConfig.linkedin === 'optional' && <span className="text-[10px] font-bold bg-[#eef4fb] px-2 py-0.5 rounded text-[#555555]">Optional</span>}
                         </label>
                         <div className="relative">
-                          <Linkedin className="absolute left-4 top-4 text-slate-400" size={18}/>
+                          <Linkedin className="absolute left-4 top-4 text-[#777777]" size={18}/>
                           <input 
                             type="url" 
                             required={formConfig.linkedin === 'required'}
                             placeholder="https://linkedin.com/in/yourprofile" 
-                            className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium"
+                            className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                             value={formData.linkedinUrl}
                             onChange={(e) => setFormData({...formData, linkedinUrl: e.target.value})}
                           />
@@ -395,13 +391,13 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                   {/* Row 3: Country & City (Required) */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Country of Residence *</label>
+                      <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Country of Residence *</label>
                       <div className="relative">
-                        <Globe className="absolute left-4 top-4 text-slate-400" size={18}/>
+                        <Globe className="absolute left-4 top-4 text-[#777777]" size={18}/>
                         <input 
                           type="text" required
                           placeholder="e.g. United States" 
-                          className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium"
+                          className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                           value={formData.country}
                           onChange={(e) => setFormData({...formData, country: e.target.value})}
                         />
@@ -409,13 +405,13 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">City of Residence *</label>
+                      <label className="block text-xs font-bold uppercase text-[#555555] mb-2">City of Residence *</label>
                       <div className="relative">
-                        <MapPin className="absolute left-4 top-4 text-slate-400" size={18}/>
+                        <MapPin className="absolute left-4 top-4 text-[#777777]" size={18}/>
                         <input 
                           type="text" required
                           placeholder="e.g. New York" 
-                          className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium"
+                          className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                           value={formData.city}
                           onChange={(e) => setFormData({...formData, city: e.target.value})}
                         />
@@ -425,22 +421,22 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
 
                   {/* 📁 Upload Resume UI */}
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Resume / CV *</label>
+                    <label className="block text-xs font-bold uppercase text-[#555555] mb-2">Resume / CV *</label>
                     <div 
                       onClick={() => fileInputRef.current?.click()} 
-                      className={`border-2 border-dashed rounded-2xl p-8 text-center transition-colors cursor-pointer group ${resumeFile ? 'border-indigo-500 bg-indigo-50/30 dark:bg-indigo-900/10' : 'border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}
+                      className={`border-2 border-dashed rounded p-8 text-center cursor-pointer group${resumeFile ? 'border-[#999999] bg-[#eef4fb]' : 'border-[#dddddd] hover:bg-[#eef4fb]'}`}
                     >
                       {resumeFile ? (
-                        <div className="flex flex-col items-center animate-in zoom-in duration-300">
-                          <FileText className="text-indigo-500 mb-2" size={40} />
-                          <p className="font-bold text-slate-700 dark:text-slate-200">{resumeFile.name}</p>
-                          <p className="text-xs text-slate-500 font-medium mt-1">{(resumeFile.size / 1024 / 1024).toFixed(2)} MB • Click to change</p>
+                        <div className="flex flex-col items-center animate-in zoom-in">
+                          <FileText className="text-[#0000cc] mb-2" size={40} />
+                          <p className="font-bold text-[#333333]">{resumeFile.name}</p>
+                          <p className="text-xs text-[#555555] font-medium mt-1">{(resumeFile.size / 1024 / 1024).toFixed(2)} MB • Click to change</p>
                         </div>
                       ) : (
                         <div className="flex flex-col items-center">
-                          <UploadCloud size={40} className="text-slate-400 group-hover:text-indigo-500 transition-colors mb-3 group-hover:-translate-y-1 duration-300" />
-                          <p className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">Click to upload or drag and drop</p>
-                          <p className="text-xs text-slate-500 font-medium">PDF, DOCX up to 5MB</p>
+                          <UploadCloud size={40} className="text-[#777777] group-hover:text-indigo-500 mb-3 group-hover:-translate-y-1" />
+                          <p className="text-sm font-bold text-[#333333] mb-1">Click to upload or drag and drop</p>
+                          <p className="text-xs text-[#555555] font-medium">PDF, DOCX up to 5MB</p>
                         </div>
                       )}
                       <input type="file" ref={fileInputRef} className="hidden" accept=".pdf,.doc,.docx" onChange={(e) => setResumeFile(e.target.files?.[0] || null)} />
@@ -448,23 +444,23 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                   </div>
 
                   {/* Row 4: Portfolio & Dynamic Smart Legal Auth */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start mt-8 pt-8 border-t border-slate-100 dark:border-slate-800 relative z-20">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start mt-8 pt-8 border-t border-[#dddddd] relative z-20">
                     
                     <div>
                       {/* 🟢 Portfolio Link (Dynamic) */}
                     {formConfig.portfolio !== 'off' && (
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2 flex items-center justify-between leading-none">
+                        <label className="block text-xs font-bold uppercase text-[#555555] mb-2 flex items-center justify-between leading-none">
                           <span>Portfolio / Website {formConfig.portfolio === 'required' && <span className="text-red-500">*</span>}</span>
-                          {formConfig.portfolio === 'optional' && <span className="text-[10px] font-bold bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">Optional</span>}
+                          {formConfig.portfolio === 'optional' && <span className="text-[10px] font-bold bg-[#eef4fb] px-2 py-0.5 rounded text-[#555555]">Optional</span>}
                         </label>
                         <div className="relative">
-                          <LinkIcon className="absolute left-4 top-4 text-slate-400" size={18}/>
+                          <LinkIcon className="absolute left-4 top-4 text-[#777777]" size={18}/>
                           <input 
                             type="url" 
                             required={formConfig.portfolio === 'required'}
                             placeholder="https://github.com/yourprofile" 
-                            className="w-full pl-12 p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium shadow-inner"
+                            className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full font-medium"
                             value={formData.portfolioUrl}
                             onChange={(e) => setFormData({...formData, portfolioUrl: e.target.value})}
                           />
@@ -475,12 +471,12 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
 
                     {showLegalAuth && (
                       <div className="space-y-6"> 
-                        <div className="animate-in fade-in slide-in-from-right-4 duration-500">
-                          <label className="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-2 leading-relaxed">
+                        <div className="animate-in fade-in slide-in-from-right-4">
+                          <label className="block text-[11px] font-bold uppercase text-[#555555] mb-2 leading-relaxed">
                             {legalAuthQuestion}
                           </label>
                           <select 
-                            className={`w-full p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/10 border border-indigo-200 dark:border-indigo-800 outline-none focus:border-indigo-500 transition-all font-bold cursor-pointer appearance-none ${formData.legalAuth === '' ? 'text-indigo-400 dark:text-indigo-500/50' : 'text-slate-900 dark:text-white'}`}
+                            className={`w-full p-3.5 rounded bg-[#eef4fb] border border-[#999999] outline-none focus:border-[#0000cc] font-bold cursor-pointer appearance-none${formData.legalAuth === '' ? 'text-[#0000cc]' : 'text-black'}`}
                             value={formData.legalAuth}
                             onChange={(e) => setFormData({...formData, legalAuth: e.target.value, authorizedCountry: ''})} 
                             required
@@ -492,15 +488,14 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                         </div>
 
                         {countryOptions.length > 1 && formData.legalAuth === 'Yes' && (
-                          <div className="animate-in fade-in zoom-in duration-500 bg-white dark:bg-[#111625] p-5 rounded-2xl border-2 border-indigo-100 dark:border-indigo-900/30 shadow-lg relative z-10">
-                            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-20 h-20 bg-indigo-500/10 rounded-full blur-[40px] pointer-events-none"></div>
-                            <label className="block text-sm font-bold text-slate-800 dark:text-white mb-3">
+                          <div className="animate-in fade-in zoom-in bg-white p-5 rounded border-2 border-[#999999] relative z-10">
+                            <label className="block text-sm font-bold text-black mb-3">
                               In which country are you authorized? *
                             </label>
                             <div className="relative">
-                              <MapPin className="absolute left-4 top-4 text-indigo-500" size={18} />
+                              <MapPin className="absolute left-4 top-4 text-[#0000cc]" size={18} />
                               <select 
-                                className={`w-full pl-12 p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/10 border border-indigo-200 dark:border-indigo-800 outline-none focus:border-indigo-500 transition-all font-bold cursor-pointer appearance-none ${formData.authorizedCountry === '' ? 'text-indigo-400 dark:text-indigo-500/50' : 'text-slate-900 dark:text-white'}`}
+                                className={`w-full pl-12 p-3.5 rounded bg-[#eef4fb] border border-[#999999] outline-none focus:border-[#0000cc] font-bold cursor-pointer appearance-none${formData.authorizedCountry === '' ? 'text-[#0000cc]' : 'text-black'}`}
                                 value={formData.authorizedCountry}
                                 onChange={(e) => setFormData({...formData, authorizedCountry: e.target.value})}
                                 required
@@ -511,7 +506,7 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                                 ))}
                               </select>
                             </div>
-                            <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-2 font-medium">Please select your primary work authorization country.</p>
+                            <p className="text-[10px] text-[#555555] mt-2 font-medium">Please select your primary work authorization country.</p>
                           </div>
                         )}
                       </div>
@@ -520,9 +515,9 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
 
                   {/* Employer Screening Questions */}
                   {job.screening_questions && job.screening_questions.length > 0 && (
-                    <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
-                      <label className="block text-sm font-black uppercase text-slate-900 dark:text-white mb-6 flex items-center gap-2">
-                        <div className="p-1.5 bg-fuchsia-100 dark:bg-fuchsia-900/30 rounded-lg text-fuchsia-600 dark:text-fuchsia-400">
+                    <div className="pt-6 border-t border-[#dddddd]">
+                      <label className="block text-sm font-bold uppercase text-black mb-6 flex items-center gap-2">
+                        <div className="p-1.5 bg-[#eef4fb] rounded-lg text-[#333333]">
                           <HelpCircle size={16} />
                         </div>
                         Employer Questions
@@ -530,14 +525,14 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                       
                       <div className="space-y-6">
                         {job.screening_questions.map((question: string, index: number) => (
-                          <div key={index} className="animate-in fade-in duration-500 bg-slate-50/50 dark:bg-[#111625]/50 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/50">
-                            <label className="block text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-3 leading-relaxed">
+                          <div key={index} className="animate-in fade-in bg-slate-50/50 p-5 rounded border border-[#dddddd]">
+                            <label className="block text-[13px] font-bold text-[#333333] mb-3 leading-relaxed">
                               {question} <span className="text-red-500">*</span>
                             </label>
                             <textarea
                               required
                               placeholder="Type your answer here..."
-                              className="w-full p-3.5 rounded-xl bg-white dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-fuchsia-500 transition-all text-slate-900 dark:text-white font-medium min-h-[100px] resize-y custom-scrollbar shadow-sm"
+                              className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black text-black font-medium min-h-[100px] resize-y custom-scrollbar"
                               value={screeningAnswers[question] || ''}
                               onChange={(e) => setScreeningAnswers({...screeningAnswers, [question]: e.target.value})}
                             ></textarea>
@@ -552,15 +547,15 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                     {/* 🟢 Cover Letter (Dynamic) */}
                   {formConfig.coverLetter !== 'off' && (
                     <div>
-                      <label className="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-2 flex items-center justify-between">
+                      <label className="block text-xs font-bold uppercase text-[#555555] mb-2 flex items-center justify-between">
                         <span>Cover Letter {formConfig.coverLetter === 'required' && <span className="text-red-500">*</span>}</span>
-                        {formConfig.coverLetter === 'optional' && <span className="text-[10px] font-bold bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-500">Optional</span>}
+                        {formConfig.coverLetter === 'optional' && <span className="text-[10px] font-bold bg-[#eef4fb] px-2 py-0.5 rounded text-[#555555]">Optional</span>}
                       </label>
                       <div className="relative">
                         <textarea 
                           required={formConfig.coverLetter === 'required'}
                           placeholder="Tell the employer why you're a great fit..." 
-                          className="w-full p-4 rounded-xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500 transition-all text-slate-900 dark:text-white font-medium min-h-[140px] resize-none custom-scrollbar"
+                          className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black text-black font-medium min-h-[140px] resize-none custom-scrollbar"
                           value={formData.coverLetter}
                           onChange={(e) => setFormData({...formData, coverLetter: e.target.value})}
                         ></textarea>
@@ -570,7 +565,7 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                   </div>
 
                   {/* Terms Checkbox */}
-                  <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
+                  <div className="pt-6 border-t border-[#dddddd]">
                     <label className="flex items-start gap-3 cursor-pointer group">
                       <div className="relative flex items-center justify-center mt-0.5">
                         <input 
@@ -578,12 +573,12 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                           required
                           checked={termsAccepted}
                           onChange={(e) => setTermsAccepted(e.target.checked)}
-                          className="peer appearance-none w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded-md checked:bg-indigo-600 checked:border-indigo-600 transition-all cursor-pointer"
+                          className="peer appearance-none w-5 h-5 border-2 border-[#dddddd] rounded-md checked:bg-[#5cb85c] checked:border-[#5cb85c] cursor-pointer"
                         />
-                        <CheckCircle size={14} className="text-white absolute opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity" strokeWidth={3} />
+                        <CheckCircle size={14} className="text-black absolute opacity-0 peer-checked:opacity-100 pointer-events-none" strokeWidth={3} />
                       </div>
-                      <span className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                        I acknowledge that my application data will be processed in accordance with HireSkys's <Link href="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link> and <Link href="/terms" className="text-indigo-600 dark:text-indigo-400 hover:underline">Terms of Service</Link>.
+                      <span className="text-sm text-[#555555] leading-relaxed font-medium">
+                        I acknowledge that my application data will be processed in accordance with HireSkys's <Link href="/privacy" className="text-[#0000cc] hover:underline">Privacy Policy</Link> and <Link href="/terms" className="text-[#0000cc] hover:underline">Terms of Service</Link>.
                       </span>
                     </label>
                   </div>
@@ -592,24 +587,24 @@ export default function ApplyForm({ job, onBack }: ApplyFormProps) {
                     <button 
                       type="submit" 
                       disabled={submitting || !termsAccepted}
-                      className="px-10 py-4 bg-indigo-600 text-white text-lg font-bold rounded-2xl hover:bg-indigo-700 transition-all shadow-xl hover:-translate-y-1 flex items-center justify-center gap-3 disabled:opacity-50 disabled:hover:translate-y-0 disabled:cursor-not-allowed w-full md:w-auto"
+                      className="hs-btn-green flex items-center justify-center gap-3 disabled:opacity-50 disabled:hover:translate-y-0 disabled:cursor-not-allowed w-full"
                     >
                       {submitting ? <Loader2 className="animate-spin" /> : 'Submit Application'}
                     </button>
                   </div>
 
                 </form>
-                <div className="mt-8 pt-6 pb-2 flex justify-center border-t border-slate-100 dark:border-slate-800/50">
+                <div className="mt-8 pt-6 pb-2 flex justify-center border-t border-[#dddddd]">
                   <a 
                     href={`https://www.hireskys.com?utm_source=embed_widget_apply&utm_medium=powered_by_badge`}
                     target="_blank" 
                     rel="noopener" 
-                    className="group inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-all px-4 py-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800/50 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 hover:shadow-sm"
+                    className="group inline-flex items-center gap-2 text-xs font-bold text-[#777777] hover:text-slate-600 px-4 py-2 rounded-full hover:bg-[#eef4fb] border border-transparent hover:border-slate-200"
                   >
                     <span>Powered by</span>
                     <div className="flex items-center gap-1.5">
-                      <img src="/logo.webp" alt="HireSkys" className="w-5 h-5 object-contain group-hover:scale-110 transition-transform" />
-                      <span className="text-slate-900 dark:text-white font-black tracking-tight text-sm">HireSkys</span>
+                      <img src="/logo.webp" alt="HireSkys" className="w-5 h-5 object-contain" />
+                      <span className="text-black font-bold tracking-tight text-sm">HireSkys</span>
                     </div>
                   </a>
                 </div>

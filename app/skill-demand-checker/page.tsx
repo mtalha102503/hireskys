@@ -68,22 +68,22 @@ const faqSchema = {
 
 export default function SkillDemandCheckerPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-white font-sans text-black">
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <main className="container mx-auto px-4 py-12 md:py-20 max-w-7xl">
+      <main className="py-12 md:py-20 hs-wrap">
         <div className="text-center mb-10 space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 font-bold text-sm border border-green-200 dark:border-green-800">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eef4fb] text-[#008000] font-bold text-sm border border-green-200">
             Live data · Refreshes hourly
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+          <h1 className="hs-h1">
             Skill Demand{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <span className="">
               Checker
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-[#555555] max-w-2xl mx-auto">
             Type any skill and see how many live remote listings on HireSkys ask for it — plus the
             categories hiring for it and the latest jobs you can apply to.
           </p>
@@ -92,48 +92,48 @@ export default function SkillDemandCheckerPage() {
         <SkillDemandChecker />
 
         <div className="grid md:grid-cols-3 gap-6 mt-16">
-          <div className="bg-white dark:bg-[#111625] rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
-            <p className="font-black text-indigo-600 text-xl mb-2">1 · Type a skill</p>
-            <p className="text-slate-600 dark:text-slate-400">
+          <div className="bg-white rounded border border-[#dddddd] p-6">
+            <p className="font-bold text-[#0000cc] text-xl mb-2">1 · Type a skill</p>
+            <p className="text-[#555555]">
               Use the exact skill name if you can — “Python”, “SQL”, “SEO”. Popular skills are one
               tap away as chips above the results.
             </p>
           </div>
-          <div className="bg-white dark:bg-[#111625] rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
-            <p className="font-black text-indigo-600 text-xl mb-2">2 · Read the demand</p>
-            <p className="text-slate-600 dark:text-slate-400">
+          <div className="bg-white rounded border border-[#dddddd] p-6">
+            <p className="font-bold text-[#0000cc] text-xl mb-2">2 · Read the demand</p>
+            <p className="text-[#555555]">
               See the live count, its share of all active listings, the top hiring categories and
               whether the work is mostly full-time, contract or freelance.
             </p>
           </div>
-          <div className="bg-white dark:bg-[#111625] rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
-            <p className="font-black text-indigo-600 text-xl mb-2">3 · Open real jobs</p>
-            <p className="text-slate-600 dark:text-slate-400">
+          <div className="bg-white rounded border border-[#dddddd] p-6">
+            <p className="font-bold text-[#0000cc] text-xl mb-2">3 · Open real jobs</p>
+            <p className="text-[#555555]">
               The latest matching listings link straight to their job pages, so you can check the
               actual requirements before you decide what to learn next.
             </p>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#111625] rounded-3xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 mt-6">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">How the numbers are counted</h2>
-          <ul className="space-y-2 text-slate-600 dark:text-slate-400 list-disc pl-5">
+        <div className="bg-white rounded border border-[#dddddd] p-6 md:p-8 mt-6">
+          <h2 className="text-xl font-bold text-black mb-4">How the numbers are counted</h2>
+          <ul className="space-y-2 text-[#555555] list-disc pl-5">
             <li>
-              <strong className="text-slate-900 dark:text-white">Source:</strong> HireSkys job
+              <strong className="text-black">Source:</strong> HireSkys job
               listings marked active, counted by their skill tags.
             </li>
             <li>
-              <strong className="text-slate-900 dark:text-white">Exact match:</strong> only listings
+              <strong className="text-black">Exact match:</strong> only listings
               whose tags include that exact skill are counted — close spellings are suggested, not
               silently counted.
             </li>
             <li>
-              <strong className="text-slate-900 dark:text-white">Freshness:</strong> results are
+              <strong className="text-black">Freshness:</strong> results are
               cached for one hour so the checker stays fast without loading the database on every
               search.
             </li>
             <li>
-              <strong className="text-slate-900 dark:text-white">Demand bands:</strong> the tool’s
+              <strong className="text-black">Demand bands:</strong> the tool’s
               own scale — 1,000+ Very High, 300+ High, 50+ Moderate, under 50 Niche. Bands describe
               where a skill sits, they are not a hiring promise.
             </li>
@@ -141,42 +141,42 @@ export default function SkillDemandCheckerPage() {
         </div>
 
         <div className="mt-16">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+          <h2 className="text-xl font-bold text-black mb-6 text-center">
             Frequently asked questions
           </h2>
           <div className="space-y-4 max-w-3xl mx-auto">
             {FAQS.map((f) => (
               <div
                 key={f.q}
-                className="bg-white dark:bg-[#111625] rounded-2xl border border-slate-200 dark:border-slate-800 p-6"
+                className="bg-white rounded border border-[#dddddd] p-6"
               >
-                <h3 className="font-bold text-lg text-slate-900 dark:text-white">{f.q}</h3>
-                <p className="text-slate-600 dark:text-slate-400 mt-2">{f.a}</p>
+                <h3 className="font-bold text-black">{f.q}</h3>
+                <p className="text-[#555555] mt-2">{f.a}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className="text-center max-w-2xl mx-auto mt-16">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-6">
+          <h2 className="text-xl font-bold text-black mb-6">
             Keep exploring HireSkys
           </h2>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="/salary-guide"
-              className="px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 hover:bg-indigo-700 transition"
+              className="hs-btn-green"
             >
               Remote Salary Guide
             </Link>
             <Link
               href="/blog"
-              className="px-6 py-3 bg-white dark:bg-slate-800 font-bold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition"
+              className="px-6 py-3 bg-white font-bold rounded border border-[#dddddd] hover:bg-[#eef4fb]"
             >
               Career Blog
             </Link>
             <Link
               href="/career-advice"
-              className="px-6 py-3 bg-white dark:bg-slate-800 font-bold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition"
+              className="px-6 py-3 bg-white font-bold rounded border border-[#dddddd] hover:bg-[#eef4fb]"
             >
               Career Advice
             </Link>

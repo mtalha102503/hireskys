@@ -165,46 +165,46 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
   }
 
   const statCards = [
-    { label: 'Active Jobs', value: stats.activeJobs, icon: <Briefcase size={20} />, color: 'text-indigo-600', bg: 'bg-indigo-50 dark:bg-indigo-500/10' },
-    { label: 'Total Applicants', value: stats.totalApplicants, icon: <Users size={20} />, color: 'text-blue-600', bg: 'bg-blue-50 dark:bg-blue-500/10' },
-    { label: 'Shortlisted', value: stats.shortlisted, icon: <TrendingUp size={20} />, color: 'text-emerald-600', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
-    { label: 'Pending Review', value: stats.pending, icon: <Clock size={20} />, color: 'text-orange-600', bg: 'bg-orange-50 dark:bg-orange-500/10' },
+    { label: 'Active Jobs', value: stats.activeJobs, icon: <Briefcase size={20} />, color: 'text-indigo-600', bg: 'bg-[#eef4fb]' },
+    { label: 'Total Applicants', value: stats.totalApplicants, icon: <Users size={20} />, color: 'text-blue-600', bg: 'bg-[#eef4fb]' },
+    { label: 'Shortlisted', value: stats.shortlisted, icon: <TrendingUp size={20} />, color: 'text-emerald-600', bg: 'bg-[#eef4fb]' },
+    { label: 'Pending Review', value: stats.pending, icon: <Clock size={20} />, color: 'text-orange-600', bg: 'bg-[#eef4fb]' },
   ];
 
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-[80vh] gap-4">
-        <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
-        <p className="text-slate-500 font-bold animate-pulse">Synchronizing Dashboard...</p>
+        <Loader2 className="w-10 h-10 text-[#0000cc] animate-spin" />
+        <p className="text-[#555555] font-bold animate-pulse">Synchronizing Dashboard...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-700">
+    <div className="hs-wrap space-y-8 animate-in fade-in">
       
       {/* 🚀 TOP ACTION BAR */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white dark:bg-[#111625] p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-6 rounded border border-[#dddddd]">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 className="hs-h1">
             Employer Dashboard
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1 font-medium">
-            Welcome back! Managing <span className="text-indigo-600 dark:text-indigo-400 font-bold">{company?.name || 'your company'}</span>
+          <p className="text-[#555555] mt-1 font-medium">
+            Welcome back! Managing <span className="text-[#0000cc] font-bold">{company?.name || 'your company'}</span>
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex flex-col items-end px-4 py-2 border-r border-slate-200 dark:border-slate-700 mr-2">
-            <div className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 font-black text-sm uppercase">
+          <div className="flex flex-col items-end px-4 py-2 border-r border-[#dddddd] mr-2">
+            <div className="flex items-center gap-1.5 text-[#0000cc] font-bold text-sm uppercase">
               <Zap size={14} fill="currentColor" /> {company?.job_credits || 0} Credits
             </div>
-            <Link href="/employer/billing" className="text-[10px] font-bold text-slate-400 hover:text-indigo-500 underline uppercase tracking-tighter">Top up</Link>
+            <Link href="/employer/billing" className="text-[10px] font-bold text-[#777777] hover:text-[#0000cc] underline uppercase tracking-tighter">Top up</Link>
           </div>
 
           <Link 
             href="/employer/jobs/create" 
-            className="flex items-center gap-2 px-6 py-3.5 bg-indigo-600 text-white rounded-2xl font-black shadow-xl shadow-indigo-500/20 hover:bg-indigo-700 hover:-translate-y-0.5 transition-all active:scale-95"
+            className="hs-btn-green flex items-center gap-2"
           >
             <Plus size={20} /> Post a Job
           </Link>
@@ -213,20 +213,20 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
 
       {/* 🔔 VIP JADOO SMART ALERT: Dismissible & Dynamic */}
       {stats.pending > 0 && !dismissAlert && (
-        <div className="bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/10 border border-orange-200 dark:border-orange-800/50 p-4 md:p-5 rounded-[1.5rem] flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in slide-in-from-top-4 duration-500 relative overflow-hidden group shadow-sm">
+        <div className="border border-orange-200 p-4 md:p-5 rounded flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in slide-in-from-top-4 relative overflow-hidden group">
           
           {/* Side Indicator Line */}
-          <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-orange-400 to-amber-500"></div>
+          <div className="absolute top-0 left-0 w-1.5 h-full"></div>
 
           <div className="flex items-center gap-4 pl-2">
-            <div className="p-3 bg-white dark:bg-orange-950/50 rounded-2xl shadow-sm animate-bounce-slow border border-orange-100 dark:border-orange-800/50">
-              <Zap size={22} className="text-orange-500" fill="currentColor" />
+            <div className="p-3 bg-white rounded border border-orange-100">
+              <Zap size={22} className="text-[#333333]" fill="currentColor" />
             </div>
             <div>
-              <p className="text-base font-black text-slate-900 dark:text-white tracking-tight">
+              <p className="text-base font-bold text-black tracking-tight">
                 {stats.pending === 1 ? '1 candidate is' : `${stats.pending} candidates are`} waiting for your review! 🔥
               </p>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs font-medium text-[#555555] mt-0.5">
                 Top talent usually gets hired within 48 hours. Don't miss out.
               </p>
             </div>
@@ -235,13 +235,13 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
           <div className="flex items-center gap-2 pl-2 sm:pl-0 w-full sm:w-auto">
             <Link 
               href="/employer/candidates?status=New" 
-              className="flex-1 sm:flex-none text-center text-xs font-black bg-orange-500 text-white px-6 py-3 rounded-xl shadow-md shadow-orange-500/20 hover:bg-orange-600 hover:-translate-y-0.5 transition-all uppercase tracking-wider"
+              className="hs-btn-orange flex-1 text-center"
             >
               Review Now
             </Link>
             <button 
               onClick={() => setDismissAlert(true)}
-              className="p-2.5 text-slate-400 hover:bg-orange-100 dark:hover:bg-orange-900/50 hover:text-orange-500 rounded-xl transition-colors"
+              className="p-2.5 text-[#777777] hover:bg-orange-100 hover:text-orange-500 rounded"
               title="Dismiss for now"
             >
               <X size={20} />
@@ -253,74 +253,73 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
       {/* 📊 STATS GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {statCards.map((stat, index) => (
-          <div key={index} className="bg-white dark:bg-[#111625] p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm group hover:border-indigo-500/50 transition-all">
-            <div className={`w-12 h-12 rounded-2xl ${stat.bg} ${stat.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+          <div key={index} className="bg-white p-6 rounded border border-[#dddddd] group">
+            <div className={`w-12 h-12 rounded${stat.bg} ${stat.color}flex items-center justify-center mb-4`}>
               {stat.icon}
             </div>
-            <div className="text-3xl font-black text-slate-900 dark:text-white tracking-tighter">{stat.value}</div>
-            <div className="text-xs font-black text-slate-400 uppercase tracking-widest mt-1">{stat.label}</div>
+            <div className="text-3xl font-bold text-black tracking-tighter">{stat.value}</div>
+            <div className="text-xs font-bold text-[#777777] uppercase tracking-widest mt-1">{stat.label}</div>
           </div>
         ))}
       </div>
 
       {/* 🚀 VIP JADOO: EMBED INTEGRATION BLOCK */}
       {company?.slug && (
-        <div className="relative bg-gradient-to-br from-indigo-900 to-slate-900 rounded-3xl border border-indigo-800/50 shadow-2xl overflow-hidden text-white mt-8 min-h-[360px] flex flex-col justify-center">
+        <div className="relative rounded border border-[#999999] overflow-hidden text-black mt-8 min-h-[360px] flex flex-col justify-center">
           
           {/* 🔒 THE VIP LOCK OVERLAY */}
           {!hasPremiumFeatures && (
-            <div className="absolute inset-0 z-50 bg-[#0B0F19]/70 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center border border-white/5">
+            <div className="absolute inset-0 z-50 bg-[#0B0F19]/70 flex flex-col items-center justify-center p-4 text-center border border-white/5">
                <div className="relative mb-5 group">
                   {/* Glowing effect behind lock */}
-                  <div className="absolute inset-0 bg-indigo-500 blur-xl opacity-40 rounded-full group-hover:opacity-60 transition-opacity duration-500"></div>
                   
                   {/* Lock Circle */}
-                  <div className="relative w-16 h-16 bg-gradient-to-b from-slate-800 to-[#0B0F19] border border-slate-700/50 rounded-full flex items-center justify-center shadow-2xl">
-                     <Lock className="text-indigo-400 drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]" size={24} />
+                  <div className="relative w-16 h-16 border border-slate-700/50 rounded-full flex items-center justify-center">
+                     <Lock className="text-[#0000cc]" size={24} />
                   </div>
                </div>
                
-               <h3 className="text-2xl md:text-3xl font-black text-white mb-2 tracking-tight drop-shadow-md">
+               <h3 className="font-bold text-black mb-2">
                  Unlock Embed Features
                </h3>
                
-               <p className="text-slate-300 mb-6 max-w-md text-xs md:text-sm leading-relaxed font-medium px-4">
-                 Take your hiring to the next level. Upgrade to the <strong className="text-indigo-300">Scale Plan</strong> to seamlessly embed jobs on your site and track live analytics.
+               <p className="text-[#777777] mb-6 max-w-md text-xs md:text-sm leading-relaxed font-medium px-4">
+                 Take your hiring to the next level. Upgrade to the <strong className="text-[#0000cc]">Scale Plan</strong> to seamlessly embed jobs on your site and track live analytics.
                </p>
                
                <Link 
                  href="/employer/billing" 
-                 className="px-6 py-3 bg-white text-indigo-900 hover:bg-indigo-50 rounded-xl font-black transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] hover:scale-105 flex items-center gap-2 text-sm"
+                 className="px-6 py-3 bg-white text-indigo-900 hover:bg-[#eef4fb] rounded font-bold flex items-center gap-2 text-sm"
                >
-                 <Sparkles size={16} className="text-indigo-600" />
+                 <Sparkles size={16} className="text-[#0000cc]" />
                  Upgrade to Scale
                </Link>
             </div>
           )}
 
-          <div className={`p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 w-full ${!hasPremiumFeatures ? 'opacity-20 blur-md pointer-events-none' : ''}`}>
+          <div className={`p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 w-full${!hasPremiumFeatures ? 'opacity-20 pointer-events-none' : ''}`}>
             
             <div className="flex-1 space-y-3 w-full">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-black uppercase tracking-widest border border-indigo-500/30">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef4fb] text-[#0000cc] text-[10px] font-bold uppercase tracking-widest border border-[#999999]">
                 <Sparkles size={12} className="animate-pulse" /> Premium Integration
               </div>
-              <h2 className="text-2xl md:text-3xl font-black tracking-tight">Embed Jobs on Your Website</h2>
-              <p className="text-indigo-200 text-sm font-medium leading-relaxed max-w-lg">
+              <h2 className="text-xl font-bold text-black">Embed Jobs on Your Website</h2>
+              <p className="text-[#0000cc] text-sm font-medium leading-relaxed max-w-lg">
                 Copy and paste this snippet anywhere on your website. It automatically syncs with your HireSkys jobs and matches your site's design seamlessly! No coding required.
               </p>
             </div>
 
-            <div className="w-full lg:w-auto flex-1 bg-[#0B0F19] rounded-2xl border border-slate-700/50 p-1 relative group shadow-inner max-w-full overflow-hidden">
+            <div className="w-full lg:w-auto flex-1 bg-white rounded border border-slate-700/50 p-1 relative group max-w-full overflow-hidden">
               <div className="absolute top-3 right-3">
                 <button
                   onClick={handleCopyCode}
-                  className="flex items-center gap-1.5 bg-slate-800 hover:bg-indigo-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-all active:scale-95 shadow-md"
+                  className="flex items-center gap-1.5 bg-white hover:bg-[#4cae4c] text-black text-xs font-bold px-4 py-2 rounded-lg active:scale-95"
                 >
                   {copied ? <CheckCircle size={14} className="text-emerald-400" /> : <Copy size={14} />}
                   {copied ? 'Copied!' : 'Copy Snippet'}
                 </button>
               </div>
-              <pre className="p-5 pt-12 md:pt-5 pb-5 text-[11px] md:text-xs text-indigo-300 font-mono overflow-x-auto custom-scrollbar">
+              <pre className="p-5 pt-12 md:pt-5 pb-5 text-[11px] md:text-xs text-[#0000cc] font-mono overflow-x-auto custom-scrollbar">
                 <code>
                   &lt;div id="hireskys-jobs-widget" data-company="{company.slug}"&gt;&lt;/div&gt;{'\n'}
                   &lt;script src="https://www.hireskys.com/widget.js" async&gt;&lt;/script&gt;
@@ -334,54 +333,54 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
 
       {/* 📊 VIP JADOO: WIDGET ANALYTICS HOOK */}
       {company?.embed_views > 0 && hasPremiumFeatures && (
-        <div className="bg-white dark:bg-[#111625] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 md:p-8 animate-in slide-in-from-bottom-6 duration-700">
+        <div className="bg-white rounded border border-[#dddddd] p-6 md:p-8 animate-in slide-in-from-bottom-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
-              <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <TrendingUp className="text-indigo-500" /> Embedded Page Analytics
+              <h3 className="font-bold text-black">
+                <TrendingUp className="text-[#0000cc]" /> Embedded Page Analytics
               </h3>
-              <p className="text-sm text-slate-500 font-medium mt-1">Real-time performance of your website's career widget.</p>
+              <p className="text-sm text-[#555555] font-medium mt-1">Real-time performance of your website's career widget.</p>
             </div>
-            <div className="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 rounded-full text-xs font-bold flex items-center gap-1.5 w-fit">
+            <div className="px-3 py-1.5 bg-[#eef4fb] text-[#008000] border border-emerald-200 rounded-full text-xs font-bold flex items-center gap-1.5 w-fit">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-100 dark:border-slate-800/60 hover:border-indigo-200 transition-colors">
-              <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Widget Views</p>
-              <p className="text-4xl font-black text-slate-900 dark:text-white">{company?.embed_views || 0}</p>
-              <p className="text-xs text-slate-500 font-medium mt-2">Times loaded on your site</p>
+            <div className="p-6 rounded bg-white border border-[#dddddd]">
+              <p className="text-xs font-bold text-[#777777] uppercase tracking-widest mb-2">Widget Views</p>
+              <p className="text-2xl font-bold text-black">{company?.embed_views || 0}</p>
+              <p className="text-xs text-[#555555] font-medium mt-2">Times loaded on your site</p>
             </div>
             
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-100 dark:border-slate-800/60 hover:border-indigo-200 transition-colors">
-              <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Applications</p>
-              <p className="text-4xl font-black text-indigo-600 dark:text-indigo-400">{stats.totalApplicants}</p>
-              <p className="text-xs text-slate-500 font-medium mt-2">Received via HireSkys</p>
+            <div className="p-6 rounded bg-white border border-[#dddddd]">
+              <p className="text-xs font-bold text-[#777777] uppercase tracking-widest mb-2">Applications</p>
+              <p className="text-2xl font-bold text-[#0000cc]">{stats.totalApplicants}</p>
+              <p className="text-xs text-[#555555] font-medium mt-2">Received via HireSkys</p>
             </div>
             
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0B0F19] border border-slate-100 dark:border-slate-800/60 relative overflow-hidden group">
-              <div className="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-20 transition-opacity duration-500">
-                <Sparkles size={100} className="text-emerald-500" />
+            <div className="p-6 rounded bg-white border border-[#dddddd] relative overflow-hidden group">
+              <div className="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-20">
+                <Sparkles size={100} className="text-[#008000]" />
               </div>
-              <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Conversion Rate</p>
-              <p className="text-4xl font-black text-emerald-500">
+              <p className="text-xs font-bold text-[#777777] uppercase tracking-widest mb-2">Conversion Rate</p>
+              <p className="text-2xl font-bold text-[#008000]">
                 {company?.embed_views > 0 ? ((stats.totalApplicants / company.embed_views) * 100).toFixed(1) : '0.0'}%
               </p>
-              <p className="text-xs text-slate-500 font-medium mt-2">View-to-Apply ratio</p>
+              <p className="text-xs text-[#555555] font-medium mt-2">View-to-Apply ratio</p>
             </div>
           </div>
         </div>
       )}
 
       {/* 📑 RECENT APPLICANTS TABLE */}
-      <div className="bg-white dark:bg-[#111625] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <div className="bg-white rounded border border-[#dddddd] overflow-hidden">
+        <div className="p-6 border-b border-[#dddddd] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="text-indigo-500" size={20} />
-            <h2 className="text-xl font-black text-slate-900 dark:text-white">Recent Candidates</h2>
+            <Users className="text-[#0000cc]" size={20} />
+            <h2 className="text-xl font-bold text-black">Recent Candidates</h2>
           </div>
-          <Link href="/employer/candidates" className="text-xs font-black text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 px-4 py-2 rounded-xl transition-all uppercase tracking-widest">
+          <Link href="/employer/candidates" className="text-xs font-bold text-[#0000cc] hover:bg-[#eef4fb] px-4 py-2 rounded uppercase tracking-widest">
             See All Candidates
           </Link>
         </div>
@@ -389,29 +388,29 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/50 dark:bg-slate-800/30">
-                <th className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Candidate</th>
-                <th className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">AI Match Score</th>
-                <th className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Job Role</th>
-                <th className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Status</th>
-                <th className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Action</th>
+              <tr className="bg-slate-50/50">
+                <th className="px-6 py-4 text-[10px] font-bold text-[#777777] uppercase tracking-widest">Candidate</th>
+                <th className="px-6 py-4 text-[10px] font-bold text-[#777777] uppercase tracking-widest text-center">AI Match Score</th>
+                <th className="px-6 py-4 text-[10px] font-bold text-[#777777] uppercase tracking-widest">Job Role</th>
+                <th className="px-6 py-4 text-[10px] font-bold text-[#777777] uppercase tracking-widest">Status</th>
+                <th className="px-6 py-4 text-[10px] font-bold text-[#777777] uppercase tracking-widest text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50">
+            <tbody className="divide-y divide-[#dddddd]">
               {recentApplicants.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="p-12 text-center text-slate-500 font-bold">No applications found yet. Keep growing! 🚀</td>
+                  <td colSpan={5} className="p-12 text-center text-[#555555] font-bold">No applications found yet. Keep growing! 🚀</td>
                 </tr>
               ) : (
                 recentApplicants.map((app) => (
-                  <tr key={app.id} className="hover:bg-slate-50/80 dark:hover:bg-indigo-900/5 transition-colors group">
+                  <tr key={app.id} className="hover:bg-slate-50/80 group">
                     <td className="px-6 py-5">
                       <div className="flex flex-col">
                         {/* 🟢 FIX: Pehle direct application se naam uthao, phir profile se */}
-                        <span className="font-bold text-slate-900 dark:text-white">
+                        <span className="font-bold text-black">
                           {app.full_name || app.profiles?.full_name || 'Anonymous Candidate'}
                         </span>
-                        <div className="flex items-center gap-1 text-xs text-slate-400 font-medium mt-0.5">
+                        <div className="flex items-center gap-1 text-xs text-[#777777] font-medium mt-0.5">
                           {/* 🟢 FIX: Country bhi direct application se uthao */}
                           <Globe size={12} /> {app.country || app.profiles?.country || 'Remote'}
                         </div>
@@ -422,19 +421,19 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
                     <td className="px-6 py-5">
                       <div className="flex items-center justify-center">
                         {hasPremiumFeatures ? (
-                          <div className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 border ${
+                          <div className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 border${
                             (app.ai_match_score || 0) > 80 
-                            ? 'bg-fuchsia-50 text-fuchsia-600 border-fuchsia-200 dark:bg-fuchsia-500/10 dark:border-fuchsia-500/20' 
-                            : 'bg-indigo-50 text-indigo-600 border-indigo-200 dark:bg-indigo-500/10 dark:border-indigo-500/20'
+                            ? 'bg-[#eef4fb] text-[#333333] border-fuchsia-200' 
+                            : 'bg-[#eef4fb] text-[#0000cc] border-[#999999]'
                           }`}>
                             <Sparkles size={12} className={app.ai_match_score > 80 ? "animate-pulse" : ""} />
-                            <span className="text-xs font-black">{app.ai_match_score || 0}% Match</span>
+                            <span className="text-xs font-bold">{app.ai_match_score || 0}% Match</span>
                           </div>
                         ) : (
-                          <div className="px-3 py-1.5 rounded-full flex items-center gap-1.5 border bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 cursor-not-allowed group/lock relative">
-                            <Lock size={12} className="text-slate-400" />
-                            <span className="text-xs font-black text-transparent blur-sm select-none">85% Match</span>
-                            <div className="absolute bottom-full mb-2 hidden group-hover/lock:block w-32 bg-slate-900 text-white text-[10px] text-center p-2 rounded-lg z-50">
+                          <div className="px-3 py-1.5 rounded-full flex items-center gap-1.5 border bg-white border-[#dddddd] cursor-not-allowed group/lock relative">
+                            <Lock size={12} className="text-[#777777]" />
+                            <span className="text-xs font-bold select-none">85% Match</span>
+                            <div className="absolute bottom-full mb-2 hidden group-hover/lock:block w-32 bg-white text-black text-[10px] text-center p-2 rounded-lg z-50">
                                Upgrade to Scale to view AI Scores
                             </div>
                           </div>
@@ -442,18 +441,18 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
                       </div>
                     </td>
 
-                    <td className="px-6 py-5 text-sm font-bold text-slate-600 dark:text-slate-400 italic">
+                    <td className="px-6 py-5 text-sm font-bold text-[#555555] italic">
                       {app.jobs?.title}
                     </td>
 
                     <td className="px-6 py-5">
-                      <span className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border ${
-                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'screening' ? 'bg-emerald-50 text-emerald-600 border-emerald-200' :
-                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'interview' ? 'bg-purple-50 text-purple-600 border-purple-200' :
-                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'offer' ? 'bg-amber-50 text-amber-600 border-amber-200' :
-                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'hired' ? 'bg-green-50 text-green-700 border-green-200' :
-                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'rejected' ? 'bg-red-50 text-red-500 border-red-200' :
-                        'bg-blue-50 text-blue-600 border-blue-200'
+                      <span className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border${
+                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'screening' ? 'bg-[#eef4fb] text-[#008000] border-emerald-200' :
+                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'interview' ? 'bg-[#eef4fb] text-[#0000cc] border-[#999999]' :
+                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'offer' ? 'bg-[#eef4fb] text-[#333333] border-amber-200' :
+                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'hired' ? 'bg-[#eef4fb] text-[#008000] border-green-200' :
+                        kindOfStatus(stagesByJob[app.job_id], app.status) === 'rejected' ? 'bg-[#eef4fb] text-red-500 border-red-200' :
+                        'bg-[#eef4fb] text-[#0000cc] border-[#999999]'
                       }`}>
                         {app.status}
                       </span>
@@ -463,7 +462,7 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
                       {/* 🟢 Yahan Link ki jagah Button kar diya */}
                       <button 
                         onClick={() => setSelectedCandidate(app)}
-                        className="inline-flex p-2.5 bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-indigo-600 hover:bg-white dark:hover:bg-slate-700 rounded-xl transition-all border border-transparent hover:border-slate-200 shadow-sm group-hover:translate-x-1"
+                        className="inline-flex p-2.5 bg-white text-[#777777] hover:text-[#0000cc] hover:bg-white rounded border border-transparent hover:border-slate-200 group-hover:translate-x-1"
                       >
                         <ChevronRight size={18} />
                       </button>
@@ -477,29 +476,29 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
       </div>
       {/* 🟢 VIP JADOO: Candidate Details Modal */}
       {selectedCandidate && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200 text-left">
-          <div className="bg-white dark:bg-[#0B0F19] w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 animate-in fade-in text-left">
+          <div className="bg-white w-full max-w-2xl rounded border border-[#dddddd] flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95">
             
             {/* Modal Header */}
-            <div className="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
+            <div className="p-6 border-b border-[#dddddd] flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-4">
                 <img 
                   src={selectedCandidate.profiles?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedCandidate.full_name || selectedCandidate.profiles?.full_name || 'C')}&background=random&color=fff`} 
                   alt="avatar" 
-                  className="w-14 h-14 rounded-full border-2 border-white dark:border-slate-700 shadow-sm object-cover"
+                  className="w-14 h-14 rounded-full border-2 border-white object-cover"
                 />
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                  <h2 className="text-xl font-bold text-black">
                     {selectedCandidate.full_name || selectedCandidate.profiles?.full_name}
                   </h2>
-                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Applied for: <span className="text-indigo-600 dark:text-indigo-400 font-bold">{selectedCandidate.jobs?.title}</span>
+                  <p className="text-sm font-medium text-[#555555]">
+                    Applied for: <span className="text-[#0000cc] font-bold">{selectedCandidate.jobs?.title}</span>
                   </p>
                 </div>
               </div>
               <button 
                 onClick={() => setSelectedCandidate(null)}
-                className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-full transition-colors"
+                className="p-2 text-[#777777] hover:text-red-500 hover:bg-red-50 rounded-full"
               >
                 <X size={24} />
               </button>
@@ -511,15 +510,15 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 
                 {/* Match Score */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 relative overflow-hidden group">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Match Score</div>
+                <div className="p-4 rounded bg-white border border-[#dddddd] relative overflow-hidden group">
+                  <div className="text-[10px] font-bold text-[#777777] uppercase tracking-wider mb-1">Match Score</div>
                   {hasPremiumFeatures ? (
-                    <div className="text-lg font-black text-emerald-600">{selectedCandidate.ai_match_score || 0}%</div>
+                    <div className="text-lg font-bold text-[#008000]">{selectedCandidate.ai_match_score || 0}%</div>
                   ) : (
                     <>
-                      <div className="text-lg font-black text-slate-300 dark:text-slate-600 blur-[4px] select-none">95%</div>
-                      <div className="absolute inset-0 flex items-center justify-center bg-white/50 dark:bg-[#0B0F19]/60 backdrop-blur-[2px]">
-                        <Link href="/employer/billing" className="flex items-center gap-1.5 bg-indigo-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-full shadow-lg shadow-indigo-500/20 hover:bg-indigo-700 transition-all hover:scale-105">
+                      <div className="text-lg font-bold text-[#777777] select-none">95%</div>
+                      <div className="absolute inset-0 flex items-center justify-center bg-white/50">
+                        <Link href="/employer/billing" className="hs-btn-green flex items-center gap-1.5">
                           <Lock size={12} /> Unlock
                         </Link>
                       </div>
@@ -528,57 +527,57 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
                 </div>
 
                 {/* Applied Date */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Applied Date</div>
-                  <div className="text-sm font-bold text-slate-700 dark:text-slate-300">{new Date(selectedCandidate.applied_at).toLocaleDateString()}</div>
+                <div className="p-4 rounded bg-white border border-[#dddddd]">
+                  <div className="text-[10px] font-bold text-[#777777] uppercase tracking-wider mb-1">Applied Date</div>
+                  <div className="text-sm font-bold text-[#333333]">{new Date(selectedCandidate.applied_at).toLocaleDateString()}</div>
                 </div>
 
                 {/* Phone Number */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1"><Phone size={10}/> Phone / WhatsApp</div>
-                  <div className="text-sm font-bold text-slate-700 dark:text-slate-300">{selectedCandidate.phone || 'N/A'}</div>
+                <div className="p-4 rounded bg-white border border-[#dddddd]">
+                  <div className="text-[10px] font-bold text-[#777777] uppercase tracking-wider mb-1 flex items-center gap-1"><Phone size={10}/> Phone / WhatsApp</div>
+                  <div className="text-sm font-bold text-[#333333]">{selectedCandidate.phone || 'N/A'}</div>
                 </div>
 
                 {/* Location */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1"><Globe size={10}/> Location</div>
-                  <div className="text-sm font-bold text-slate-700 dark:text-slate-300 line-clamp-1">
+                <div className="p-4 rounded bg-white border border-[#dddddd]">
+                  <div className="text-[10px] font-bold text-[#777777] uppercase tracking-wider mb-1 flex items-center gap-1"><Globe size={10}/> Location</div>
+                  <div className="text-sm font-bold text-[#333333] line-clamp-1">
                     {selectedCandidate.city ? `${selectedCandidate.city}, ` : ''}{selectedCandidate.country || selectedCandidate.profiles?.country || 'N/A'}
                   </div>
                 </div>
 
                 {/* Work Auth */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Work Auth</div>
-                  <div className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                <div className="p-4 rounded bg-white border border-[#dddddd]">
+                  <div className="text-[10px] font-bold text-[#777777] uppercase tracking-wider mb-1">Work Auth</div>
+                  <div className="text-sm font-bold text-[#333333]">
                     {selectedCandidate.legal_authorization || 'N/A'}
-                    {selectedCandidate.authorized_country && <span className="text-[10px] font-medium text-slate-500 block leading-tight">({selectedCandidate.authorized_country})</span>}
+                    {selectedCandidate.authorized_country && <span className="text-[10px] font-medium text-[#555555] block leading-tight">({selectedCandidate.authorized_country})</span>}
                   </div>
                 </div>
 
               </div>
 
               {/* Action Buttons */}
-              <div className="p-4 md:px-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl">
+              <div className="p-4 md:px-6 bg-white border-t border-[#dddddd] flex flex-col sm:flex-row items-center justify-between gap-3 rounded">
                 <a 
                   href={`mailto:${selectedCandidate.email}`} 
-                  className="flex items-center gap-2 px-4 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 bg-white dark:bg-[#0B0F19] hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-xl transition-all w-full sm:w-auto justify-center border border-slate-200 dark:border-slate-700 hover:border-indigo-200 dark:hover:border-indigo-800 shadow-sm"
+                  className="flex items-center gap-2 px-4 py-2.5 text-sm font-bold text-[#333333] hover:text-[#0000cc] bg-white hover:bg-[#eef4fb] rounded w-full sm:w-auto justify-center border border-[#dddddd]"
                   title="Click to send email"
                 >
-                  <Mail size={16} className="text-indigo-500" /> 
+                  <Mail size={16} className="text-[#0000cc]" /> 
                   {selectedCandidate.email || 'No Email Provided'}
                 </a>
                 
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   <button 
                     onClick={() => { updateStatus(selectedCandidate.id, stageByKind(stagesByJob[selectedCandidate.job_id], 'rejected')?.name || 'Rejected'); setSelectedCandidate(null); }}
-                    className="flex-1 sm:flex-none px-6 py-2.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-bold text-sm rounded-xl transition-colors"
+                    className="flex-1 sm:flex-none px-6 py-2.5 bg-[#eef4fb] hover:bg-rose-100 text-[#333333] font-bold text-sm rounded"
                   >
                     Reject
                   </button>
                   <button 
                     onClick={() => { updateStatus(selectedCandidate.id, stageByKind(stagesByJob[selectedCandidate.job_id], 'interview')?.name || 'Interview'); setSelectedCandidate(null); }}
-                    className="flex-1 sm:flex-none px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md hover:shadow-lg transition-all"
+                    className="hs-btn-green flex-1"
                   >
                     Move to Interview
                   </button>
@@ -588,14 +587,14 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
               {/* Screening Answers */}
               {selectedCandidate.screening_answers && Object.keys(selectedCandidate.screening_answers).length > 0 && (
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                    <HelpCircle size={18} className="text-fuchsia-500" /> Screening Answers
+                  <h3 className="font-bold text-black mb-3">
+                    <HelpCircle size={18} className="text-[#333333]" /> Screening Answers
                   </h3>
                   <div className="space-y-3">
                     {Object.entries(selectedCandidate.screening_answers).map(([question, answer], idx) => (
-                      <div key={idx} className="p-4 rounded-xl bg-slate-50 dark:bg-[#111625] border border-slate-200 dark:border-slate-800">
-                        <p className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">{question}</p>
-                        <p className="text-sm font-medium text-slate-800 dark:text-slate-200 whitespace-pre-wrap">{String(answer) || 'No answer provided.'}</p>
+                      <div key={idx} className="p-4 rounded bg-white border border-[#dddddd]">
+                        <p className="text-xs font-bold text-[#555555] mb-2">{question}</p>
+                        <p className="text-sm font-medium text-black whitespace-pre-wrap">{String(answer) || 'No answer provided.'}</p>
                       </div>
                     ))}
                   </div>
@@ -605,10 +604,10 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
               {/* Cover Letter */}
               {selectedCandidate.cover_letter && (
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                    <FileText size={18} className="text-indigo-500" /> Cover Letter
+                  <h3 className="font-bold text-black mb-3">
+                    <FileText size={18} className="text-[#0000cc]" /> Cover Letter
                   </h3>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#111625] border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">
+                  <div className="p-4 rounded bg-white border border-[#dddddd] text-sm text-[#555555] whitespace-pre-wrap leading-relaxed">
                     {selectedCandidate.cover_letter}
                   </div>
                 </div>
@@ -616,50 +615,50 @@ const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
 
               {/* Links & Attachments */}
               <div className="flex flex-col gap-3">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
-                  <LinkIcon size={18} className="text-teal-500" /> Attachments & Links
+                <h3 className="font-bold text-black mb-1">
+                  <LinkIcon size={18} className="text-[#333333]" /> Attachments & Links
                 </h3>
                 
                 {selectedCandidate.resume_url && (
-                  <a href={selectedCandidate.resume_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 rounded-xl border border-indigo-100 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-900/10 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors group shadow-sm">
-                    <span className="text-sm font-bold text-indigo-700 dark:text-indigo-400 flex items-center gap-2"><FileText size={16}/> View Resume / CV</span>
-                    <ChevronRight size={18} className="text-indigo-400 group-hover:translate-x-1 transition-transform" />
+                  <a href={selectedCandidate.resume_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 rounded border border-[#999999] bg-[#eef4fb] hover:bg-[#eef4fb] group">
+                    <span className="text-sm font-bold text-[#0000cc] flex items-center gap-2"><FileText size={16}/> View Resume / CV</span>
+                    <ChevronRight size={18} className="text-[#0000cc] group-hover:translate-x-1" />
                   </a>
                 )}
                 
                 {selectedCandidate.linkedin_url && (
-                  <a href={selectedCandidate.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
-                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2"><Linkedin size={16} className="text-blue-600"/> LinkedIn Profile</span>
-                    <ChevronRight size={18} className="text-slate-400 group-hover:translate-x-1 transition-transform" />
+                  <a href={selectedCandidate.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 rounded border border-[#dddddd] hover:bg-[#eef4fb] group">
+                    <span className="text-sm font-bold text-[#333333] flex items-center gap-2"><Linkedin size={16} className="text-[#0000cc]"/> LinkedIn Profile</span>
+                    <ChevronRight size={18} className="text-[#777777] group-hover:translate-x-1" />
                   </a>
                 )}
 
                 {selectedCandidate.portfolio_link && (
-                  <a href={selectedCandidate.portfolio_link} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
-                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2"><LinkIcon size={16}/> Portfolio / Website</span>
-                    <ChevronRight size={18} className="text-slate-400 group-hover:translate-x-1 transition-transform" />
+                  <a href={selectedCandidate.portfolio_link} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 rounded border border-[#dddddd] hover:bg-[#eef4fb] group">
+                    <span className="text-sm font-bold text-[#333333] flex items-center gap-2"><LinkIcon size={16}/> Portfolio / Website</span>
+                    <ChevronRight size={18} className="text-[#777777] group-hover:translate-x-1" />
                   </a>
                 )}
               </div>
 
               {/* Private Notes */}
-              <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-6">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                  <FileText size={18} className="text-rose-500" /> Private Notes 
-                  <span className="text-[9px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2 py-0.5 rounded-full uppercase tracking-wider ml-2">Only visible to you</span>
+              <div className="mt-6 border-t border-[#dddddd] pt-6">
+                <h3 className="font-bold text-black mb-3">
+                  <FileText size={18} className="text-[#333333]" /> Private Notes 
+                  <span className="text-[9px] font-bold bg-[#eef4fb] text-[#333333] px-2 py-0.5 rounded-full uppercase tracking-wider ml-2">Only visible to you</span>
                 </h3>
                 <div className="relative">
                   <textarea 
                     value={noteText}
                     onChange={(e) => setNoteText(e.target.value)}
                     placeholder="Type your secret interview notes, salary expectations, etc. here..." 
-                    className="w-full p-4 rounded-xl bg-rose-50/50 dark:bg-rose-900/10 border border-rose-100 dark:border-rose-900/30 text-sm text-slate-700 dark:text-slate-300 resize-none focus:outline-none focus:ring-2 focus:ring-rose-500/50 min-h-[120px] custom-scrollbar"
+                    className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black text-[#333333] resize-none min-h-[120px] custom-scrollbar"
                   ></textarea>
                   <div className="flex justify-end mt-3">
                     <button 
                       onClick={saveNote}
                       disabled={savingNote || noteText === selectedCandidate.employer_notes}
-                      className="px-4 py-2 bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white font-bold text-xs rounded-lg transition-colors flex items-center gap-2 shadow-sm"
+                      className="px-4 py-2 bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white font-bold text-xs rounded-lg flex items-center gap-2"
                     >
                       {savingNote ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                       {savingNote ? 'Saving...' : 'Save Notes'}

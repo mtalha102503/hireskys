@@ -1,7 +1,6 @@
 import Navbar from '@/components/Navbar';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Calendar, User, ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Blog - HireSkys Insider',
   description: 'Expert advice on remote work, freelancing trends, and AI tools.',
@@ -211,86 +210,43 @@ const BLOG_POSTS = [
 
 export default function BlogIndex() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Header Section */}
-      <div className="pt-32 pb-12 px-4 bg-white dark:bg-[#111625] border-b border-slate-200 dark:border-slate-800">
-        <div className="container mx-auto max-w-5xl text-center">
-          <h1 className="text-4xl md:text-5xl font-black mb-4 text-slate-900 dark:text-white">
-            HireSkys <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-600">Insider</span>
-          </h1>
-          <p className="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
-            Updates, career hacks, and behind-the-scenes stories from the team building the future of remote work.
-          </p>
-        </div>
-      </div>
+      <main className="hs-wrap py-6">
+        <h1 className="hs-h1 mb-2">HireSkys Insider</h1>
+        <p className="mb-6">
+          Updates, career hacks, and behind-the-scenes stories from the team building the future of remote work.
+        </p>
+        <hr className="hs-rule mb-6" />
 
-      {/* Blog Grid */}
-      <div className="container mx-auto max-w-5xl px-4 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          
-          {BLOG_POSTS.map((post) => (
-            <Link 
-              key={post.slug} 
-              href={`/blog/${post.slug}`}
-              className="group flex flex-col bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-violet-500/10 transition-all hover:-translate-y-1"
-            >
-              {/* Image */}
-              <div className="h-48 overflow-hidden relative bg-slate-200">
-                <img 
-                  src={post.image} 
-                  alt={post.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                />
-                <span className="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                    {post.category}
-                </span>
-              </div>
-
-              {/* Content */}
-              <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-center gap-4 text-xs text-slate-400 mb-3">
-                    <span className="flex items-center gap-1"><Calendar size={12}/> {post.date}</span>
-                    <span className="flex items-center gap-1"><User size={12}/> {post.author}</span>
-                </div>
-                
-                <h2 className="text-xl font-bold mb-3 group-hover:text-violet-600 transition-colors line-clamp-2">
-                  {post.title}
-                </h2>
-                
-                <p className="text-slate-500 dark:text-slate-400 text-sm line-clamp-3 mb-4 flex-1">
-                  {post.excerpt}
-                </p>
-
-                <div className="flex items-center text-violet-600 font-bold text-sm mt-auto">
-                    Read Article <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform"/>
-                </div>
-              </div>
+        {BLOG_POSTS.map((post) => (
+          <div key={post.slug} className="mb-7">
+            <h2 className="mb-1">
+              <Link href={`/blog/${post.slug}`} className="hs-job-title">
+                {post.title}
+              </Link>
+            </h2>
+            <p className="hs-meta text-sm mb-1">
+              {post.date} &middot; {post.author} &middot; {post.category}
+            </p>
+            <p className="mb-1">{post.excerpt}</p>
+            <Link href={`/blog/${post.slug}`} className="hs-link text-sm font-bold">
+              Read Article
             </Link>
-          ))}
+          </div>
+        ))}
 
-        </div>
-      </div>
+        <hr className="hs-rule my-8" />
 
-      {/* Newsletter / CTA */}
-      <div className="container mx-auto px-4 pb-20">
-        <div className="bg-slate-900 dark:bg-indigo-900/20 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
-             <div className="relative z-10">
-                <Sparkles className="h-12 w-12 text-yellow-400 mx-auto mb-4" />
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Stay ahead of the curve</h2>
-                <p className="text-slate-400 mb-8 max-w-xl mx-auto">
-                    Join thousands of freelancers getting weekly tips on landing high-paying clients and using AI to work smarter.
-                </p>
-                <div className="flex justify-center gap-4">
-                    <Link href="/login" className="px-8 py-3 bg-white text-slate-900 font-bold rounded-full hover:bg-slate-100 transition-all">
-                        Join HireSkys Free
-                    </Link>
-                </div>
-             </div>
-        </div>
-      </div>
-
+        <h2 className="text-xl font-bold mb-2">Stay ahead of the curve</h2>
+        <p className="mb-4">
+          Join thousands of freelancers getting weekly tips on landing high-paying clients and using AI to work smarter.
+        </p>
+        <Link href="/login" className="hs-btn-green">
+          Join HireSkys Free
+        </Link>
+      </main>
     </div>
   );
 }

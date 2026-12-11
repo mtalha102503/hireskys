@@ -65,65 +65,63 @@ export default function SupportPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-white font-sans text-black">
       <Navbar />
 
       {/* --- HERO HEADER --- */}
-      <div className="bg-[#111625] text-white pt-32 pb-20 px-4 text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="bg-white text-black pt-32 pb-20 px-4 text-center relative overflow-hidden">
           
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-500/50 text-indigo-300 text-sm font-bold tracking-wide uppercase">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-[#eef4fb] border border-[#999999] text-[#0000cc] text-sm font-bold tracking-wide uppercase">
                   24/7 Support Center
               </span>
-              <h1 className="text-4xl md:text-5xl font-black tracking-tight">How can we help you?</h1>
-              <p className="text-lg text-slate-400">Search our knowledge base or get in touch with our expert support team.</p>
+              <h1 className="hs-h1">How can we help you?</h1>
+              <p className="text-lg text-[#777777]">Search our knowledge base or get in touch with our expert support team.</p>
               
               {/* Search Bar (Visual Only) */}
               <div className="relative max-w-lg mx-auto mt-8">
                   <input 
                     type="text" 
                     placeholder="Search for answers (e.g. 'Payment', 'Verification')..." 
-                    className="w-full h-14 pl-12 pr-4 rounded-full bg-white/10 border border-white/10 backdrop-blur-md text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 outline-none transition"
+                    className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full pr-4 placeholder-slate-400"
                   />
-                  <Search className="absolute left-4 top-4 text-slate-400" size={24} />
+                  <Search className="absolute left-4 top-4 text-[#777777]" size={24} />
               </div>
           </div>
       </div>
 
-      <div className="container mx-auto px-4 -mt-10 pb-24 max-w-6xl relative z-20">
+      <div className="-mt-10 pb-24 hs-wrap relative z-20">
           
           {/* --- CONTACT CHANNELS GRID --- */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
               {/* Email Card */}
-              <div className="bg-white dark:bg-[#151b2d] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl hover:-translate-y-1 transition duration-300 text-center group">
-                  <div className="w-16 h-16 mx-auto bg-blue-100 dark:bg-blue-900/20 text-blue-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+              <div className="bg-white p-8 rounded border border-[#dddddd] text-center group">
+                  <div className="w-16 h-16 mx-auto bg-[#eef4fb] text-[#0000cc] rounded-full flex items-center justify-center mb-4">
                       <Mail size={32} />
                   </div>
-                  <h3 className="text-xl font-bold mb-2">Email Support</h3>
-                  <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">Best for detailed inquiries and account issues.</p>
-                  <a href="mailto:contact@hireskys.com" className="text-blue-600 font-bold hover:underline">contact@hireskys.com</a>
+                  <h3 className="font-bold text-black mb-2">Email Support</h3>
+                  <p className="text-[#555555] text-sm mb-6">Best for detailed inquiries and account issues.</p>
+                  <a href="mailto:contact@hireskys.com" className="text-[#0000cc] font-bold hover:underline">contact@hireskys.com</a>
               </div>
 
               {/* WhatsApp Card */}
-              <div className="bg-white dark:bg-[#151b2d] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl hover:-translate-y-1 transition duration-300 text-center group">
-                  <div className="w-16 h-16 mx-auto bg-green-100 dark:bg-green-900/20 text-green-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+              <div className="bg-white p-8 rounded border border-[#dddddd] text-center group">
+                  <div className="w-16 h-16 mx-auto bg-[#eef4fb] text-[#008000] rounded-full flex items-center justify-center mb-4">
                       <MessageCircle size={32} />
                   </div>
-                  <h3 className="text-xl font-bold mb-2">Live Chat</h3>
-                  <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">Chat with us on WhatsApp for quick help.</p>
-                  <a href="https://wa.me/923001234567" target="_blank" className="text-green-600 font-bold hover:underline">+92 302 1668060</a>
+                  <h3 className="font-bold text-black mb-2">Live Chat</h3>
+                  <p className="text-[#555555] text-sm mb-6">Chat with us on WhatsApp for quick help.</p>
+                  <a href="https://wa.me/923001234567" target="_blank" className="text-[#008000] font-bold hover:underline">+92 302 1668060</a>
               </div>
 
               {/* FAQ Card */}
-              <div className="bg-white dark:bg-[#151b2d] p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl hover:-translate-y-1 transition duration-300 text-center group">
-                  <div className="w-16 h-16 mx-auto bg-purple-100 dark:bg-purple-900/20 text-purple-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition">
+              <div className="bg-white p-8 rounded border border-[#dddddd] text-center group">
+                  <div className="w-16 h-16 mx-auto bg-[#eef4fb] text-[#0000cc] rounded-full flex items-center justify-center mb-4">
                       <FileText size={32} />
                   </div>
-                  <h3 className="text-xl font-bold mb-2">Knowledge Base</h3>
-                  <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">Read our guides on how to get hired faster.</p>
-                  <a href="#faq" className="text-purple-600 font-bold hover:underline">Browse FAQs</a>
+                  <h3 className="font-bold text-black mb-2">Knowledge Base</h3>
+                  <p className="text-[#555555] text-sm mb-6">Read our guides on how to get hired faster.</p>
+                  <a href="#faq" className="text-[#0000cc] font-bold hover:underline">Browse FAQs</a>
               </div>
           </div>
 
@@ -131,41 +129,41 @@ export default function SupportPage() {
               
               {/* --- LEFT: CONTACT FORM --- */}
               <div className="lg:col-span-7">
-                  <div className="bg-white dark:bg-[#151b2d] p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                      <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                          <Send className="text-indigo-600" size={24}/> Send us a message
+                  <div className="bg-white p-8 rounded border border-[#dddddd]">
+                      <h2 className="text-xl font-bold text-black mb-6">
+                          <Send className="text-[#0000cc]" size={24}/> Send us a message
                       </h2>
                       
                       {sent ? (
-                          <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-2xl p-8 text-center animate-fade-in">
-                              <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <div className="bg-[#eef4fb] border border-green-200 rounded p-8 text-center">
+                              <div className="w-16 h-16 bg-[#eef4fb] text-[#008000] rounded-full flex items-center justify-center mx-auto mb-4">
                                   <CheckCircle size={32} />
                               </div>
-                              <h3 className="text-xl font-bold text-green-700 dark:text-green-400 mb-2">Message Sent!</h3>
-                              <p className="text-slate-600 dark:text-slate-300">We have received your ticket. Our team will get back to you within 24 hours.</p>
-                              <button onClick={() => setSent(false)} className="mt-6 text-sm font-bold text-green-700 hover:underline">Send another message</button>
+                              <h3 className="font-bold text-black mb-2">Message Sent!</h3>
+                              <p className="text-[#555555]">We have received your ticket. Our team will get back to you within 24 hours.</p>
+                              <button onClick={() => setSent(false)} className="mt-6 text-sm font-bold text-[#008000] hover:underline">Send another message</button>
                           </div>
                       ) : (
                           <form onSubmit={handleSubmit} className="space-y-5">
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                   <div>
-                                      <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Your Name</label>
+                                      <label className="block text-sm font-bold mb-2 text-[#333333]">Your Name</label>
                                       <input 
                                         type="text" 
                                         required 
                                         placeholder="John Doe" 
-                                        className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                        className="hs-input w-full"
                                         value={formData.name}
                                         onChange={(e) => setFormData({...formData, name: e.target.value})}
                                       />
                                   </div>
                                   <div>
-                                      <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Email Address</label>
+                                      <label className="block text-sm font-bold mb-2 text-[#333333]">Email Address</label>
                                       <input 
                                         type="email" 
                                         required 
                                         placeholder="name@example.com" 
-                                        className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                        className="hs-input w-full"
                                         value={formData.email}
                                         onChange={(e) => setFormData({...formData, email: e.target.value})}
                                       />
@@ -173,9 +171,9 @@ export default function SupportPage() {
                               </div>
                               
                               <div>
-                                  <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Subject</label>
+                                  <label className="block text-sm font-bold mb-2 text-[#333333]">Subject</label>
                                   <select 
-                                    className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                                    className="hs-input w-full"
                                     value={formData.subject}
                                     onChange={(e) => setFormData({...formData, subject: e.target.value})}
                                     required
@@ -190,18 +188,18 @@ export default function SupportPage() {
                               </div>
 
                               <div>
-                                  <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Message</label>
+                                  <label className="block text-sm font-bold mb-2 text-[#333333]">Message</label>
                                   <textarea 
                                     rows={5} 
                                     required 
                                     placeholder="Tell us more about your issue..." 
-                                    className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 transition resize-none"
+                                    className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black resize-none"
                                     value={formData.message}
                                     onChange={(e) => setFormData({...formData, message: e.target.value})}
                                   />
                               </div>
 
-                              <button disabled={loading} className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 transition flex items-center justify-center gap-2">
+                              <button disabled={loading} className="hs-btn-green w-full flex items-center justify-center gap-2">
                                   {loading ? <Loader2 className="animate-spin" /> : <>Send Message <Send size={18}/></>}
                               </button>
                           </form>
@@ -211,29 +209,29 @@ export default function SupportPage() {
 
               {/* --- RIGHT: FAQ ACCORDION --- */}
               <div className="lg:col-span-5" id="faq">
-                  <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                      <HelpCircle className="text-indigo-600" size={24}/> Frequently Asked
+                  <h2 className="text-xl font-bold text-black mb-6">
+                      <HelpCircle className="text-[#0000cc]" size={24}/> Frequently Asked
                   </h2>
                   <div className="space-y-4">
                       {FAQS.map((faq, index) => (
                           <div 
                             key={index} 
-                            className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                            className={`rounded border overflow-hidden${
                                 openFaq === index 
-                                ? 'bg-white dark:bg-[#151b2d] border-indigo-500 dark:border-indigo-500 shadow-md' 
-                                : 'bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 hover:border-slate-300'
+                                ? 'bg-white border-[#999999]' 
+                                : 'bg-white border-[#dddddd] hover:border-slate-300'
                             }`}
                           >
                               <button 
                                 onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                                className="w-full flex justify-between items-center p-5 text-left font-bold text-slate-800 dark:text-slate-200"
+                                className="w-full flex justify-between items-center p-5 text-left font-bold text-black"
                               >
                                   {faq.question}
-                                  {openFaq === index ? <ChevronUp size={20} className="text-indigo-500"/> : <ChevronDown size={20} className="text-slate-400"/>}
+                                  {openFaq === index ? <ChevronUp size={20} className="text-[#0000cc]"/> : <ChevronDown size={20} className="text-[#777777]"/>}
                               </button>
                               
                               <div 
-                                className={`px-5 text-slate-600 dark:text-slate-400 text-sm leading-relaxed overflow-hidden transition-all duration-300 ${
+                                className={`px-5 text-[#555555] text-sm leading-relaxed overflow-hidden${
                                     openFaq === index ? 'max-h-40 pb-5 opacity-100' : 'max-h-0 opacity-0'
                                 }`}
                               >
@@ -244,13 +242,13 @@ export default function SupportPage() {
                   </div>
 
                   {/* Office Info (Optional Trust Builder) */}
-                  <div className="mt-8 p-6 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-start gap-4">
-                      <div className="bg-white dark:bg-black p-3 rounded-full shrink-0">
+                  <div className="mt-8 p-6 bg-white rounded border border-[#dddddd] flex items-start gap-4">
+                      <div className="bg-white p-3 rounded-full shrink-0">
                           <MapPin className="text-red-500" size={24} />
                       </div>
                       <div>
-                          <h4 className="font-bold text-slate-900 dark:text-white">Our Headquarters</h4>
-                          <p className="text-sm text-slate-500 mt-1">
+                          <h4 className="font-bold text-black">Our Headquarters</h4>
+                          <p className="text-sm text-[#555555] mt-1">
                               HireSkys Inc.<br/>
                               10 Saman Zar Colony<br/>
                               Gojra, Punjab, Pakistan

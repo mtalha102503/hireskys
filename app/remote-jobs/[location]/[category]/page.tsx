@@ -151,7 +151,7 @@ export default async function RemoteJobsPage({ params }: Props) {
     }
 
     return (
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div></div>}>
+        <Suspense fallback={<div className="hs-wrap py-10"><p>Loading jobs...</p></div>}>
             <HomePageClient
                 seoCategory={resolvedParams.category}
                 seoLocation={resolvedParams.location}

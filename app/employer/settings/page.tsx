@@ -237,14 +237,14 @@ export default function EmployerSettingsPage() {
     {
       title: "Step 1: Choose Booking Tool 🔗",
       desc: "Paste your Calendly, Cal.com, or any custom booking link here. We'll use this automatically when inviting candidates.",
-      icon: <LinkIcon size={48} className="text-blue-500" />,
-      color: "bg-blue-50 dark:bg-blue-900/20 border-blue-200"
+      icon: <LinkIcon size={48} className="text-[#0000cc]" />,
+      color: "bg-[#eef4fb] border-[#999999]"
     },
     {
       title: "Step 2: Auto-Email Triggers ✉️",
       desc: "Customize this message. Whenever you drag a candidate to the 'Interviewing' column, this email is sent instantly!",
-      icon: <Mail size={48} className="text-fuchsia-500" />,
-      color: "bg-fuchsia-50 dark:bg-fuchsia-900/20 border-fuchsia-200"
+      icon: <Mail size={48} className="text-[#333333]" />,
+      color: "bg-[#eef4fb] border-fuchsia-200"
     }
   ];
 // 🟢 VIP JADOO: Custom Popup State
@@ -298,7 +298,7 @@ useEffect(() => {
   // Yeh function jis element par lagayenge wo andhere mein chamkega!
   const getHighlightClass = (step: number) => {
     return tourStep === step 
-      ? 'relative z-[110] ring-4 ring-indigo-500 shadow-[0_0_40px_rgba(99,102,241,0.5)] bg-white dark:bg-[#111625] scale-[1.02] rounded-3xl' 
+      ? 'relative z-[110] border-2 border-[#5cb85c] bg-white rounded' 
       : 'relative';
   };
 
@@ -312,29 +312,29 @@ useEffect(() => {
     const isLastStep = step === 2;
 
     return (
-      <div className={`absolute right-0 md:right-4 w-[320px] bg-white dark:bg-[#111625] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.4)] border-2 border-indigo-500 p-5 z-[120] animate-in fade-in duration-300 ${
+      <div className={`absolute right-0 md:right-4 w-[320px] bg-white rounded border-2 border-[#999999] p-5 z-[120] animate-in fade-in${
         isLastStep ? 'bottom-full mb-4 slide-in-from-bottom-4' : 'top-full mt-6 slide-in-from-top-4'
       }`}>
          
          {/* 🟢 Arrow pointer */}
-         <div className={`absolute right-10 w-5 h-5 bg-white dark:bg-[#111625] border-indigo-500 rotate-45 ${
+         <div className={`absolute right-10 w-5 h-5 bg-white border-[#999999] rotate-45${
            isLastStep ? '-bottom-2.5 border-b-2 border-r-2' : '-top-2.5 border-t-2 border-l-2'
          }`}></div>
          
          <div className="flex items-center gap-3 mb-3 relative z-10">
-           <div className="p-2 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl">{stepData.icon}</div>
-           <h4 className="font-black text-slate-900 dark:text-white text-sm">{stepData.title}</h4>
+           <div className="p-2 bg-[#eef4fb] rounded">{stepData.icon}</div>
+           <h4 className="font-bold text-black text-sm">{stepData.title}</h4>
          </div>
-         <p className="text-xs text-slate-600 dark:text-slate-300 font-medium mb-5 leading-relaxed relative z-10">
+         <p className="text-xs text-[#555555] font-medium mb-5 leading-relaxed relative z-10">
            {stepData.desc}
          </p>
          
-         <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 relative z-10">
-           <span className="text-[10px] font-black tracking-widest text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md uppercase">
+         <div className="flex items-center justify-between pt-3 border-t border-[#dddddd] relative z-10">
+           <span className="text-[10px] font-bold tracking-widest text-[#777777] bg-white px-2.5 py-1 rounded-md uppercase">
              {step}/2
            </span>
            <div className="flex gap-2">
-             <button type="button" onClick={closeTour} className="px-3 py-1.5 text-[11px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">Skip</button>
+             <button type="button" onClick={closeTour} className="px-3 py-1.5 text-[11px] font-bold text-[#777777] hover:text-slate-600">Skip</button>
              <button 
                 type="button" 
                 onClick={(e) => { 
@@ -353,7 +353,7 @@ useEffect(() => {
                     }, 250);
                   }
                 }} 
-                className="px-4 py-1.5 bg-indigo-600 text-white text-[11px] font-black rounded-lg hover:bg-indigo-700 transition-all shadow-md active:scale-95"
+                className="hs-btn-green"
              >
                {step === 2 ? 'Finish' : 'Next'}
              </button>
@@ -685,8 +685,8 @@ useEffect(() => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] gap-3">
-        <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
-        <p className="text-slate-500 font-medium animate-pulse">Loading Company Profile...</p>
+        <Loader2 className="w-8 h-8 text-[#0000cc] animate-spin" />
+        <p className="text-[#555555] font-medium animate-pulse">Loading Company Profile...</p>
       </div>
     );
   }
@@ -697,16 +697,16 @@ useEffect(() => {
     localStorage.setItem('hasSeenIntegrationTour', 'true'); // Save karlo
   };
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 max-w-5xl relative">
+    <div className="space-y-8 animate-in fade-in max-w-5xl relative">
       {/* 🌑 TOUR BACKGROUND DIMMER */}
       {tourStep > 0 && (
-        <div className="fixed inset-0 bg-slate-900/70 z-[100] backdrop-blur-[2px] transition-all duration-500"></div>
+        <div className="fixed inset-0 bg-slate-900/70 z-[100]"></div>
       )}
       {/* 📌 Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Employer Branding</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1 font-medium text-sm">Build an elite profile to attract top remote talent.</p>
+          <h1 className="hs-h1">Employer Branding</h1>
+          <p className="text-[#555555] mt-1 font-medium text-sm">Build an elite profile to attract top remote talent.</p>
         </div>
         
         {/* 👀 VIP PREVIEW BUTTON (WITH SMART DROPDOWN) */}
@@ -722,7 +722,7 @@ useEffect(() => {
                   window.open(`/companies/${slug}`, '_blank');
                 }
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-[#111625] text-slate-700 dark:text-slate-300 font-bold text-sm rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all shadow-sm active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#333333] font-bold text-sm rounded border border-[#dddddd] hover:text-[#0000cc] active:scale-95"
             >
               <ExternalLink size={16} />
               Preview Profile
@@ -730,8 +730,8 @@ useEffect(() => {
 
             {/* 🔽 THE SMART DROPDOWN */}
             {showDropdown && isDirty && (
-              <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl z-50 p-2 animate-in fade-in zoom-in-95 duration-200">
-                <p className="text-[10px] font-bold text-rose-500 uppercase tracking-wider px-2 mb-2 flex items-center gap-1">
+              <div className="absolute right-0 mt-2 w-52 bg-white border border-[#dddddd] rounded z-50 p-2 animate-in fade-in zoom-in-95">
+                <p className="text-[10px] font-bold text-[#333333] uppercase tracking-wider px-2 mb-2 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></span> Unsaved Changes
                 </p>
                 <button 
@@ -743,7 +743,7 @@ useEffect(() => {
                     window.open(`/companies/${slug}`, '_blank');
                   }}
                   disabled={saving}
-                  className="w-full text-left px-3 py-2.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-lg transition-colors flex items-center gap-2"
+                  className="w-full text-left px-3 py-2.5 text-sm font-bold text-[#0000cc] hover:bg-[#eef4fb] rounded-lg flex items-center gap-2"
                 >
                   {saving ? <Loader2 size={16} className="animate-spin"/> : <Save size={16}/>}
                   {saving ? 'Saving...' : 'Save & Preview'}
@@ -756,8 +756,8 @@ useEffect(() => {
 
       {/* 📌 Success Message */}
       {successMsg && (
-        <div className="absolute top-0 right-0 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl flex items-center gap-2 animate-in slide-in-from-top-4 duration-300 shadow-sm z-10">
-          <CheckCircle2 size={18} className="text-emerald-500" />
+        <div className="absolute top-0 right-0 bg-[#eef4fb] border border-emerald-200 text-[#008000] px-4 py-3 rounded flex items-center gap-2 animate-in slide-in-from-top-4 z-10">
+          <CheckCircle2 size={18} className="text-[#008000]" />
           <span className="text-sm font-bold">{successMsg}</span>
         </div>
       )}
@@ -769,10 +769,10 @@ useEffect(() => {
         <div className="w-full md:w-64 space-y-1 shrink-0">
           <button 
             onClick={() => setActiveTab('profile')}
-            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded-xl transition-all duration-300 text-sm ${
+            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm${
               activeTab === 'profile' 
-              ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400' 
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 font-medium'
+              ? 'bg-[#eef4fb] text-[#0000cc]' 
+              : 'text-[#555555] hover:bg-[#eef4fb] font-medium'
             }`}
           >
             <Building2 size={18} /> Company Profile
@@ -780,20 +780,20 @@ useEffect(() => {
           
           <button 
             onClick={() => setActiveTab('remote')}
-            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded-xl transition-all duration-300 text-sm ${
+            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm${
               activeTab === 'remote' 
-              ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400' 
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 font-medium'
+              ? 'bg-[#eef4fb] text-[#0000cc]' 
+              : 'text-[#555555] hover:bg-[#eef4fb] font-medium'
             }`}
           >
             <Globe2 size={18} /> Remote Preferences
           </button>
           <button 
             onClick={() => setActiveTab('integrations')}
-            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded-xl transition-all duration-300 text-sm ${
+            className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm${
               activeTab === 'integrations' 
-              ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400' 
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 font-medium'
+              ? 'bg-[#eef4fb] text-[#0000cc]' 
+              : 'text-[#555555] hover:bg-[#eef4fb] font-medium'
             }`}
           >
             <CalendarDays size={18} /> Integrations
@@ -801,10 +801,10 @@ useEffect(() => {
           {userRole === 'owner' && (
             <button 
               onClick={() => setActiveTab('team')}
-              className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded-xl transition-all duration-300 text-sm ${
+              className={`flex items-center gap-3 w-full px-4 py-2.5 font-bold rounded text-sm${
                 activeTab === 'team' 
-                ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400' 
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 font-medium'
+                ? 'bg-[#eef4fb] text-[#0000cc]' 
+                : 'text-[#555555] hover:bg-[#eef4fb] font-medium'
               }`}
             >
               <Users size={18} /> Team Access
@@ -817,21 +817,21 @@ useEffect(() => {
           
           {/* 🟢 TAB 1: COMPANY PROFILE */}
           {activeTab === 'profile' && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-500">
+            <div className="space-y-6 animate-in fade-in slide-in-from-right-8">
               
               {/* --- 🎨 BRANDING SECTION (COVER & LOGO) --- */}
-              <div className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
+              <div className="bg-white border border-[#dddddd] rounded overflow-hidden">
                 {/* Cover Image */}
-                <div className="relative h-40 md:h-56 bg-slate-100 dark:bg-slate-800/50 group">
+                <div className="relative h-40 md:h-56 bg-white group">
                     {isUploadingCover ? (
-                        <div className="absolute inset-0 flex items-center justify-center bg-slate-200/50 dark:bg-slate-800/50 backdrop-blur-sm"><Loader2 className="animate-spin text-indigo-500" size={30} /></div>
+                        <div className="absolute inset-0 flex items-center justify-center bg-slate-200/50"><Loader2 className="animate-spin text-[#0000cc]" size={30} /></div>
                     ) : formData.cover_image_url ? (
                         <img src={formData.cover_image_url} alt="Cover" className="w-full h-full object-cover" />
                     ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center opacity-50"><ImagePlus size={32} className="text-slate-400 mb-2"/><span className="text-xs font-bold text-slate-500">Add Cover Image</span></div>
+                        <div className="w-full h-full flex flex-col items-center justify-center opacity-50"><ImagePlus size={32} className="text-[#777777] mb-2"/><span className="text-xs font-bold text-[#555555]">Add Cover Image</span></div>
                     )}
-                    <div onClick={() => coverInputRef.current?.click()} className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer backdrop-blur-sm">
-                        <Upload className="text-white" size={24} />
+                    <div onClick={() => coverInputRef.current?.click()} className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer">
+                        <Upload className="text-black" size={24} />
                     </div>
                     <input type="file" ref={coverInputRef} className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'cover')} />
                 </div>
@@ -841,16 +841,16 @@ useEffect(() => {
                     
                     {/* 🚀 CSS FIX: -mt-12 isko upar kheench laye ga bina layout torey */}
                     <div className="-mt-10 md:-mt-12 mb-6 relative z-10 self-start">
-                        <div className="h-20 w-20 md:h-24 md:w-24 bg-white dark:bg-[#0B0F19] rounded-2xl flex items-center justify-center border-4 border-white dark:border-[#111625] overflow-hidden shadow-lg group relative">
+                        <div className="h-20 w-20 md:h-24 md:w-24 bg-white rounded flex items-center justify-center border-4 border-white overflow-hidden group relative">
                             {isFetchingLogo || isUploadingLogo ? (
-                                <Loader2 className="animate-spin text-indigo-400" size={24} />
+                                <Loader2 className="animate-spin text-[#0000cc]" size={24} />
                             ) : formData.logo_url ? (
                                 <img src={formData.logo_url} alt="Logo" className="h-full w-full object-contain p-2" />
                             ) : (
-                                <Building2 size={24} className="text-slate-300" />
+                                <Building2 size={24} className="text-[#777777]" />
                             )}
-                            <div onClick={() => fileInputRef.current?.click()} className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                                <Upload size={20} className="text-white" />
+                            <div onClick={() => fileInputRef.current?.click()} className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer">
+                                <Upload size={20} className="text-black" />
                             </div>
                             <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, 'logo')} />
                         </div>
@@ -859,32 +859,32 @@ useEffect(() => {
                     {/* Inputs Ab Bilkul Theek Jagah Aayenge */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Company Name</label>
-                        <input type="text" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" placeholder="e.g. HireSkys Corp" />
+                        <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Company Name</label>
+                        <input type="text" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="hs-input w-full" placeholder="e.g. HireSkys Corp" />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Company Email</label>
-                        <input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" placeholder="contact@company.com" />
+                        <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Company Email</label>
+                        <input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="hs-input w-full" placeholder="contact@company.com" />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Website URL</label>
-                        <input type="url" value={formData.website} onChange={(e) => setFormData({...formData, website: e.target.value})} onBlur={fetchLogoFromWebsite} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" placeholder="https://" />
-                        <p className="text-[10px] text-indigo-400 mt-1 flex items-center gap-1"><Sparkles size={10}/> Auto-fetches logo on blur</p>
+                        <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Website URL</label>
+                        <input type="url" value={formData.website} onChange={(e) => setFormData({...formData, website: e.target.value})} onBlur={fetchLogoFromWebsite} className="hs-input w-full" placeholder="https://" />
+                        <p className="text-[10px] text-[#0000cc] mt-1 flex items-center gap-1"><Sparkles size={10}/> Auto-fetches logo on blur</p>
                       </div>
                       <div className="md:col-span-2">
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Company Mission / Description</label>
-                        <textarea rows={3} value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm resize-none" placeholder="What are you building?"></textarea>
+                        <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Company Mission / Description</label>
+                        <textarea rows={3} value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})} className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black resize-none" placeholder="What are you building?"></textarea>
                       </div>
                     </div>
                     </div>
                 </div>
               {/* --- 🚀 STATUS & STABILITY --- */}
-              <div className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm">
-                <h3 className="text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-5 flex items-center gap-2"><Banknote className="text-emerald-500" size={16}/> Status & Stability</h3>
+              <div className="bg-white border border-[#dddddd] rounded p-6 md:p-8">
+                <h3 className="font-bold text-black mb-5"><Banknote className="text-[#008000]" size={16}/> Status & Stability</h3>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
                   <div className="md:col-span-2">
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Company Size</label>
-                    <select value={formData.company_size} onChange={(e) => setFormData({...formData, company_size: e.target.value})} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm">
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Company Size</label>
+                    <select value={formData.company_size} onChange={(e) => setFormData({...formData, company_size: e.target.value})} className="hs-input w-full">
                       <option value="1-10">1-10 employees</option>
                       <option value="11-50">11-50 employees</option>
                       <option value="51-200">51-200 employees</option>
@@ -892,8 +892,8 @@ useEffect(() => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Funding Stage</label>
-                    <select value={formData.funding_stage} onChange={(e) => setFormData({...formData, funding_stage: e.target.value})} className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm">
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Funding Stage</label>
+                    <select value={formData.funding_stage} onChange={(e) => setFormData({...formData, funding_stage: e.target.value})} className="hs-input w-full">
                       <option value="Bootstrapped">Bootstrapped</option>
                       <option value="Seed">Seed</option>
                       <option value="Series A">Series A</option>
@@ -902,46 +902,46 @@ useEffect(() => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Year Founded</label>
-                    <input type="number" value={formData.founded_year} onChange={(e) => setFormData({...formData, founded_year: e.target.value})} placeholder="e.g. 2021" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" />
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Year Founded</label>
+                    <input type="number" value={formData.founded_year} onChange={(e) => setFormData({...formData, founded_year: e.target.value})} placeholder="e.g. 2021" className="hs-input w-full" />
                   </div>
                   <div className="md:col-span-4">
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Industry</label>
-                    <input type="text" value={formData.industry} onChange={(e) => setFormData({...formData, industry: e.target.value})} placeholder="e.g. FinTech, Healthcare, AI..." className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" />
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Industry</label>
+                    <input type="text" value={formData.industry} onChange={(e) => setFormData({...formData, industry: e.target.value})} placeholder="e.g. FinTech, Healthcare, AI..." className="hs-input w-full" />
                   </div>
                 </div>
               </div>
 
               {/* --- 💻 CULTURE & TECH --- */}
-              <div className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm">
-                <h3 className="text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-5 flex items-center gap-2"><Code2 className="text-blue-500" size={16}/> Culture & Tech</h3>
+              <div className="bg-white border border-[#dddddd] rounded p-6 md:p-8">
+                <h3 className="font-bold text-black mb-5"><Code2 className="text-[#0000cc]" size={16}/> Culture & Tech</h3>
                 <div className="space-y-5">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Tech Stack / Tools <span className="text-slate-400 normal-case">(Optional)</span></label>
-                    <input type="text" value={formData.tech_stack} onChange={(e) => setFormData({...formData, tech_stack: e.target.value})} placeholder="e.g. React, Node.js, AWS, Figma, Slack" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" />
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Tech Stack / Tools <span className="text-[#777777] normal-case">(Optional)</span></label>
+                    <input type="text" value={formData.tech_stack} onChange={(e) => setFormData({...formData, tech_stack: e.target.value})} placeholder="e.g. React, Node.js, AWS, Figma, Slack" className="hs-input w-full" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Top Perks & Benefits <span className="text-slate-400 normal-case">(Optional)</span></label>
-                    <input type="text" value={formData.perks} onChange={(e) => setFormData({...formData, perks: e.target.value})} placeholder="e.g. 4-Day Work Week, Health Insurance, Setup Stipend" className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" />
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Top Perks & Benefits <span className="text-[#777777] normal-case">(Optional)</span></label>
+                    <input type="text" value={formData.perks} onChange={(e) => setFormData({...formData, perks: e.target.value})} placeholder="e.g. 4-Day Work Week, Health Insurance, Setup Stipend" className="hs-input w-full" />
                   </div>
                 </div>
               </div>
 
               {/* --- 🌐 SOCIAL LINKS --- */}
-              <div className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm">
-                <h3 className="text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-5 flex items-center gap-2"><Globe2 className="text-pink-500" size={16}/> Social Presence</h3>
+              <div className="bg-white border border-[#dddddd] rounded p-6 md:p-8">
+                <h3 className="font-bold text-black mb-5"><Globe2 className="text-[#333333]" size={16}/> Social Presence</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2 flex items-center gap-1"><LinkIcon size={12}/> LinkedIn <span className="text-slate-400 normal-case ml-1">(Optional)</span></label>
-                    <input type="url" value={formData.linkedin_url} onChange={(e) => setFormData({...formData, linkedin_url: e.target.value})} placeholder="https://linkedin.com/company/..." className="w-full px-4 py-2 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" />
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2 flex items-center gap-1"><LinkIcon size={12}/> LinkedIn <span className="text-[#777777] normal-case ml-1">(Optional)</span></label>
+                    <input type="url" value={formData.linkedin_url} onChange={(e) => setFormData({...formData, linkedin_url: e.target.value})} placeholder="https://linkedin.com/company/..." className="hs-input w-full" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2 flex items-center gap-1"><Twitter size={12}/> Twitter / X <span className="text-slate-400 normal-case ml-1">(Optional)</span></label>
-                    <input type="url" value={formData.twitter_url} onChange={(e) => setFormData({...formData, twitter_url: e.target.value})} placeholder="https://twitter.com/..." className="w-full px-4 py-2 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" />
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2 flex items-center gap-1"><Twitter size={12}/> Twitter / X <span className="text-[#777777] normal-case ml-1">(Optional)</span></label>
+                    <input type="url" value={formData.twitter_url} onChange={(e) => setFormData({...formData, twitter_url: e.target.value})} placeholder="https://twitter.com/..." className="hs-input w-full" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2 flex items-center gap-1"><Github size={12}/> GitHub <span className="text-slate-400 normal-case ml-1">(Optional)</span></label>
-                    <input type="url" value={formData.github_url} onChange={(e) => setFormData({...formData, github_url: e.target.value})} placeholder="https://github.com/..." className="w-full px-4 py-2 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm" />
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2 flex items-center gap-1"><Github size={12}/> GitHub <span className="text-[#777777] normal-case ml-1">(Optional)</span></label>
+                    <input type="url" value={formData.github_url} onChange={(e) => setFormData({...formData, github_url: e.target.value})} placeholder="https://github.com/..." className="hs-input w-full" />
                   </div>
                 </div>
               </div>
@@ -951,20 +951,20 @@ useEffect(() => {
 
           {/* 🟢 TAB 2: REMOTE PREFERENCES */}
           {activeTab === 'remote' && (
-            <div className="bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 shadow-sm animate-in fade-in slide-in-from-right-8 duration-500">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
-                <Globe2 className="text-indigo-500" size={20} /> Remote Setup
+            <div className="bg-white border border-[#dddddd] rounded p-6 md:p-8 animate-in fade-in slide-in-from-right-8">
+              <h2 className="text-xl font-bold text-black mb-6">
+                <Globe2 className="text-[#0000cc]" size={20} /> Remote Setup
               </h2>
               
               <div className="space-y-6">
                 
                 {/* 1. TIMEZONE (Pehle se tha) */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">HQ / Primary Timezone</label>
+                  <label className="block text-xs font-bold text-[#555555] uppercase tracking-wider mb-2">HQ / Primary Timezone</label>
                   <select 
                     value={formData.timezone}
                     onChange={(e) => setFormData({...formData, timezone: e.target.value})}
-                    className="w-full md:w-1/2 px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors"
+                    className="hs-input w-full md:w-1/2 font-medium text-black"
                   >
                     <option value="US Pacific Time (PST)">US Pacific Time (PST)</option>
                     <option value="US Eastern Time (EST)">US Eastern Time (EST)</option>
@@ -975,10 +975,10 @@ useEffect(() => {
                 </div>
 
                 {/* 2. 🌍 HIRING COUNTRIES (NAYA MULTI-SELECT) */}
-                <div className="border-t border-slate-100 dark:border-slate-800 pt-6">
+                <div className="border-t border-[#dddddd] pt-6">
                   <div className="mb-4">
-                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Eligible Hiring Countries</label>
-                    <p className="text-sm text-slate-400">Select the countries where candidates must be located to apply. Select "Worldwide" if you hire anywhere.</p>
+                    <label className="block text-xs font-bold text-[#555555] uppercase tracking-wider mb-1">Eligible Hiring Countries</label>
+                    <p className="text-sm text-[#777777]">Select the countries where candidates must be located to apply. Select "Worldwide" if you hire anywhere.</p>
                   </div>
 
                   <div className="relative">
@@ -998,7 +998,7 @@ useEffect(() => {
                         
                         e.target.value = ""; // Reset dropdown
                       }}
-                      className="w-full md:w-1/2 px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors"
+                      className="hs-input w-full md:w-1/2 font-medium text-black"
                     >
                       <option value="">+ Add a Country...</option>
                       <option value="Worldwide">🌍 Worldwide (Anywhere)</option>
@@ -1011,8 +1011,8 @@ useEffect(() => {
                     </select>
                   </div>
 {/* --- 🕒 WORK STYLE & BENEFITS (NEW) --- */}
-                <div className="border-t border-slate-100 dark:border-slate-800 pt-6 mt-6">
-                  <h3 className="text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-5 flex items-center gap-2">
+                <div className="border-t border-[#dddddd] pt-6 mt-6">
+                  <h3 className="font-bold text-black mb-5">
                      Work Style & Benefits
                   </h3>
                   
@@ -1020,11 +1020,11 @@ useEffect(() => {
                     
                     {/* Work Style Dropdown */}
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Work Style <span className="text-slate-400 normal-case ml-1">(Optional)</span></label>
+                      <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Work Style <span className="text-[#777777] normal-case ml-1">(Optional)</span></label>
                       <select 
                         value={formData.work_style} 
                         onChange={(e) => setFormData({...formData, work_style: e.target.value})} 
-                        className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 transition-colors"
+                        className="hs-input w-full"
                       >
                         <option value="Flexible / Asynchronous">Flexible / Asynchronous</option>
                         <option value="Required Overlap (4+ hours)">Required Overlap (4+ hours)</option>
@@ -1034,11 +1034,11 @@ useEffect(() => {
 
                     {/* Equipment Dropdown */}
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Equipment <span className="text-slate-400 normal-case ml-1">(Optional)</span></label>
+                      <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Equipment <span className="text-[#777777] normal-case ml-1">(Optional)</span></label>
                       <select 
                         value={formData.equipment_allowance} 
                         onChange={(e) => setFormData({...formData, equipment_allowance: e.target.value})} 
-                        className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 transition-colors"
+                        className="hs-input w-full"
                       >
                         <option value="Laptop Provided">Company Laptop Provided</option>
                         <option value="Home Office Stipend">Home Office Setup Stipend</option>
@@ -1048,11 +1048,11 @@ useEffect(() => {
 
                     {/* Retreats Dropdown */}
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Company Retreats <span className="text-slate-400 normal-case ml-1">(Optional)</span></label>
+                      <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Company Retreats <span className="text-[#777777] normal-case ml-1">(Optional)</span></label>
                       <select 
                         value={formData.company_retreats} 
                         onChange={(e) => setFormData({...formData, company_retreats: e.target.value})} 
-                        className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 transition-colors"
+                        className="hs-input w-full"
                       >
                         <option value="No retreats currently">No retreats currently</option>
                         <option value="Annual paid retreats">Yes, Annual paid retreats</option>
@@ -1065,7 +1065,7 @@ useEffect(() => {
                   {/* 🟢 SELECTED COUNTRIES PILLS */}
                   <div className="flex flex-wrap gap-2 mt-4">
                     {formData.allowed_countries.length === 0 && (
-                        <span className="text-sm text-slate-400 italic">No restrictions (Worldwide default)</span>
+                        <span className="text-sm text-[#777777] italic">No restrictions (Worldwide default)</span>
                     )}
 
                     {formData.allowed_countries.map(country => {
@@ -1074,12 +1074,12 @@ useEffect(() => {
                         const flag = country === "Worldwide" ? "🌍" : (mapEntry?.flag || "📍");
 
                         return (
-                          <div key={country} className="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/50 rounded-lg text-sm font-bold shadow-sm animate-in fade-in zoom-in-95 duration-200">
+                          <div key={country} className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#eef4fb] text-[#0000cc] border border-[#999999] rounded-lg text-sm font-bold animate-in fade-in zoom-in-95">
                             <span>{flag}</span>
                             <span>{country}</span>
                             <button 
                                 onClick={() => setFormData({...formData, allowed_countries: formData.allowed_countries.filter(c => c !== country)})}
-                                className="ml-1 p-0.5 hover:bg-indigo-200 dark:hover:bg-indigo-800 rounded transition-colors text-indigo-500"
+                                className="ml-1 p-0.5 hover:bg-[#eef4fb] rounded text-[#0000cc]"
                             >
                                 <X size={14} />
                             </button>
@@ -1095,39 +1095,39 @@ useEffect(() => {
           )}
          {/* 🟢 TAB 3: INTEGRATIONS (OAUTH FREE & PROFESSIONAL) */}
           {activeTab === 'integrations' && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-500 relative pb-64">
+            <div className="space-y-6 animate-in fade-in slide-in-from-right-8 relative pb-64">
               
               {/* 🔒 THE VIP LOCK OVERLAY FOR INTEGRATIONS */}
               {!hasStartupAccess && (
-                <div className="absolute inset-0 z-50 bg-white/60 dark:bg-[#0B0F19]/70 backdrop-blur-[6px] flex flex-col items-center justify-center p-6 text-center rounded-3xl border border-slate-200/50 dark:border-slate-800/50">
-                   <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4 shadow-inner">
-                      <Lock className="text-indigo-500" size={24} />
+                <div className="absolute inset-0 z-50 bg-white/60 flex flex-col items-center justify-center p-6 text-center rounded border border-slate-200/50">
+                   <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4">
+                      <Lock className="text-[#0000cc]" size={24} />
                    </div>
-                   <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2 tracking-tight">Unlock Automations</h3>
-                   <p className="text-slate-500 dark:text-slate-400 mb-6 max-w-sm text-sm font-medium">
-                     Upgrade to the <strong className="text-indigo-600 dark:text-indigo-400">Startup Plan</strong> to automate interview scheduling.
+                   <h3 className="font-bold text-black mb-2">Unlock Automations</h3>
+                   <p className="text-[#555555] mb-6 max-w-sm text-sm font-medium">
+                     Upgrade to the <strong className="text-[#0000cc]">Startup Plan</strong> to automate interview scheduling.
                    </p>
                    
                    <div className="flex flex-col sm:flex-row items-center gap-3">
-                     <Link href="/employer/billing" className="px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-500/30 hover:bg-indigo-700 transition-all flex items-center gap-2 hover:-translate-y-0.5">
+                     <Link href="/employer/billing" className="hs-btn-green flex items-center gap-2">
                        <Sparkles size={16} /> Upgrade to Startup
                      </Link>
-                     <Link href="/blog/how-hireskys-ats-works#integrations" target="_blank" className="px-6 py-3 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center gap-2 hover:-translate-y-0.5 shadow-sm">
-                       <Info size={16} className="text-indigo-500" /> See How it Works
+                     <Link href="/blog/how-hireskys-ats-works#integrations" target="_blank" className="px-6 py-3 bg-white text-[#333333] border border-[#dddddd] rounded font-bold hover:bg-[#eef4fb] flex items-center gap-2">
+                       <Info size={16} className="text-[#0000cc]" /> See How it Works
                      </Link>
                    </div>
                 </div>
               )}
 
               {/* 🟢 ORIGINAL CONTENT */}
-              <div className={`bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm transition-all duration-300 ${!hasStartupAccess ? 'opacity-30 pointer-events-none select-none blur-[2px]' : ''}`}>
+              <div className={`bg-white border border-[#dddddd] rounded p-6 md:p-8${!hasStartupAccess ? 'opacity-30 pointer-events-none select-none' : ''}`}>
                 
                 {/* Header Section */}
-                <div className="mb-8 border-b border-slate-100 dark:border-slate-800 pb-6">
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                    <CalendarDays className="text-indigo-500" size={24} /> Automated Scheduling
+                <div className="mb-8 border-b border-[#dddddd] pb-6">
+                  <h2 className="text-xl font-bold text-black">
+                    <CalendarDays className="text-[#0000cc]" size={24} /> Automated Scheduling
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium max-w-2xl">
+                  <p className="text-sm text-[#555555] mt-2 font-medium max-w-2xl">
                     Add your booking link below. We'll generate a secure, personalized email and send it to candidates automatically whenever you move them to the "Interviewing" stage.
                   </p>
                 </div>
@@ -1135,128 +1135,128 @@ useEffect(() => {
                 <div className="space-y-8">
                   
                   {/* 🚀 STEP 1: BOOKING LINKS (Teeno cards ko ek group mein daal diya) */}
-                  <div className={`space-y-4 ${getHighlightClass(1)} p-4 -m-4 rounded-3xl`}>
-                    <h3 className="text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-2 flex items-center gap-2">
-                      <LinkIcon className="text-blue-500" size={16}/> 1. Choose Your Booking Tool
+                  <div className={`space-y-4${getHighlightClass(1)}p-4 -m-4 rounded`}>
+                    <h3 className="font-bold text-black mb-2">
+                      <LinkIcon className="text-[#0000cc]" size={16}/> 1. Choose Your Booking Tool
                     </h3>
                     
                     {/* CALENDLY CARD */}
-                    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B0F19] hover:border-blue-300 dark:hover:border-blue-700/50 hover:shadow-md transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                    <div className="p-5 rounded border border-[#dddddd] bg-white flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
                       <div className="flex items-center gap-4 w-full md:w-auto">
-                        <div className="w-14 h-14 bg-white dark:bg-[#151b2e] rounded-2xl flex items-center justify-center shadow-sm border border-slate-100 dark:border-slate-700/50 shrink-0">
+                        <div className="w-14 h-14 bg-white rounded flex items-center justify-center border border-[#dddddd] shrink-0">
                            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                               <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" fill="#006BFF"/>
                               <path d="M11 7C11 6.44772 11.4477 6 12 6C12.5523 6 13 6.44772 13 7V12.5L16.2929 15.7929C16.6834 16.1834 16.6834 16.8166 16.2929 17.2071C15.9024 17.5976 15.2692 17.5976 14.8787 17.2071L11.2929 13.6213C11.1054 13.4338 11 13.1795 11 12.9142V7Z" fill="white"/>
                            </svg>
                         </div>
                         <div className="flex-1 w-full">
-                          <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                            Calendly <span className="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-[10px] uppercase tracking-wider">Most Popular</span>
+                          <h3 className="font-bold text-black">
+                            Calendly <span className="px-2 py-0.5 rounded-md bg-[#eef4fb] text-[#0000cc] text-[10px] uppercase tracking-wider">Most Popular</span>
                           </h3>
-                          <p className="text-sm font-medium text-slate-500 mt-1">Paste your booking link to automatically schedule interviews.</p>
+                          <p className="text-sm font-medium text-[#555555] mt-1">Paste your booking link to automatically schedule interviews.</p>
                         </div>
                       </div>
                       <div className="w-full md:w-1/3 mt-3 md:mt-0 relative group">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                          <LinkIcon className="h-4 w-4 text-slate-400" />
+                          <LinkIcon className="h-4 w-4 text-[#777777]" />
                         </div>
-                        <input type="url" value={formData.calendly_url} onChange={(e) => setFormData({...formData, calendly_url: e.target.value})} placeholder="https://calendly.com/your-link" className="w-full pl-9 pr-4 py-2.5 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" />
+                        <input type="url" value={formData.calendly_url} onChange={(e) => setFormData({...formData, calendly_url: e.target.value})} placeholder="https://calendly.com/your-link" className="hs-input w-full pl-9 pr-4" />
                       </div>
                     </div>
 
                     {/* CAL.COM CARD */}
-                    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B0F19] hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                    <div className="p-5 rounded border border-[#dddddd] bg-white hover:border-slate-400 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
                       <div className="flex items-center gap-4 w-full md:w-auto">
-                        <div className="w-14 h-14 bg-black dark:bg-[#151b2e] rounded-2xl flex items-center justify-center shadow-sm border border-slate-800 dark:border-slate-700/50 shrink-0">
+                        <div className="w-14 h-14 bg-black rounded flex items-center justify-center border border-[#dddddd] shrink-0">
                            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                               <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM6.5 12C6.5 8.96243 8.96243 6.5 12 6.5C13.6845 6.5 15.1915 7.25883 16.1953 8.44185L14.7811 9.85607C14.103 9.02293 13.1042 8.5 12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5C13.1042 15.5 14.103 14.9771 14.7811 14.1439L16.1953 15.5582C15.1915 16.7412 13.6845 17.5 12 17.5C8.96243 17.5 6.5 15.0376 6.5 12Z" fill="white"/>
                            </svg>
                         </div>
                         <div className="flex-1 w-full">
-                          <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                            Cal.com <span className="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] uppercase tracking-wider font-bold">Open Source</span>
+                          <h3 className="font-bold text-black">
+                            Cal.com <span className="px-2 py-0.5 rounded-md bg-[#eef4fb] text-[#333333] text-[10px] uppercase tracking-wider font-bold">Open Source</span>
                           </h3>
-                          <p className="text-sm font-medium text-slate-500 mt-1">The modern scheduling alternative. Drop your link here.</p>
+                          <p className="text-sm font-medium text-[#555555] mt-1">The modern scheduling alternative. Drop your link here.</p>
                         </div>
                       </div>
                       <div className="w-full md:w-1/3 mt-3 md:mt-0 relative group">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                          <LinkIcon className="h-4 w-4 text-slate-400" />
+                          <LinkIcon className="h-4 w-4 text-[#777777]" />
                         </div>
-                        <input type="url" value={formData.cal_url} onChange={(e) => setFormData({...formData, cal_url: e.target.value})} placeholder="https://cal.com/your-link" className="w-full pl-9 pr-4 py-2.5 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-500 transition-colors" />
+                        <input type="url" value={formData.cal_url} onChange={(e) => setFormData({...formData, cal_url: e.target.value})} placeholder="https://cal.com/your-link" className="hs-input w-full pl-9 pr-4" />
                       </div>
                     </div>
 
                     {/* CUSTOM BOOKING LINK CARD */}
-                    <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B0F19] hover:border-purple-300 dark:hover:border-purple-700/50 hover:shadow-md transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                    <div className="p-5 rounded border border-[#dddddd] bg-white flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
                       <div className="flex items-center gap-4 w-full md:w-auto">
-                        <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-md shrink-0">
-                           <LinkIcon className="text-white w-6 h-6" />
+                        <div className="w-14 h-14 rounded flex items-center justify-center shrink-0">
+                           <LinkIcon className="text-black w-6 h-6" />
                         </div>
                         <div className="flex-1 w-full">
-                          <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                            Custom Link <span className="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-[10px] uppercase tracking-wider font-bold">Universal</span>
+                          <h3 className="font-bold text-black">
+                            Custom Link <span className="px-2 py-0.5 rounded-md bg-[#eef4fb] text-[#0000cc] text-[10px] uppercase tracking-wider font-bold">Universal</span>
                           </h3>
-                          <p className="text-sm font-medium text-slate-500 mt-1">Using HubSpot, TidyCal, or Zoho? Paste any scheduling link here.</p>
+                          <p className="text-sm font-medium text-[#555555] mt-1">Using HubSpot, TidyCal, or Zoho? Paste any scheduling link here.</p>
                         </div>
                       </div>
                       <div className="w-full md:w-1/3 mt-3 md:mt-0 relative group">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                          <Globe2 className="h-4 w-4 text-slate-400" />
+                          <Globe2 className="h-4 w-4 text-[#777777]" />
                         </div>
-                        <input type="url" value={formData.custom_booking_url} onChange={(e) => setFormData({...formData, custom_booking_url: e.target.value})} placeholder="https://your-booking-tool.com/link" className="w-full pl-9 pr-4 py-2.5 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors" />
+                        <input type="url" value={formData.custom_booking_url} onChange={(e) => setFormData({...formData, custom_booking_url: e.target.value})} placeholder="https://your-booking-tool.com/link" className="hs-input w-full pl-9 pr-4" />
                       </div>
                     </div>
                     {renderTourTooltip(1)}
                   </div>
 
                   {/* 🚀 STEP 2: EMAIL TEMPLATE CUSTOMIZATION */}
-                  <div className={`border-t border-slate-200 dark:border-slate-800 pt-8 p-4 -mx-4 rounded-3xl ${getHighlightClass(2)}`}>
+                  <div className={`border-t border-[#dddddd] pt-8 p-4 -mx-4 rounded${getHighlightClass(2)}`}>
                     <div className="mb-6">
-                      <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                        <Code2 className="text-fuchsia-500" size={20} /> 2. Custom Email Template
+                      <h3 className="font-bold text-black">
+                        <Code2 className="text-[#333333]" size={20} /> 2. Custom Email Template
                       </h3>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                      <p className="text-sm text-[#555555] mt-1">
                         Personalize the email that gets sent when you move a candidate to the "Interviewing" stage. 
                       </p>
                     </div>
-                    <div className="bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 relative">
-                      <div className="flex flex-wrap items-center gap-2 mb-4 p-3 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/50 rounded-xl">
-                        <span className="text-xs font-bold text-indigo-800 dark:text-indigo-300 mr-2">Smart Variables:</span>
-                        <code className="text-[10px] font-bold px-2 py-1 bg-white dark:bg-[#111625] text-indigo-600 dark:text-indigo-400 rounded-lg shadow-sm border border-indigo-100 dark:border-indigo-800">{"{{candidate_name}}"}</code>
-                        <code className="text-[10px] font-bold px-2 py-1 bg-white dark:bg-[#111625] text-indigo-600 dark:text-indigo-400 rounded-lg shadow-sm border border-indigo-100 dark:border-indigo-800">{"{{job_title}}"}</code>
-                        <code className="text-[10px] font-bold px-2 py-1 bg-white dark:bg-[#111625] text-indigo-600 dark:text-indigo-400 rounded-lg shadow-sm border border-indigo-100 dark:border-indigo-800">{"{{company_name}}"}</code>
+                    <div className="bg-white border border-[#dddddd] rounded p-5 relative">
+                      <div className="flex flex-wrap items-center gap-2 mb-4 p-3 bg-[#eef4fb] border border-[#999999] rounded">
+                        <span className="text-xs font-bold text-indigo-800 mr-2">Smart Variables:</span>
+                        <code className="text-[10px] font-bold px-2 py-1 bg-white text-[#0000cc] rounded-lg border border-[#999999]">{"{{candidate_name}}"}</code>
+                        <code className="text-[10px] font-bold px-2 py-1 bg-white text-[#0000cc] rounded-lg border border-[#999999]">{"{{job_title}}"}</code>
+                        <code className="text-[10px] font-bold px-2 py-1 bg-white text-[#0000cc] rounded-lg border border-[#999999]">{"{{company_name}}"}</code>
                       </div>
                       <textarea 
                         value={formData.interview_template}
                         onChange={(e) => setFormData({...formData, interview_template: e.target.value})}
                         placeholder="Hi {{candidate_name}},&#10;&#10;Congratulations! We would like to invite you for an interview for the {{job_title}} position at {{company_name}}.&#10;&#10;Please select a date and time that works best for you.&#10;&#10;Looking forward to speaking with you!"
-                        className="w-full h-48 px-4 py-3 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-fuchsia-500 focus:ring-1 focus:ring-fuchsia-500 transition-colors resize-none custom-scrollbar"
+                        className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black resize-none custom-scrollbar"
                       />
-                      <p className="text-[10px] font-medium text-slate-400 mt-2 text-right flex items-center justify-end gap-1">
+                      <p className="text-[10px] font-medium text-[#777777] mt-2 text-right flex items-center justify-end gap-1">
                         <Info size={12}/> The booking link button will be attached automatically at the bottom.
                       </p>
                     </div>
                     {renderTourTooltip(2)}
                   </div>
 {/* 🚀 ANTI-GHOSTING: REJECTION EMAIL TEMPLATE */}
-                    <div className="mt-10 border-t border-slate-100 dark:border-slate-800/50 pt-8">
+                    <div className="mt-10 border-t border-[#dddddd] pt-8">
                       <div className="mb-6">
-                        <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                          <Mail className="text-rose-500" size={20} /> Rejection Email Template <span className="px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 text-[10px] uppercase tracking-wider font-bold">Anti-Ghosting</span>
+                        <h3 className="font-bold text-black">
+                          <Mail className="text-[#333333]" size={20} /> Rejection Email Template <span className="px-2 py-0.5 rounded-md bg-[#eef4fb] text-[#333333] text-[10px] uppercase tracking-wider font-bold">Anti-Ghosting</span>
                         </h3>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        <p className="text-sm text-[#555555] mt-1">
                           Send a polite closure email automatically when you move a candidate to the "Rejected" stage. Keeps your employer brand strong!
                         </p>
                       </div>
 
-                      <div className="bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 relative">
+                      <div className="bg-white border border-[#dddddd] rounded p-5 relative">
                         {/* Helper Variables Box */}
-                        <div className="flex flex-wrap items-center gap-2 mb-4 p-3 bg-rose-50 dark:bg-rose-900/20 border border-rose-100 dark:border-rose-800/50 rounded-xl">
-                          <span className="text-xs font-bold text-rose-800 dark:text-rose-300 mr-2">Smart Variables:</span>
-                          <code className="text-[10px] font-bold px-2 py-1 bg-white dark:bg-[#111625] text-rose-600 dark:text-rose-400 rounded-lg shadow-sm border border-rose-100 dark:border-rose-800">{"{{candidate_name}}"}</code>
-                          <code className="text-[10px] font-bold px-2 py-1 bg-white dark:bg-[#111625] text-rose-600 dark:text-rose-400 rounded-lg shadow-sm border border-rose-100 dark:border-rose-800">{"{{job_title}}"}</code>
-                          <code className="text-[10px] font-bold px-2 py-1 bg-white dark:bg-[#111625] text-rose-600 dark:text-rose-400 rounded-lg shadow-sm border border-rose-100 dark:border-rose-800">{"{{company_name}}"}</code>
+                        <div className="flex flex-wrap items-center gap-2 mb-4 p-3 bg-[#eef4fb] border border-rose-100 rounded">
+                          <span className="text-xs font-bold text-rose-800 mr-2">Smart Variables:</span>
+                          <code className="text-[10px] font-bold px-2 py-1 bg-white text-[#333333] rounded-lg border border-rose-100">{"{{candidate_name}}"}</code>
+                          <code className="text-[10px] font-bold px-2 py-1 bg-white text-[#333333] rounded-lg border border-rose-100">{"{{job_title}}"}</code>
+                          <code className="text-[10px] font-bold px-2 py-1 bg-white text-[#333333] rounded-lg border border-rose-100">{"{{company_name}}"}</code>
                         </div>
 
                         {/* Textarea */}
@@ -1264,7 +1264,7 @@ useEffect(() => {
                           value={formData.rejection_template}
                           onChange={(e) => setFormData({...formData, rejection_template: e.target.value})}
                           placeholder="Hi {{candidate_name}},&#10;&#10;Thank you for taking the time to apply for the {{job_title}} position at {{company_name}}.&#10;&#10;While we were impressed by your background, we have decided to move forward with other candidates whose experience better aligns with our current needs.&#10;&#10;We wish you the best of luck in your job search!"
-                          className="w-full h-48 px-4 py-3 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500 transition-colors resize-none custom-scrollbar"
+                          className="border border-[#999999] rounded px-3 py-2 w-full bg-white text-black resize-none custom-scrollbar"
                         />
                       </div>
                     </div>
@@ -1274,27 +1274,27 @@ useEffect(() => {
           )}
           {/* 🟢 TAB 4: TEAM ACCESS (MULTI-USER) */}
           {activeTab === 'team' && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-500 relative">
+            <div className="space-y-6 animate-in fade-in slide-in-from-right-8 relative">
               
               {/* 🔒 THE VIP LOCK OVERLAY FOR TEAM */}
               {!hasScaleAccess && (
-                <div className="absolute inset-0 z-50 bg-white/60 dark:bg-[#0B0F19]/70 backdrop-blur-[6px] flex flex-col items-center justify-center p-6 text-center rounded-3xl border border-slate-200/50 dark:border-slate-800/50">
-                   <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4 shadow-inner">
-                      <Lock className="text-fuchsia-500" size={24} />
+                <div className="absolute inset-0 z-50 bg-white/60 flex flex-col items-center justify-center p-6 text-center rounded border border-slate-200/50">
+                   <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-4">
+                      <Lock className="text-[#333333]" size={24} />
                    </div>
-                   <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2 tracking-tight">Unlock Team Collaboration</h3>
-                   <p className="text-slate-500 dark:text-slate-400 mb-6 max-w-sm text-sm font-medium">
-                     Upgrade to the <strong className="text-fuchsia-600 dark:text-fuchsia-400">Scale Plan</strong> to invite recruiters and hiring managers to your workspace.
+                   <h3 className="font-bold text-black mb-2">Unlock Team Collaboration</h3>
+                   <p className="text-[#555555] mb-6 max-w-sm text-sm font-medium">
+                     Upgrade to the <strong className="text-[#333333]">Scale Plan</strong> to invite recruiters and hiring managers to your workspace.
                    </p>
                    
                    {/* 🟢 NAYA JADOO: 2 Buttons (Upgrade + Learn) */}
                    <div className="flex flex-col sm:flex-row items-center gap-3">
-                     <Link href="/employer/billing" className="px-6 py-3 bg-fuchsia-600 text-white rounded-xl font-bold shadow-lg shadow-fuchsia-500/30 hover:bg-fuchsia-700 transition-all flex items-center gap-2 hover:-translate-y-0.5">
+                     <Link href="/employer/billing" className="px-6 py-3 bg-fuchsia-600 text-black rounded font-bold hover:bg-fuchsia-700 flex items-center gap-2">
                        <Sparkles size={16} /> Upgrade to Scale
                      </Link>
                      
-                     <Link href="/blog/how-hireskys-ats-works#team-access" target="_blank" className="px-6 py-3 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center gap-2 hover:-translate-y-0.5 shadow-sm">
-                       <Info size={16} className="text-fuchsia-500" /> See How it Works
+                     <Link href="/blog/how-hireskys-ats-works#team-access" target="_blank" className="px-6 py-3 bg-white text-[#333333] border border-[#dddddd] rounded font-bold hover:bg-[#eef4fb] flex items-center gap-2">
+                       <Info size={16} className="text-[#333333]" /> See How it Works
                      </Link>
                    </div>
 
@@ -1302,44 +1302,44 @@ useEffect(() => {
               )}
 
               {/* 🟢 ORIGINAL CONTENT (Blur agar access nahi) */}
-              <div className={`bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm transition-all duration-300 ${!hasScaleAccess ? 'opacity-30 pointer-events-none select-none blur-[2px]' : ''}`}>
+              <div className={`bg-white border border-[#dddddd] rounded p-6 md:p-8${!hasScaleAccess ? 'opacity-30 pointer-events-none select-none' : ''}`}>
                 <div className="mb-6">
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                    <Users className="text-indigo-500" size={24} /> Team Collaboration
+                  <h2 className="text-xl font-bold text-black">
+                    <Users className="text-[#0000cc]" size={24} /> Team Collaboration
                   </h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium max-w-2xl">
+                  <p className="text-sm text-[#555555] mt-2 font-medium max-w-2xl">
                     Invite recruiters, hiring managers, or team leads to collaborate on your hiring pipeline.
                   </p>
                 </div>
 
                 {/* 🚀 Invite Form */}
-                <div className="flex flex-col md:flex-row gap-4 p-5 bg-slate-50 dark:bg-[#0B0F19] border border-slate-200 dark:border-slate-800 rounded-2xl mb-8">
+                <div className="flex flex-col md:flex-row gap-4 p-5 bg-white border border-[#dddddd] rounded mb-8">
                   <div className="flex-1">
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Email Address</label>
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Email Address</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Mail className="h-4 w-4 text-slate-400" />
+                        <Mail className="h-4 w-4 text-[#777777]" />
                       </div>
                       <input 
                         type="email" 
                         value={inviteEmail}
                         onChange={(e) => setInviteEmail(e.target.value)}
                         placeholder="colleague@company.com" 
-                        className="w-full pl-9 pr-4 py-2.5 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
+                        className="hs-input w-full pl-9 pr-4"
                       />
                     </div>
                   </div>
                   
                   <div className="w-full md:w-48">
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Role</label>
+                    <label className="block text-xs font-bold text-[#555555] uppercase mb-2">Role</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Shield className="h-4 w-4 text-slate-400" />
+                        <Shield className="h-4 w-4 text-[#777777]" />
                       </div>
                       <select 
                         value={inviteRole}
                         onChange={(e) => setInviteRole(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2.5 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors appearance-none"
+                        className="hs-input w-full pl-9 pr-4 appearance-none"
                       >
                         <option value="admin">Admin</option>
                         <option value="interviewer">Interviewer</option>
@@ -1351,7 +1351,7 @@ useEffect(() => {
                     <button 
   onClick={handleInviteTeamMember}
   disabled={!inviteEmail || isInviting}
-  className="w-full h-[42px] px-6 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+  className="hs-btn-green w-full disabled:bg-[#cccccc] flex items-center justify-center gap-2"
 >
   {isInviting ? <Loader2 size={16} className="animate-spin" /> : <UserPlus size={16} />}
   Send Invite
@@ -1361,46 +1361,46 @@ useEffect(() => {
 
                 {/* 🚀 Team List UI (Dummy for now) */}
                 <div>
-                  <h3 className="text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-4 border-b border-slate-100 dark:border-slate-800 pb-2">Active & Pending Members</h3>
+                  <h3 className="font-bold text-black mb-4">Active & Pending Members</h3>
                   
                   <div className="space-y-3">
                     {/* Owner Badge (Hamesha top par) */}
-                    <div className="flex items-center justify-between p-4 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+                    <div className="flex items-center justify-between p-4 bg-white border border-[#dddddd] rounded">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-lg">
+                        <div className="w-10 h-10 rounded-full flex items-center justify-center text-black font-bold text-lg">
                           {user?.email?.charAt(0).toUpperCase()}
                         </div>
                         <div>
-                          <p className="font-bold text-slate-900 dark:text-white text-sm">{user?.email}</p>
-                          <p className="text-xs text-slate-500 font-medium mt-0.5">Workspace Owner</p>
+                          <p className="font-bold text-black text-sm">{user?.email}</p>
+                          <p className="text-xs text-[#555555] font-medium mt-0.5">Workspace Owner</p>
                         </div>
                       </div>
-                      <span className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-700">
+                      <span className="px-2.5 py-1 bg-white text-[#555555] text-xs font-bold rounded-lg border border-[#dddddd]">
                         Owner
                       </span>
                     </div>
 
                     {/* 🟢 Loader */}
-                    {fetchingTeam && <div className="text-center py-4"><Loader2 className="animate-spin text-indigo-500 mx-auto" size={24}/></div>}
+                    {fetchingTeam && <div className="text-center py-4"><Loader2 className="animate-spin text-[#0000cc] mx-auto" size={24}/></div>}
 
                     {/* 🟢 Real Team Members List */}
                     {!fetchingTeam && teamMembers.map((member) => (
-                      <div key={member.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white dark:bg-[#111625] border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm gap-4 animate-in fade-in zoom-in-95 duration-200">
+                      <div key={member.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-[#dddddd] rounded gap-4 animate-in fade-in zoom-in-95">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 font-bold text-lg border border-slate-200 dark:border-slate-700">
+                          <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#555555] font-bold text-lg border border-[#dddddd]">
                             {member.email.charAt(0).toUpperCase()}
                           </div>
                           <div>
-                            <p className="font-bold text-slate-900 dark:text-white text-sm">{member.email}</p>
-                            <p className="text-xs text-slate-500 font-medium mt-0.5 capitalize">{member.role}</p>
+                            <p className="font-bold text-black text-sm">{member.email}</p>
+                            <p className="text-xs text-[#555555] font-medium mt-0.5 capitalize">{member.role}</p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-3 self-end sm:self-auto">
-                          <span className={`px-2.5 py-1 text-[10px] uppercase tracking-wider font-black rounded-lg border ${
+                          <span className={`px-2.5 py-1 text-[10px] uppercase tracking-wider font-bold rounded-lg border${
                             member.status === 'active' 
-                              ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50'
-                              : 'bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800/50'
+                              ? 'bg-[#eef4fb] text-[#008000] border-emerald-200'
+                              : 'bg-[#eef4fb] text-[#333333] border-amber-200'
                           }`}>
                             {member.status}
                           </span>
@@ -1408,7 +1408,7 @@ useEffect(() => {
                           <button 
                             onClick={() => handleRemoveMember(member.id)}
                             title="Remove Member"
-                            className="p-2 text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30 hover:text-rose-600 dark:hover:text-rose-300 rounded-lg transition-colors border border-transparent hover:border-rose-200 dark:hover:border-rose-800/50"
+                            className="p-2 text-rose-400 hover:bg-rose-50 hover:text-rose-600 rounded-lg border border-transparent hover:border-rose-200"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -1418,9 +1418,9 @@ useEffect(() => {
 
                     {/* Empty State */}
                     {!fetchingTeam && teamMembers.length === 0 && (
-                      <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
-                        <Users className="mx-auto text-slate-300 dark:text-slate-700 mb-2" size={32} />
-                        <p className="text-sm font-bold text-slate-500">No team members invited yet.</p>
+                      <div className="text-center py-8 border-2 border-dashed border-[#dddddd] rounded">
+                        <Users className="mx-auto text-[#777777] mb-2" size={32} />
+                        <p className="text-sm font-bold text-[#555555]">No team members invited yet.</p>
                       </div>
                     )}
                   </div>
@@ -1435,7 +1435,7 @@ useEffect(() => {
             <button 
               onClick={handleSave}
               disabled={saving}
-              className="flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-500/30"
+              className="hs-btn-green flex items-center gap-2 disabled:bg-[#cccccc]"
             >
               {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
               {saving ? 'Saving...' : 'Save Changes'}
@@ -1446,30 +1446,30 @@ useEffect(() => {
       </div>
       {/* 🟢 CUSTOM POPUP MODAL (Alerts & Confirms) */}
       {popup.isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-[#111625] w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 animate-in fade-in">
+          <div className="bg-white w-full max-w-md rounded border border-[#dddddd] flex flex-col overflow-hidden animate-in zoom-in-95">
             
             {/* Modal Content */}
             <div className="p-6 flex flex-col items-center text-center">
               {/* Icon */}
-              <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 ${
+              <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4${
                 popup.type === 'confirm' 
-                  ? 'bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400' 
-                  : 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400'
+                  ? 'bg-[#eef4fb] text-[#333333]' 
+                  : 'bg-[#eef4fb] text-[#333333]'
               }`}>
                 {popup.type === 'confirm' ? <AlertTriangle size={32} /> : <Info size={32} />}
               </div>
               
               {/* Title & Message */}
-              <h3 className="text-xl font-black text-slate-900 dark:text-white mb-2">{popup.title}</h3>
-              <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{popup.message}</p>
+              <h3 className="font-bold text-black mb-2">{popup.title}</h3>
+              <p className="text-sm font-medium text-[#555555]">{popup.message}</p>
             </div>
 
             {/* Modal Actions */}
-            <div className="p-4 md:px-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+            <div className="p-4 md:px-6 bg-white border-t border-[#dddddd] flex items-center justify-end gap-3">
               <button 
                 onClick={closePopup}
-                className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-[#111625] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl transition-colors"
+                className="px-5 py-2.5 text-sm font-bold text-[#555555] bg-white hover:bg-[#eef4fb] border border-[#dddddd] rounded"
               >
                 {popup.type === 'confirm' ? 'Cancel' : 'Okay'}
               </button>
@@ -1480,7 +1480,7 @@ useEffect(() => {
                     if (popup.onConfirm) popup.onConfirm();
                     closePopup();
                   }}
-                  className="px-5 py-2.5 text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-md shadow-rose-500/20 rounded-xl transition-all hover:-translate-y-0.5"
+                  className="px-5 py-2.5 text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 rounded"
                 >
                   Yes, do it
                 </button>

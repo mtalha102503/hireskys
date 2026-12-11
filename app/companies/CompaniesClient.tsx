@@ -5,15 +5,6 @@ import { searchCompanies } from '@/lib/typesenseCompanies';   // 👈 YE LINE AD
 import { getLiveActiveJobCounts } from '@/lib/companyJobCounts';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import { 
-  ArrowDownAZ, 
-  ArrowUpZA, 
-  Rocket, 
-  BriefcaseBusiness, 
-  DollarSign, 
-  ChevronDown,
-  Plus
-} from 'lucide-react';
 
 // data/countries.ts
 export const COUNTRIES = [
@@ -235,12 +226,12 @@ export default function CompaniesClient({
   const [countrySearch, setCountrySearch] = useState("");
   const isFirstRender = useRef(true);
  
-  const sortOptionsData: Record<string, { text: string; icon: React.ReactNode }> = {
-    'a-z': { text: 'Alphabetical (A-Z)', icon: <ArrowDownAZ className="w-4 h-4 text-gray-500" /> },
-    'z-a': { text: 'Alphabetical (Z-A)', icon: <ArrowUpZA className="w-4 h-4 text-gray-500" /> },
-    'newest': { text: 'Newest Arrivals', icon: <Rocket className="w-4 h-4 text-gray-500" /> },
-    'most-jobs': { text: 'Most Jobs Posted', icon: <BriefcaseBusiness className="w-4 h-4 text-gray-500" /> },
-    'highest-salary': { text: 'Highest Salaries', icon: <DollarSign className="w-4 h-4 text-gray-500" /> }
+  const sortOptionsData: Record<string, { text: string }> = {
+    'a-z': { text: 'Alphabetical (A-Z)' },
+    'z-a': { text: 'Alphabetical (Z-A)' },
+    'newest': { text: 'Newest Arrivals' },
+    'most-jobs': { text: 'Most Jobs Posted' },
+    'highest-salary': { text: 'Highest Salaries' }
   };
   
   const LIMIT = 30;
@@ -300,222 +291,145 @@ useEffect(() => {
     <>
       <Navbar />
 
-      <div className="min-h-screen bg-gray-50 dark:bg-[#0b0f19] py-16 px-4 sm:px-6 lg:px-8 font-sans transition-colors duration-300">
-        <div className="max-w-7xl mx-auto">
-          
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-              Discover <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">Top Companies</span>
-            </h1>
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Explore <span className="font-extrabold text-2xl text-indigo-600 dark:text-indigo-400">{totalCompanies > 0 ? totalCompanies : '...'}</span> global companies and startups hiring the best remote talent right now.
-            </p>
-            <div className="mt-8 flex justify-center animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <Link 
-              href="/add-company" // 👈 Isko apne Contact ya Form wale page ke link se replace kar lena
-                className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-sm md:text-base font-bold rounded-xl shadow-lg hover:shadow-indigo-500/25 transition-all transform hover:-translate-y-1"
-              >
-                <Plus size={18} strokeWidth={3} />
-                Add Your Company
-              </Link>
-            </div>
-          </div>
-          
-          <div className="flex justify-end mb-6">
-            
-            <div className="relative inline-block text-left z-20">
-              <div className="flex flex-col sm:flex-row items-end sm:items-center gap-4">
-                
-                {/* 🌍 Location Filter */}
-                <div className="relative inline-block text-left z-30">
-                  <div className="flex items-center gap-2">
-                      <label className="text-sm font-medium text-gray-600 dark:text-gray-400">Location:</label>
-                      <button 
-                          onClick={() => setShowCountryDropdown(!showCountryDropdown)}
-                          className="flex items-center gap-2 pl-3 pr-10 py-2.5 text-sm border border-gray-300 dark:border-gray-700 rounded-xl bg-white dark:bg-[#131b2b] text-gray-900 dark:text-white shadow-sm cursor-pointer min-w-56 relative"
-                      >
-                          🌍 {filterCountry === 'All' ? 'Any Country' : filterCountry}
-                          <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                      </button>
-                  </div>
+      <div className="hs-wrap py-6">
+        <h1 className="hs-h1">
+          Discover Top Companies
+        </h1>
+        <p className="mt-2">
+          Explore <strong>{totalCompanies > 0 ? totalCompanies : '...'}</strong> global companies and startups hiring the best remote talent right now.
+        </p>
+        <p className="mt-3">
+          <Link href="/add-company" className="hs-btn-orange">
+            Add Your Company
+          </Link>
+        </p>
 
-                  {showCountryDropdown && (
-                      <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-[#131b2b] border border-gray-200 dark:border-gray-800 rounded-xl shadow-xl z-50 overflow-hidden">
-                         {/* 1. Yeh raha aapka Search Bar (Input) */}
-<div className="p-2 border-b border-gray-100 dark:border-gray-800">
-    <input 
-        type="text"
-        placeholder="Search country..."
-        className="w-full px-3 py-2 text-sm bg-gray-50 dark:bg-[#0b0f19] border-none rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none"
-        value={countrySearch}
-        onChange={(e) => setCountrySearch(e.target.value)} // User jo type karega wo state mein save hoga
-    />
-</div>
-
-<ul className="max-h-60 overflow-y-auto p-1 custom-scrollbar">
-    <li onClick={() => { setFilterCountry('All'); setShowCountryDropdown(false); }} className="p-3 text-sm hover:bg-gray-100 dark:hover:bg-[#1a2333] cursor-pointer rounded-lg text-gray-800 dark:text-gray-200">
-      Any Country
-    </li>
-    
-    {/* 2. Aur yeh dekhein FILTER lagaya hua hai! Jo type hoga sirf wahi country bachegi */}
-    {COUNTRIES.filter(c => c.name.toLowerCase().includes(countrySearch.toLowerCase())).map((c) => (
-        <li 
-            key={c.name}
-            onClick={() => { setFilterCountry(c.name); setShowCountryDropdown(false); }}
-            className="flex items-center gap-2 p-3 text-sm hover:bg-gray-100 dark:hover:bg-[#1a2333] cursor-pointer rounded-lg text-gray-800 dark:text-gray-200"
-        >
-            <span>{c.flag}</span> {c.name}
-        </li>
-    ))}
-</ul>
-                      </div>
-                  )}
-                </div>
-
-                {/* 🔽 Sort Options */}
-                <div className="flex items-center gap-2">
-                  <label htmlFor="sort-filter" className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                    Sort by:
-                  </label>
-                  <div className="relative">
-                    <button 
-                      onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                      className="flex items-center gap-2 pl-3 pr-10 py-2.5 text-sm border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded-xl bg-white dark:bg-[#131b2b] text-gray-900 dark:text-white shadow-sm cursor-pointer min-w-56"
-                    >
-                      {sortOptionsData[sortOption].icon}
-                      {sortOptionsData[sortOption].text}
-                      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                    </button>
-
-                    <ul 
-                      className={`absolute right-0 top-full mt-2 w-full p-2 bg-white dark:bg-[#131b2b] border border-gray-200 dark:border-gray-800 rounded-xl shadow-lg transform transition-all duration-300 ease-out z-20 ${
-                        isDropdownOpen ? 'opacity-100 scale-100 pointer-events-auto' : 'opacity-0 scale-95 pointer-events-none'
-                      }`}
-                    >
-                      {Object.entries(sortOptionsData).map(([key, data]) => (
-                        <li key={key}>
-                          <button 
-                            onClick={() => {
-                              setSortOption(key);
-                              setIsDropdownOpen(false);
-                            }}
-                            className="flex items-center gap-2 w-full p-3 text-left text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#1a2333] rounded-lg transition-colors"
-                          >
-                            {data.icon}
-                            {data.text}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
+        <div className="hs-toolbar mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {/* Location Filter */}
+          <div className="relative">
+            <div className="flex items-center gap-2">
+              <label>Location:</label>
+              <div className="w-56">
+                <button
+                  onClick={() => setShowCountryDropdown(!showCountryDropdown)}
+                  className="hs-input text-left truncate cursor-pointer"
+                >
+                  {filterCountry === 'All' ? 'Any Country' : filterCountry} ▾
+                </button>
               </div>
             </div>
-            
-            {isDropdownOpen && <div className="fixed inset-0 z-10" onClick={() => setIsDropdownOpen(false)}></div>}
-            {showCountryDropdown && <div className="fixed inset-0 z-10" onClick={() => setShowCountryDropdown(false)}></div>}
-          </div>
 
-          <div className="flex flex-col gap-6 max-w-5xl mx-auto">
-            {companies.map((company, index) => (
-              <div 
-                key={`${company.slug}-${index}`} 
-                className="group flex flex-col sm:flex-row bg-white dark:bg-[#131b2b] rounded-2xl p-6 border border-gray-200 dark:border-gray-800 hover:border-indigo-500/50 hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(79,70,229,0.15)] hover:-translate-y-1 transition-all duration-300 relative gap-6 items-start"
-              >
-                {/* 1. Left: Smart Logo */}
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-50 dark:bg-[#0b0f19] border border-gray-100 dark:border-gray-800 p-2.5 flex-shrink-0 overflow-hidden flex items-center justify-center mt-1">
-                  {company.logo_url ? (
-                    <img src={company.logo_url} alt={`${company.name} logo`} className="w-full h-full object-contain rounded-lg" />
-                  ) : (
-                    <span className="text-2xl font-bold text-gray-400 dark:text-gray-600">{company.name.charAt(0)}</span>
-                  )}
+            {showCountryDropdown && (
+              <div className="absolute left-0 mt-1 w-64 bg-white border border-[#999999] z-50">
+                <div className="p-2 border-b border-[#dddddd]">
+                  <input
+                    type="text"
+                    placeholder="Search country..."
+                    className="hs-input"
+                    value={countrySearch}
+                    onChange={(e) => setCountrySearch(e.target.value)}
+                  />
                 </div>
-
-                {/* 2. Middle: Details */}
-                <div className="flex-1 flex flex-col w-full">
-                  <div className="flex flex-wrap items-center gap-3 mb-1.5">
-                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                      {company.name}
-                      {company.verified && (
-                        <svg className="w-5 h-5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"></path>
-                        </svg>
-                      )}
-                    </h3>
-                    <span className="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
-                      • {company.industry || "Tech & Innovation"}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 dark:bg-gray-800/80 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700">
-                      📍 {company.location || "Remote / Global"}
-                    </span>
-                  </div>
-
-                  <p className="text-gray-600 dark:text-gray-300 text-[14px] leading-relaxed line-clamp-2">
-                    {company.description || `Join ${company.name} and work on exciting new projects with a dynamic global team.`}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-gray-100 dark:border-gray-800/60">
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-indigo-50 dark:bg-indigo-500/10 rounded-lg border border-indigo-100 dark:border-indigo-500/20">
-                      <BriefcaseBusiness className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                      <span className="text-[13px] font-bold text-indigo-900 dark:text-indigo-200">
-                        {company.activeJobsCount} <span className="font-medium text-indigo-600 dark:text-indigo-400">Open {company.activeJobsCount === 1 ? 'Role' : 'Roles'}</span>
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-500/10 rounded-lg border border-emerald-100 dark:border-emerald-500/20">
-                      <DollarSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-[13px] font-bold text-emerald-900 dark:text-emerald-200">
-                        {company.avgSalaryStr !== 'Not Disclosed' ? (
-                          <>Avg: <span className="text-emerald-700 dark:text-emerald-300">{company.avgSalaryStr}</span></>
-                        ) : (
-                          <span className="font-medium text-emerald-600 dark:text-emerald-400">Not Disclosed</span>
-                        )}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. Right: Action Button */}
-                <div className="w-full sm:w-auto flex flex-col justify-center self-center sm:pl-6 sm:border-l border-gray-100 dark:border-gray-800">
-                  <Link 
-                    href={`/companies/${company.slug}`} 
-                    className="w-full sm:w-auto inline-flex justify-center items-center gap-2 py-2.5 px-5 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 dark:hover:text-white text-sm font-bold rounded-xl transition-all duration-300 whitespace-nowrap"
-                  >
-                    View Company 
-                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                  </Link>
-                </div>
+                <ul className="max-h-60 overflow-y-auto">
+                  <li onClick={() => { setFilterCountry('All'); setShowCountryDropdown(false); }} className="px-3 py-2 hover:bg-[#eef4fb] cursor-pointer">
+                    Any Country
+                  </li>
+                  {COUNTRIES.filter(c => c.name.toLowerCase().includes(countrySearch.toLowerCase())).map((c) => (
+                    <li
+                      key={c.name}
+                      onClick={() => { setFilterCountry(c.name); setShowCountryDropdown(false); }}
+                      className="px-3 py-2 hover:bg-[#eef4fb] cursor-pointer"
+                    >
+                      {c.name}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
-          </div>
-
-          <div className="mt-12 flex justify-center">
-            {loading ? (
-              <div className="flex items-center gap-2 text-indigo-500 font-medium">
-                <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Loading Companies...
-              </div>
-            ) : hasMore ? (
-              <button 
-                onClick={handleLoadMore}
-                className="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-full shadow-lg hover:shadow-indigo-500/30 transition-all duration-300 transform hover:-translate-y-1"
-              >
-                Load More Companies
-              </button>
-            ) : (
-              <p className="text-gray-500 dark:text-gray-400 font-medium">
-                You've reached the end! 🚀
-              </p>
             )}
           </div>
 
+          {/* Sort Options */}
+          <div className="flex items-center gap-2">
+            <label htmlFor="sort-filter">
+              Sort by:
+            </label>
+            <div className="relative w-56">
+              <button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="hs-input text-left truncate cursor-pointer"
+              >
+                {sortOptionsData[sortOption].text} ▾
+              </button>
+
+              {isDropdownOpen && (
+                <ul className="absolute left-0 top-full mt-1 w-full bg-white border border-[#999999] z-50">
+                  {Object.entries(sortOptionsData).map(([key, data]) => (
+                    <li key={key}>
+                      <button
+                        onClick={() => {
+                          setSortOption(key);
+                          setIsDropdownOpen(false);
+                        }}
+                        className="block w-full px-3 py-2 text-left hover:bg-[#eef4fb] cursor-pointer"
+                      >
+                        {data.text}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+
+          {isDropdownOpen && <div className="fixed inset-0 z-10" onClick={() => setIsDropdownOpen(false)}></div>}
+          {showCountryDropdown && <div className="fixed inset-0 z-10" onClick={() => setShowCountryDropdown(false)}></div>}
+        </div>
+
+        <div className="mt-6">
+          {companies.map((company, index) => (
+            <div key={`${company.slug}-${index}`} className="mb-7">
+              <h3>
+                <Link href={`/companies/${company.slug}`} className="hs-job-title">
+                  {company.name}
+                </Link>
+              </h3>
+              <div className="text-sm mt-0.5">
+                <span className="hs-company">{company.industry || "Tech & Innovation"}</span>
+                {' – '}
+                <span className="hs-location">{company.location || "Remote / Global"}</span>
+              </div>
+              <p className="mt-1">
+                {company.description || `Join ${company.name} and work on exciting new projects with a dynamic global team.`}
+              </p>
+              <p className="hs-meta text-sm mt-1">
+                {company.activeJobsCount} Open {company.activeJobsCount === 1 ? 'Role' : 'Roles'}
+                {' • '}
+                {company.avgSalaryStr !== 'Not Disclosed' ? (
+                  <>Avg: <span className="hs-salary">{company.avgSalaryStr}</span></>
+                ) : (
+                  'Not Disclosed'
+                )}
+                {' • '}
+                <Link href={`/companies/${company.slug}`} className="hs-link">
+                  View Company
+                </Link>
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          {loading ? (
+            <p className="hs-meta">Loading Companies...</p>
+          ) : hasMore ? (
+            <button onClick={handleLoadMore} className="hs-btn-green cursor-pointer">
+              Load More Companies
+            </button>
+          ) : (
+            <p className="hs-meta">
+              You've reached the end!
+            </p>
+          )}
         </div>
       </div>
     </>

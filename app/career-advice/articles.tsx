@@ -3,53 +3,53 @@ import { CheckCircle, XCircle, AlertTriangle, Terminal, MessageSquare, Video, Fi
 
 // --- SHARED STYLING COMPONENTS ---
 export const H3 = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-l-4 border-indigo-500 pl-4">
+  <h3>
     {children}
   </h3>
 );
 
 export const H4 = ({ children }: { children: React.ReactNode }) => (
-  <h4 className="text-xl font-bold text-slate-800 dark:text-slate-100 mt-8 mb-4 flex items-center gap-2">
+  <h4>
     {children}
   </h4>
 );
 
 export const P = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <p className={`text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6 ${className}`}>
+  <p className={className}>
     {children}
   </p>
 );
 
 export const UL = ({ children }: { children: React.ReactNode }) => (
-  <ul className="space-y-4 mb-8 pl-2">
+  <ul>
     {children}
   </ul>
 );
 
 export const LI = ({ children }: { children: React.ReactNode }) => (
-  <li className="flex items-start gap-3 text-slate-700 dark:text-slate-300 text-lg">
-    <CheckCircle className="w-6 h-6 text-green-500 shrink-0 mt-1" />
+  <li>
+    <CheckCircle />
     <span>{children}</span>
   </li>
 );
 
 export const CodeBlock = ({ children }: { children: React.ReactNode }) => (
-  <div className="bg-slate-900 text-slate-200 p-6 rounded-xl font-mono text-sm md:text-base overflow-x-auto mb-8 border border-slate-700 shadow-lg relative group">
-    <div className="absolute top-2 right-2 text-xs text-slate-500 uppercase tracking-widest">Snippet</div>
+  <div>
+    <div>Snippet</div>
     <pre>{children}</pre>
   </div>
 );
 
 export const WarningBox = ({ children }: { children: React.ReactNode }) => (
-  <div className="bg-amber-50 dark:bg-amber-900/20 p-6 rounded-xl border border-amber-200 dark:border-amber-800 mb-8 flex gap-4 items-start text-amber-900 dark:text-amber-100">
-    <AlertTriangle className="w-6 h-6 shrink-0 mt-1 text-amber-600 dark:text-amber-400" />
+  <div>
+    <AlertTriangle />
     <div>{children}</div>
   </div>
 );
 
 export const SuccessBox = ({ children }: { children: React.ReactNode }) => (
-  <div className="bg-green-50 dark:bg-green-900/10 p-6 rounded-xl border border-green-200 dark:border-green-800 mb-8 flex gap-4 items-start text-green-900 dark:text-green-100">
-    <Lightbulb className="w-6 h-6 shrink-0 mt-1 text-green-600 dark:text-green-400" />
+  <div>
+    <Lightbulb />
     <div>{children}</div>
   </div>
 );
@@ -64,7 +64,7 @@ export const articles: Record<string, any> = {
     description: "Recruiters scan your resume for 6 seconds. Learn the psychological triggers, ATS hacking techniques, and the exact formatting that gets you hired.",
     content: (
       <>
-        <P className="text-xl font-medium text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-8">
+        <P>
           The harsh reality of the modern job market is brutal: You are not being rejected by a human. You are being rejected by a database query first. Before a hiring manager ever sees your face or hears your voice, your resume must survive two lethal gatekeepers: the <strong>ATS (Applicant Tracking System)</strong> and the <strong>6-Second Human Skim</strong>. If you fail either, you don't exist. This guide breaks down exactly how to beat both.
         </P>
         
@@ -79,7 +79,7 @@ export const articles: Record<string, any> = {
         <H3>2. ATS Hacking: The Invisible Filter</H3>
         <P>The ATS is a software (like Greenhouse, Lever, or Workday) that scores your resume based on keyword density relative to the specific job description. If you score below a hidden threshold (often 80%), you are archived without a human ever seeing your name.</P>
         
-        <H4><Terminal size={20} className="text-indigo-500 inline"/> The Keyword Mirror Strategy</H4>
+        <H4><Terminal size={20}/> The Keyword Mirror Strategy</H4>
         <P>You must tailor your resume for <em>every single application</em>. Open the job description and highlight every hard skill (e.g., React, AWS, Docker, Kubernetes, CI/CD). Now look at your resume. Are those exact words present?</P>
         <WarningBox>
             <strong>Critical Warning:</strong> Do not use synonyms. If the Job Description asks for "React.js" and you write "Modern Frontend Frameworks", the bot might miss it. Use the <em>exact</em> spelling used in the job post. If they say "Go", you write "Go (Golang)". If they say "Amazon Web Services", don't just write "Cloud". Context matters to the machine.
@@ -89,16 +89,16 @@ export const articles: Record<string, any> = {
         <H3>3. The Google "X-Y-Z" Formula</H3>
         <P>Laszlo Bock (former VP of People at Google) revealed the formula for a perfect resume bullet point. Most people write job descriptions (what they were responsible for). You must write <em>achievements</em> (what you actually impacted). The formula is: <strong>"Accomplished [X] as measured by [Y], by doing [Z]"</strong>.</P>
         
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <div className="bg-red-50 dark:bg-red-900/20 p-5 rounded-xl border-l-4 border-red-500">
-                <strong className="text-red-700 dark:text-red-300 block mb-2">❌ Average Candidate:</strong>
-                <p className="text-slate-600 dark:text-slate-400">"Responsible for updating the company website and fixing bugs in the backend system to help customers."</p>
-                <p className="text-xs mt-2 text-red-500 font-mono">Why it fails: It describes duties, not results. Anyone can be "responsible" for something and still do a bad job.</p>
+        <div>
+            <div>
+                <strong>❌ Average Candidate:</strong>
+                <p>"Responsible for updating the company website and fixing bugs in the backend system to help customers."</p>
+                <p>Why it fails: It describes duties, not results. Anyone can be "responsible" for something and still do a bad job.</p>
             </div>
-            <div className="bg-green-50 dark:bg-green-900/20 p-5 rounded-xl border-l-4 border-green-500">
-                <strong className="text-green-700 dark:text-green-300 block mb-2">✅ Top 1% Candidate:</strong>
-                <p className="text-slate-600 dark:text-slate-400">"Reduced AWS infrastructure costs by <strong>25% ($12k/yr)</strong> [Y] by migrating legacy EC2 instances to <strong>Serverless Lambda functions</strong> [Z], improving load times by 2s [X]."</p>
-                <p className="text-xs mt-2 text-green-600 font-mono">Why it wins: Specific metrics ($12k, 25%), specific tech (Lambda), and clear impact.</p>
+            <div>
+                <strong>✅ Top 1% Candidate:</strong>
+                <p>"Reduced AWS infrastructure costs by <strong>25% ($12k/yr)</strong> [Y] by migrating legacy EC2 instances to <strong>Serverless Lambda functions</strong> [Z], improving load times by 2s [X]."</p>
+                <p>Why it wins: Specific metrics ($12k, 25%), specific tech (Lambda), and clear impact.</p>
             </div>
         </div>
         <P>Notice how the second example paints a picture of a problem solver, not just a code monkey. Numbers are the universal language of business. Even if you don't have exact numbers, estimate them conservatively.</P>
@@ -127,7 +127,7 @@ export const articles: Record<string, any> = {
     description: "Your technical skills get you the interview. Your 'Remote Presence' gets you the job. Master lighting, audio, and the cheat-sheet strategy.",
     content: (
       <>
-        <P className="text-xl font-medium text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-8">
+        <P>
             In a remote interview, you are not just a candidate; you are a TV producer. You control the lighting, the audio, the set design, and the script. Most candidates ignore this power and treat it like a phone call. By treating your interview like a production, you signal "professionalism" and "preparedness" before you even speak a word. Here is how to weaponize your environment.
         </P>
 
@@ -143,7 +143,7 @@ export const articles: Record<string, any> = {
         <H3>2. The "Cheat Sheet" Superpower</H3>
         <P>This is the single biggest advantage of remote interviews over in-person ones. You can have notes that they cannot see. Treat it like an open-book exam where the other person thinks you've memorized everything.</P>
         
-        <H4><FileText size={20} className="text-indigo-500 inline"/> The Tactical Setup:</H4>
+        <H4><FileText size={20}/> The Tactical Setup:</H4>
         <UL>
             <LI><strong>Split Screen:</strong> Open your text editor (Notion/Obsidian) and resize it to take up 30% of your screen. Keep the Zoom window on the other 70%. Place the notes as close to the camera lens as possible so your eyes don't dart away.</LI>
             <LI><strong>The "Tell Me About Yourself" Script:</strong> Do not freestyle this. Have bullet points: Present (Current role & major win), Past (Relevant experience & skills), Future (Why this job fits your goals). Keep it under 2 minutes.</LI>
@@ -152,9 +152,9 @@ export const articles: Record<string, any> = {
         </UL>
 
         <H3>3. Psychological Hacks & Body Language</H3>
-        <div className="bg-indigo-50 dark:bg-indigo-900/20 p-6 rounded-xl border border-indigo-200 dark:border-indigo-800 mb-8">
-            <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-2 flex items-center gap-2"><Video size={20}/> The Eye Contact Illusion</h4>
-            <p className="text-slate-700 dark:text-slate-300">
+        <div>
+            <h4><Video size={20}/> The Eye Contact Illusion</h4>
+            <p>
                 This is counter-intuitive. When you speak, <strong>look at the camera lens</strong>, not the screen. To the interviewer, this looks like intense, confident eye contact. When they speak, look at the screen to read their facial expressions. <br/><br/>
                 <strong>Tip:</strong> Put a sticky note with a smiley face or an arrow right next to your webcam lens. It reminds you where to look and reminds you to smile, which changes the tone of your voice to be more friendly.
             </p>
@@ -180,7 +180,7 @@ export const articles: Record<string, any> = {
     description: "Negotiation isn't confrontation; it's collaboration. Use these exact scripts to increase your offer without being annoying.",
     content: (
       <>
-        <P className="text-xl font-medium text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-8">
+        <P>
             Most developers lose $100,000+ over their career simply because they didn't ask for $5k more in their first job. Base salary compounds. Your next raise is a percentage of your current salary. Your next job offer is often based on your previous salary. Negotiation is mandatory, and recruiters expect it. In fact, they often have a pre-approved buffer of $5k-$15k specifically for this purpose, hoping you won't ask for it.
         </P>
 
@@ -190,7 +190,7 @@ export const articles: Record<string, any> = {
             <strong>Trap Alert:</strong> If you give a number now, you lose leverage. If you say too low, they cap you there immediately. If you say too high, they screen you out before you've had a chance to show your value.
         </WarningBox>
         <P><strong>The Winning Script:</strong></P>
-        <div className="bg-slate-100 dark:bg-slate-800 p-6 rounded-xl border-l-4 border-indigo-500 italic text-lg text-slate-700 dark:text-slate-300 mb-8">
+        <div>
             "Right now, I'm focused on finding the best technical fit where I can add long-term value. I've done some market research, but I'd love to know what budget range you've allocated for this role so we can ensure we're aligned? I am flexible for the right opportunity."
         </div>
         <P>This forces them to reveal their hand first. If they insist, give a broad range (e.g., "$100k - $140k") based on market data, but qualify it with "depending on the full package".</P>
@@ -199,7 +199,7 @@ export const articles: Record<string, any> = {
         <P>They call you. <em>"We'd like to offer you $100k!"</em>. Your heart races. You are relieved. You want to say yes immediately.</P>
         <P><strong>STOP.</strong> Do not say yes. Do not say no. Do not negotiate on the phone. Negotiation requires emotional detachment, which is hard to maintain on a call. You need time to calculate.</P>
         <P><strong>Say exactly this:</strong></P>
-        <div className="bg-slate-100 dark:bg-slate-800 p-6 rounded-xl border-l-4 border-indigo-500 italic text-lg text-slate-700 dark:text-slate-300 mb-8">
+        <div>
             "Thank you so much! I'm really excited about the team and the project. Could you send over the full details including benefits, 401k, and equity in writing? I'll review everything with my family/mentors and get back to you within 48 hours."
         </div>
         <P>This buys you time, leverage, and allows you to craft a perfect email response. Silence is your friend here.</P>
@@ -246,7 +246,7 @@ Best,
     description: "Why companies post jobs they never intend to fill, and the forensic clues you can use to avoid wasting your time.",
     content: (
       <>
-        <P className="text-xl font-medium text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-8">
+        <P>
             You applied to 50 jobs this week. You heard nothing back. You start to think, "Am I unhireable?" The answer is likely no. The reality is that in 2025, an estimated 30-40% of online listings are "Ghost Jobs"—positions that don't actually exist or have already been filled but remain active.
         </P>
 
@@ -262,10 +262,10 @@ Best,
         <H3>2. Forensic Analysis: Is it Real?</H3>
         <P>Before you spend 30 minutes tailoring your resume and writing a cover letter, run this 1-minute audit:</P>
         
-        <H4><ShieldAlert size={20} className="text-red-500 inline"/> The 48-Hour & Applicant Count Rule</H4>
+        <H4><ShieldAlert size={20}/> The 48-Hour & Applicant Count Rule</H4>
         <P>Check the "Date Posted". If it says <strong>"Posted 30+ days ago"</strong>, be very skeptical. If it has <strong>"Over 1000 applicants"</strong>, the chances of your resume even being read are statistically zero. Real, urgent roles are filled or reposted within 2-3 weeks.</P>
 
-        <H4><ShieldAlert size={20} className="text-red-500 inline"/> The Career Page Cross-Check</H4>
+        <H4><ShieldAlert size={20}/> The Career Page Cross-Check</H4>
         <P>If you see a job on LinkedIn or Indeed, immediately go to the company's actual website career page. Is the job listed there? If it's on LinkedIn but NOT on their own site, it is likely an old auto-reposted listing that they forgot to delete. Do not apply.</P>
         <P><strong>Recruiter Activity:</strong> Look at the person who posted the job. Click their profile. Have they posted anything in the last month? If they haven't been active in 90 days, nobody is manning the ship.</P>
 
@@ -292,7 +292,7 @@ Best,
     description: "A GitHub link isn't enough. Learn how to structure a 'Case Study' portfolio that proves to CTOs you can solve business problems.",
     content: (
       <>
-        <P className="text-xl font-medium text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-8">
+        <P>
             The experience paradox is the bane of every junior developer: You need a job to get experience, but you need experience to get a job. The loophole? <strong>Permissionless Projects.</strong> You don't need a boss to tell you to build something complex. You just need to build it. But not all projects are created equal.
         </P>
 
@@ -308,7 +308,7 @@ Best,
         <H3>2. The Secret Weapon: A Good README</H3>
         <P>Recruiters will <em>not</em> download your code and run `npm install`. They will judge you entirely on your README file. It must be a sales page for your code. It needs to tell a story.</P>
         
-        <H4><Code size={20} className="text-indigo-500 inline"/> The Perfect Structure:</H4>
+        <H4><Code size={20}/> The Perfect Structure:</H4>
         <CodeBlock>
 {`# Project Name (e.g., TaskMaster)
 
@@ -350,19 +350,19 @@ I needed a way to manage tasks specifically for remote teams with time-zone supp
     description: "Don't be the person who sends 'Hi' and waits. Master async communication tools like Loom, Linear, and Notion.",
     content: (
       <>
-        <P className="text-xl font-medium text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-8">
+        <P>
             Remote work is not just "working from home". It is a different operating system. If you treat Slack like WhatsApp, you will fail. If you expect instant replies, you will be frustrated. You need to master the art of Asynchronous Work to survive in distributed teams.
         </P>
 
         <H3>1. Async Communication (The Golden Rule)</H3>
         <P>In an office, you tap someone on the shoulder. In remote work, that is harassment. You must communicate assuming the other person is asleep, in a different timezone, or in deep work. You must provide <strong>all context upfront</strong>.</P>
         
-        <H4><MessageSquare size={20} className="text-indigo-500 inline"/> Slack Etiquette: No Naked Pings</H4>
-        <div className="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl mb-4 border border-red-200 dark:border-red-800">
+        <H4><MessageSquare size={20}/> Slack Etiquette: No Naked Pings</H4>
+        <div>
             <strong>❌ Bad:</strong> "Hey John..." (waiting 20 mins) "Are you there?" (waiting) "Can you check this bug?" <br/>
             <em>This creates anxiety and wastes time. It forces a synchronous interrupt.</em>
         </div>
-        <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-xl mb-6 border border-green-200 dark:border-green-800">
+        <div>
             <strong>✅ Good:</strong> "Hey John, I'm stuck on the payment API issue. I tried X and Y, but got error Z. Here is a screenshot. No rush, let me know when you have a sec." <br/>
             <em>This gives them all the context they need to answer you whenever they come online. It respects their time.</em>
         </div>

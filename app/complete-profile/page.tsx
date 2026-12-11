@@ -359,26 +359,26 @@ export default function CompleteProfile() {
     }
   };
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-[#0B0F19]"><Loader2 className="animate-spin text-indigo-600 dark:text-indigo-400" size={40}/></div>;
+  if (loading) return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="animate-spin text-[#0000cc]" size={40}/></div>;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0B0F19] transition-colors duration-300">
+    <div className="min-h-screen bg-white">
      <Toaster position="top-center" />
       <div className="fixed top-0 w-full z-50"><Navbar /></div>
 
       {/* 🟢 FINAL SUCCESS MODAL */}
       {showWhatsAppModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300">
-          <div className="bg-white dark:bg-[#0f141f] w-full max-w-sm rounded-3xl p-8 shadow-2xl relative border border-gray-100 dark:border-gray-800 animate-in zoom-in-95 duration-300 text-center">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-black/80 animate-in fade-in">
+          <div className="bg-white w-full max-w-sm rounded p-8 relative border border-[#dddddd] animate-in zoom-in-95 text-center">
             
             {/* 🤖 SCENARIO 1: TELEGRAM CHUNA HAI AUR ABHI CLICK NAHI KIYA */}
             {alertPreference === 'telegram' && !telegramClicked ? (
               <>
-                <div className="w-24 h-24 bg-blue-100 dark:bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
-                  <Send size={48} className="text-blue-600 dark:text-blue-400 ml-2" />
+                <div className="w-24 h-24 bg-[#eef4fb] rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                  <Send size={48} className="text-[#0000cc] ml-2" />
                 </div>
-                <h2 className="text-3xl font-black text-gray-900 dark:text-white mb-3">Almost Done! 🤖</h2>
-                <p className="text-gray-500 dark:text-gray-400 font-medium leading-relaxed mb-8">
+                <h2 className="text-xl font-bold text-black mb-3">Almost Done! 🤖</h2>
+                <p className="text-[#555555] font-medium leading-relaxed mb-8">
                   Click below to activate your Telegram alerts. Once connected, come back to this tab!
                 </p>
                 <div className="flex flex-col gap-3">
@@ -391,7 +391,7 @@ export default function CompleteProfile() {
                         setTelegramClicked(true);
                       }, 8000); 
                     }}
-                    className="w-full bg-[#0088cc] hover:bg-[#0077b5] text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-blue-500/20 transition-transform hover:scale-[1.02] flex items-center justify-center gap-2"
+                    className="w-full bg-[#0088cc] hover:bg-[#0077b5] text-black py-4 rounded font-bold text-lg flex items-center justify-center gap-2"
                   >
                     <Send size={20} /> Connect Telegram Now
                   </a>
@@ -400,11 +400,11 @@ export default function CompleteProfile() {
             ) : (
               /* ✅ SCENARIO 2: WHATSAPP/EMAIL CHUNA HAI -YA- TELEGRAM CLICK KARKE WAPIS AA GAYA HAI */
               <>
-                <div className="w-24 h-24 bg-green-100 dark:bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
-                  <CheckCircle size={48} className="text-green-600 dark:text-green-400" />
+                <div className="w-24 h-24 bg-[#eef4fb] rounded-full flex items-center justify-center mx-auto mb-6">
+                  <CheckCircle size={48} className="text-[#008000]" />
                 </div>
-                <h2 className="text-3xl font-black text-gray-900 dark:text-white mb-3">You're All Set! 🚀</h2>
-                <p className="text-gray-500 dark:text-gray-400 font-medium leading-relaxed mb-8">
+                <h2 className="text-xl font-bold text-black mb-3">You're All Set! 🚀</h2>
+                <p className="text-[#555555] font-medium leading-relaxed mb-8">
                   Your basic details are saved. Now, build your professional identity to get hired fast.
                 </p>
                 
@@ -416,7 +416,7 @@ export default function CompleteProfile() {
                         router.push('/onboarding');
                     }} 
                     disabled={isNavigating !== null}
-                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-indigo-500/20 transition-transform hover:scale-[1.02] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    className="hs-btn-green w-full flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
                   >
                     {isNavigating === 'onboarding' ? (
                         <Loader2 size={20} className="animate-spin" />
@@ -432,7 +432,7 @@ export default function CompleteProfile() {
                         router.push('/');
                     }} 
                     disabled={isNavigating !== null}
-                    className="w-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 py-3.5 rounded-2xl font-bold text-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-white text-[#555555] py-3.5 rounded font-bold text-lg hover:bg-gray-200 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isNavigating === 'dashboard' ? (
                         <Loader2 size={20} className="animate-spin" />
@@ -449,98 +449,98 @@ export default function CompleteProfile() {
       <div className="flex items-center justify-center min-h-screen pt-24 pb-12 px-4 relative">
         <div className="max-w-xl w-full relative z-10">
             <div className="text-center mb-8">
-                <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">Finish Setup</h1>
-                <p className="text-gray-500 dark:text-slate-400">Join the elite network.</p>
+                <h1 className="hs-h1 mb-3">Finish Setup</h1>
+                <p className="text-[#555555]">Join the elite network.</p>
             </div>
             
-            <div className="bg-white dark:bg-[#151B2B] border border-gray-200 dark:border-gray-800 p-8 rounded-3xl shadow-xl space-y-5">
+            <div className="bg-white border border-[#dddddd] p-8 rounded space-y-5">
                 
                 <div>
-                    <label className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase block mb-2">Full Name</label>
+                    <label className="text-xs font-bold text-[#555555] uppercase block mb-2">Full Name</label>
                     <div className="relative">
-                        <User className="absolute left-4 top-3.5 text-gray-400 dark:text-slate-500" size={18} />
-                        <input type="text" value={formData.full_name} onChange={(e) => setFormData({...formData, full_name: e.target.value})} className="w-full bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white pl-11 p-3 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none"/>
+                        <User className="absolute left-4 top-3.5 text-[#777777]" size={18} />
+                        <input type="text" value={formData.full_name} onChange={(e) => setFormData({...formData, full_name: e.target.value})} className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-11 w-full"/>
                     </div>
                 </div>
 
                 <div>
-                    <label className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase block mb-2">Username</label>
+                    <label className="text-xs font-bold text-[#555555] uppercase block mb-2">Username</label>
                     <div className="relative">
-                        <span className="absolute left-4 top-3.5 text-gray-400 dark:text-slate-500 font-bold">@</span>
-                        <input type="text" value={formData.username} onChange={(e) => setFormData({...formData, username: e.target.value.toLowerCase().replace(/\s/g, '_')})} className="w-full bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white pl-10 p-3 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none"/>
+                        <span className="absolute left-4 top-3.5 text-[#777777] font-bold">@</span>
+                        <input type="text" value={formData.username} onChange={(e) => setFormData({...formData, username: e.target.value.toLowerCase().replace(/\s/g, '_')})} className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-10 w-full"/>
                     </div>
                 </div>
 
                 {/* 🚀 STEP 1: SELECT INDUSTRY (CATEGORY) */}
                 <div className="group">
-                    <label className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase block mb-2 ml-1">
+                    <label className="text-xs font-bold text-[#555555] uppercase block mb-2 ml-1">
                         Select Your Industry
                     </label>
                     <div className="relative">
-                        <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors" size={20} />
+                        <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777] group-focus-within:text-indigo-600" size={20} />
                         <select 
                             value={selectedCategory} 
                             onChange={handleCategoryChange} 
-                            className="w-full h-14 bg-white dark:bg-[#0B0F19] border-2 border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white pl-12 pr-10 rounded-2xl outline-none appearance-none font-medium transition-all duration-200 hover:border-gray-300 dark:hover:border-gray-700 focus:border-indigo-600 dark:focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                            className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 pr-10 w-full appearance-none font-medium hover:border-gray-300"
                         >
                             <option value="" disabled>Choose an industry...</option>
                             {Object.keys(CATEGORIES).map((cat) => (
-                                <option key={cat} value={cat} className="text-gray-900 bg-white py-2">{cat}</option>
+                                <option key={cat} value={cat} className="text-black bg-white py-2">{cat}</option>
                             ))}
                         </select>
-                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400" size={20} />
+                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#777777]" size={20} />
                     </div>
                 </div>
 
                 {/* 🚀 STEP 2: MAIN SKILL */}
-                <div className={`group mt-5 transition-all duration-500 ${!selectedCategory ? 'opacity-50 pointer-events-none grayscale' : 'opacity-100'}`}>
-                    <label className="text-xs font-bold text-gray-500 uppercase block mb-2 ml-1">
+                <div className={`group mt-5${!selectedCategory ? 'opacity-50 pointer-events-none grayscale' : 'opacity-100'}`}>
+                    <label className="text-xs font-bold text-[#555555] uppercase block mb-2 ml-1">
     Main Expertise <span className="text-red-500">*</span>
 </label>
                     <div className="relative">
-                        <LayoutGrid className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors" size={20} />
+                        <LayoutGrid className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777] group-focus-within:text-indigo-600" size={20} />
                         <select 
                             value={formData.primary_role} 
                             onChange={(e) => setFormData({...formData, primary_role: e.target.value})} 
                             disabled={!selectedCategory}
-                            className="w-full h-14 bg-white dark:bg-[#0B0F19] border-2 border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white pl-12 pr-10 rounded-2xl outline-none appearance-none font-medium transition-all duration-200 hover:border-gray-300 dark:hover:border-gray-700 focus:border-indigo-600 dark:focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 disabled:bg-gray-100 dark:disabled:bg-white/5"
+                            className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 pr-10 w-full appearance-none font-medium hover:border-gray-300 disabled:bg-gray-100"
                         >
                             <option value="" disabled>Select specific role...</option>
                             {selectedCategory && (CATEGORIES as any)[selectedCategory]?.sub.map((skill: string) => (
-                                <option key={skill} value={skill} className="text-gray-900 bg-white py-2">{skill}</option>
+                                <option key={skill} value={skill} className="text-black bg-white py-2">{skill}</option>
                             ))}
                         </select>
-                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400" size={20} />
+                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#777777]" size={20} />
                     </div>
                 </div>
 
                 {/* 🚀 STEP 3: SECONDARY SKILLS */}
-                <div className={`mt-5 transition-all duration-500 ${!selectedCategory ? 'opacity-50 pointer-events-none grayscale' : 'opacity-100'}`}>
-                    <label className="text-xs font-bold text-gray-500 uppercase block mb-2 ml-1">
+                <div className={`mt-5${!selectedCategory ? 'opacity-50 pointer-events-none grayscale' : 'opacity-100'}`}>
+                    <label className="text-xs font-bold text-[#555555] uppercase block mb-2 ml-1">
     Top 5 Secondary Skills <span className="text-red-500">*</span>
 </label>
                     <div className="relative">
-                        <LayoutGrid className="absolute left-4 top-3.5 text-gray-400 dark:text-slate-500" size={18} />
+                        <LayoutGrid className="absolute left-4 top-3.5 text-[#777777]" size={18} />
                         <select 
                         onChange={addSkill} 
                         disabled={!selectedCategory}
-                        className="w-full h-14 bg-white dark:bg-[#0B0F19] border-2 border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white pl-12 pr-10 rounded-2xl outline-none appearance-none font-medium transition-all duration-200 hover:border-gray-300 dark:hover:border-gray-700 focus:border-indigo-600 dark:focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 disabled:bg-gray-100 dark:disabled:bg-white/5"
+                        className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 pr-10 w-full appearance-none font-medium hover:border-gray-300 disabled:bg-gray-100"
                         >
                             <option value="">+ Add a skill...</option>
                             {selectedCategory && (CATEGORIES as any)[selectedCategory]?.sub
                             .filter((s: string) => s !== formData.primary_role)
                             .map((skill: string) => (
-                                <option key={skill} value={skill} className="text-gray-900 bg-white py-2">{skill}</option>
+                                <option key={skill} value={skill} className="text-black bg-white py-2">{skill}</option>
                             ))}
                         </select>
-                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400" size={20} />
+                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#777777]" size={20} />
                     </div>
 
                     <div className="flex flex-wrap gap-2 mt-3 min-h-[30px]">
                         {mySkills.map((skill, index) => (
-                            <div key={index} className="flex items-center gap-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-3 py-1.5 rounded-lg text-sm font-medium animate-in zoom-in">
+                            <div key={index} className="flex items-center gap-1 bg-[#eef4fb] text-[#0000cc] px-3 py-1.5 rounded-lg text-sm font-medium animate-in zoom-in">
                             {skill}
-                            <button onClick={() => removeSkill(skill)} className="hover:text-red-500 transition-colors">
+                            <button onClick={() => removeSkill(skill)} className="hover:text-red-500">
                                 <X size={14} />
                             </button>
                             </div>
@@ -550,23 +550,23 @@ export default function CompleteProfile() {
 
                 {/* 🚀 SMART ALERT PREFERENCE TOGGLE */}
                 <div>
-                    <label className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase flex items-center gap-1.5 mb-2 ml-1">
-                        <BellRing size={14} className="text-indigo-500" /> Optional: VIP Job Alerts
+                    <label className="text-xs font-bold text-[#555555] uppercase flex items-center gap-1.5 mb-2 ml-1">
+                        <BellRing size={14} className="text-[#0000cc]" /> Optional: VIP Job Alerts
                     </label>
 
-                    <div className="flex p-1.5 bg-gray-100 dark:bg-white/5 rounded-2xl mb-4 border border-gray-200 dark:border-gray-800">
+                    <div className="flex p-1.5 bg-white rounded mb-4 border border-[#dddddd]">
                         {/* 🔒 DISABLED WHATSAPP BUTTON (Premium Teaser) */}
                         <button 
                             type="button"
                             disabled
-                            className="flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 rounded-xl text-xs md:text-sm font-bold bg-gray-50 dark:bg-black/20 text-gray-400 dark:text-gray-600 cursor-not-allowed border border-transparent relative overflow-hidden"
+                            className="flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 rounded text-xs md:text-sm font-bold bg-white text-[#777777] cursor-not-allowed border border-transparent relative overflow-hidden"
                         >
                             <Phone size={16} className="opacity-50"/> 
                             <span className="hidden sm:inline opacity-50">WhatsApp</span>
                             <span className="sm:hidden opacity-50">WA</span>
                             
                             {/* ✨ Coming Soon Badge */}
-                            <div className="absolute top-0 right-0 bg-gradient-to-r from-emerald-400 to-green-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded-bl-lg uppercase tracking-wider shadow-sm">
+                            <div className="absolute top-0 right-0 text-black text-[8px] font-bold px-1.5 py-0.5 rounded-bl-lg uppercase tracking-wider">
                                 Soon
                             </div>
                         </button>
@@ -574,13 +574,13 @@ export default function CompleteProfile() {
 <button 
     type="button"
     disabled
-    className="flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 rounded-xl text-xs md:text-sm font-bold bg-gray-50 dark:bg-black/20 text-gray-400 dark:text-gray-600 cursor-not-allowed border border-transparent relative overflow-hidden"
+    className="flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 rounded text-xs md:text-sm font-bold bg-white text-[#777777] cursor-not-allowed border border-transparent relative overflow-hidden"
 >
     <Send size={16} className="opacity-50"/> 
     <span className="hidden sm:inline opacity-50">Telegram</span>
     <span className="sm:hidden opacity-50">TG</span>
     
-    <div className="absolute top-0 right-0 bg-gradient-to-r from-red-500 to-red-700 text-white text-[8px] font-black px-1.5 py-0.5 rounded-bl-lg uppercase tracking-wider shadow-sm">
+    <div className="absolute top-0 right-0 text-black text-[8px] font-bold px-1.5 py-0.5 rounded-bl-lg uppercase tracking-wider">
         Maint.
     </div>
 </button>
@@ -588,32 +588,32 @@ export default function CompleteProfile() {
 <button 
     type="button"
     onClick={() => setAlertPreference('none')} 
-    className={`flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 rounded-xl text-xs md:text-sm font-bold transition-all ${alertPreference === 'none' ? 'bg-white dark:bg-[#151b2d] text-indigo-500 shadow-sm border border-gray-200 dark:border-gray-700' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}`}
+    className={`flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 rounded text-xs md:text-sm font-bold${alertPreference === 'none' ? 'bg-white text-[#0000cc] border border-[#dddddd]' : 'text-[#555555] hover:text-gray-700'}`}
 >
     <Mail size={16}/> Email Only
 </button>
                     </div>
                     {/* 📨 INFO BANNER FOR EMAIL ALERTS */}
 {alertPreference === 'none' && (
-    <div className="w-full p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/50 rounded-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-2 mt-4">
-        <div className="bg-indigo-200 dark:bg-indigo-800/50 p-2 rounded-full text-indigo-600 dark:text-indigo-400 flex-shrink-0">
+    <div className="w-full p-4 bg-[#eef4fb] border border-[#999999] rounded flex items-start gap-3 animate-in fade-in slide-in-from-top-2 mt-4">
+        <div className="bg-[#eef4fb] p-2 rounded-full text-[#0000cc] flex-shrink-0">
             <Mail size={20} />
         </div>
         <div>
-            <h4 className="text-sm font-bold text-indigo-900 dark:text-indigo-300">Email Alerts Active ✉️</h4>
-            <p className="text-xs text-indigo-700 dark:text-indigo-400 mt-1 leading-relaxed">
+            <h4 className="text-sm font-bold text-indigo-900">Email Alerts Active ✉️</h4>
+            <p className="text-xs text-[#0000cc] mt-1 leading-relaxed">
                 Our WhatsApp and Telegram bots are currently under maintenance. Don't worry, your VIP job alerts will be sent directly to your registered email address!
             </p>
         </div>
     </div>
 )}
                     {alertPreference === 'whatsapp' && (
-                        <div className="flex items-center w-full h-14 bg-white dark:bg-[#0B0F19] border-2 border-gray-100 dark:border-gray-800 rounded-2xl overflow-hidden focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all duration-200 hover:border-gray-300 animate-in fade-in slide-in-from-top-2">
-                            <div className="relative h-full bg-gray-50 dark:bg-white/5 border-r border-gray-200 dark:border-gray-700 min-w-[110px]">
+                        <div className="flex items-center w-full h-14 bg-white border-2 border-[#dddddd] rounded overflow-hidden focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-500/10 hover:border-gray-300 animate-in fade-in slide-in-from-top-2">
+                            <div className="relative h-full bg-white border-r border-[#dddddd] min-w-[110px]">
                                  <select 
                                     value={selectedCountryCode}
                                     onChange={(e) => setSelectedCountryCode(e.target.value)}
-                                    className="w-full h-full bg-transparent text-gray-900 dark:text-white pl-3 pr-6 text-sm font-bold outline-none appearance-none cursor-pointer"
+                                    className="hs-input w-full text-black pl-3 pr-6 font-bold appearance-none cursor-pointer"
                                 >
                                     {COUNTRIES.sort((a, b) => a.name === "Pakistan" ? -1 : a.name.localeCompare(b.name)).map((country, index) => (
                                         <option key={index} value={country.code} className="text-black">
@@ -621,7 +621,7 @@ export default function CompleteProfile() {
                                         </option>
                                     ))}
                                 </select>
-                                <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                                <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[#777777]">
                                     <ChevronDown size={14} />
                                 </div>
                             </div>
@@ -630,10 +630,10 @@ export default function CompleteProfile() {
                                     type="tel" 
                                     value={formData.whatsapp}
                                     onChange={(e) => setFormData({...formData, whatsapp: e.target.value.replace(/[^0-9]/g, '')})}
-                                    className="w-full h-full bg-transparent text-gray-900 dark:text-white px-4 font-medium text-lg outline-none placeholder:text-gray-300"
+                                    className="hs-input w-full text-black font-medium placeholder:text-[#777777]"
                                     placeholder="300 1234567"
                                 />
-                                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[#777777] pointer-events-none">
                                     <Phone size={18} />
                                 </div>
                             </div>
@@ -641,13 +641,13 @@ export default function CompleteProfile() {
                     )}
 
                     {alertPreference === 'telegram' && (
-                        <div className="w-full p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/50 rounded-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-2">
-                            <div className="bg-blue-100 dark:bg-blue-800/50 p-2 rounded-full text-blue-600 dark:text-blue-400 flex-shrink-0">
+                        <div className="w-full p-4 bg-[#eef4fb] border border-[#999999] rounded flex items-start gap-3 animate-in fade-in slide-in-from-top-2">
+                            <div className="bg-[#eef4fb] p-2 rounded-full text-[#0000cc] flex-shrink-0">
                                 <Send size={20} />
                             </div>
                             <div>
-                                <h4 className="text-sm font-bold text-blue-900 dark:text-blue-300">Smart Choice! 🚀</h4>
-                                <p className="text-xs text-blue-700 dark:text-blue-400 mt-1 leading-relaxed">
+                                <h4 className="text-sm font-bold text-blue-900">Smart Choice! 🚀</h4>
+                                <p className="text-xs text-[#0000cc] mt-1 leading-relaxed">
                                     You will connect your Telegram account in the very next step after saving. Get ready for lightning-fast job alerts!
                                 </p>
                             </div>
@@ -656,8 +656,8 @@ export default function CompleteProfile() {
                 </div>
 
                 {/* 📍 PROFESSIONAL LOCATION BLOCK */}
-                <div className="bg-gray-50 dark:bg-white/5 p-5 rounded-3xl border border-gray-200 dark:border-gray-800 space-y-5">
-                    <label className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase flex items-center gap-2 px-1">
+                <div className="bg-white p-5 rounded border border-[#dddddd] space-y-5">
+                    <label className="text-xs font-bold text-[#555555] uppercase flex items-center gap-2 px-1">
                         <MapPin size={14} /> Location Details
                     </label>
 
@@ -665,12 +665,12 @@ export default function CompleteProfile() {
                         <button 
                             type="button" 
                             onClick={() => setIsCountryOpen(!isCountryOpen)}
-                            className="w-full h-14 bg-white dark:bg-black/40 border-2 border-gray-100 dark:border-gray-800 text-left pl-12 pr-4 rounded-2xl flex items-center justify-between transition-all duration-200 hover:border-gray-300 dark:hover:border-gray-700 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/10"
+                            className="w-full h-14 bg-white border-2 border-[#dddddd] text-left pl-12 pr-4 rounded flex items-center justify-between hover:border-gray-300 focus:border-[#0000cc]"
                         >
-                            <span className={`font-medium ${formData.country ? 'text-gray-900 dark:text-white' : 'text-gray-400'}`}>
+                            <span className={`font-medium${formData.country ? 'text-black' : 'text-[#777777]'}`}>
                                 {formData.country || "Select Country"}
                             </span>
-                            <ChevronDown size={18} className={`text-gray-400 transition-transform ${isCountryOpen ? 'rotate-180' : ''}`} />
+                            <ChevronDown size={18} className={`text-[#777777]${isCountryOpen ? 'rotate-180' : ''}`} />
                         </button>
 
                         <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-lg">
@@ -678,13 +678,13 @@ export default function CompleteProfile() {
                         </div>
 
                         {isCountryOpen && (
-                            <div className="absolute z-50 w-full mt-2 bg-white dark:bg-[#151B2B] border border-gray-100 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
-                                <div className="p-2 border-b border-gray-100 dark:border-gray-700 sticky top-0 bg-white dark:bg-[#151B2B]">
+                            <div className="absolute z-50 w-full mt-2 bg-white border border-[#dddddd] rounded overflow-hidden animate-in fade-in zoom-in-95">
+                                <div className="p-2 border-b border-[#dddddd] sticky top-0 bg-white">
                                     <input 
                                         type="text" 
                                         placeholder="Search country..." 
                                         autoFocus
-                                        className="w-full p-2 bg-gray-50 dark:bg-black/40 rounded-lg text-sm text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="hs-input w-full text-black"
                                         onChange={(e) => setCountrySearch(e.target.value)}
                                     />
                                 </div>
@@ -700,10 +700,10 @@ export default function CompleteProfile() {
                                                     setIsCountryOpen(false);
                                                     setCountrySearch(""); 
                                                 }}
-                                                className={`flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors ${
+                                                className={`flex items-center gap-3 p-3 rounded cursor-pointer${
                                                     formData.country === c.name 
-                                                    ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 font-bold' 
-                                                    : 'hover:bg-gray-50 dark:hover:bg-white/5 text-gray-700 dark:text-gray-200'
+                                                    ? 'bg-[#eef4fb] text-[#0000cc] font-bold' 
+                                                    : 'hover:bg-[#eef4fb] text-[#333333]'
                                                 }`}
                                             >
                                                 <span className="text-xl">{c.flag}</span>
@@ -712,7 +712,7 @@ export default function CompleteProfile() {
                                             </div>
                                         ))}
                                     {COUNTRIES.filter(c => c.name.toLowerCase().includes(countrySearch.toLowerCase())).length === 0 && (
-                                        <div className="p-4 text-center text-gray-400 text-sm">No country found</div>
+                                        <div className="p-4 text-center text-[#777777] text-sm">No country found</div>
                                     )}
                                 </div>
                             </div>
@@ -721,24 +721,24 @@ export default function CompleteProfile() {
 
                     <div className="grid grid-cols-2 gap-4">
                         <div className="relative group">
-                            <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors" size={18} />
+                            <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777] group-focus-within:text-indigo-600" size={18} />
                             <input 
                                 type="text" 
                                 placeholder="City"
                                 value={formData.city} 
                                 onChange={(e) => setFormData({...formData, city: e.target.value})} 
-                                className="w-full h-14 bg-white dark:bg-black/40 border-2 border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white pl-12 pr-4 rounded-2xl outline-none transition-all hover:border-gray-300 dark:hover:border-gray-700 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/10"
+                                className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full pr-4 hover:border-gray-300"
                             />
                         </div>
 
                         <div className="relative group">
-                            <Hash className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors" size={18} />
+                            <Hash className="absolute left-4 top-1/2 -translate-y-1/2 text-[#777777] group-focus-within:text-indigo-600" size={18} />
                             <input 
                                 type="text" 
                                 placeholder="Post Code"
                                 value={formData.postal_code} 
                                 onChange={(e) => setFormData({...formData, postal_code: e.target.value})} 
-                                className="w-full h-14 bg-white dark:bg-black/40 border-2 border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white pl-12 pr-4 rounded-2xl outline-none transition-all hover:border-gray-300 dark:hover:border-gray-700 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/10"
+                                className="border border-[#999999] rounded bg-white text-black py-2 px-3 pl-12 w-full pr-4 hover:border-gray-300"
                             />
                         </div>
                     </div>
@@ -746,15 +746,15 @@ export default function CompleteProfile() {
 
                 <div className="grid grid-cols-1">
                     <div>
-                        <label className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase block mb-2">Birth Date</label>
+                        <label className="text-xs font-bold text-[#555555] uppercase block mb-2">Birth Date</label>
                         <div className="relative">
-                            <Calendar className="absolute left-4 top-3.5 text-gray-400 dark:text-slate-500" size={18} />
-                            <input type="date" value={formData.birth_date} onChange={(e) => setFormData({...formData, birth_date: e.target.value})} className="w-full bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white pl-11 p-3 rounded-xl outline-none [color-scheme:light] dark:[color-scheme:dark]"/>
+                            <Calendar className="absolute left-4 top-3.5 text-[#777777]" size={18} />
+                            <input type="date" value={formData.birth_date} onChange={(e) => setFormData({...formData, birth_date: e.target.value})} className="w-full bg-white border border-[#dddddd] text-black pl-11 p-3 rounded outline-none [color-scheme:light]"/>
                         </div>
                     </div>
                 </div>
 
-                <button onClick={handleSave} disabled={saving} className="w-full py-4 bg-gray-900 dark:bg-white text-white dark:text-black hover:bg-black dark:hover:bg-gray-200 font-bold text-lg rounded-xl mt-6 flex justify-center gap-2">
+                <button onClick={handleSave} disabled={saving} className="w-full py-4 bg-white text-black hover:bg-black font-bold text-lg rounded mt-6 flex justify-center gap-2">
                     {saving ? <Loader2 className="animate-spin"/> : "Complete Setup"}
                 </button>
             </div>

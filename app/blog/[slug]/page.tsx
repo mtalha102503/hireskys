@@ -44,6 +44,49 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+
+// ---------------------------------------------------------
+// Related articles: category + topic-keyword scoring.
+// Same category earns a base score; shared distinctive words
+// (slug/title/excerpt/TOC, generic words removed) earn an
+// IDF-weighted score so rare shared topics count most.
+// ---------------------------------------------------------
+const RELATED_STOPWORDS = new Set(
+  "remote jobs job 2026 guide ultimate how to the a an and or of for in with your you we our is are top best live openings roles what why this that from can get".split(" ")
+);
+
+function topicWords(post: any): Set<string> {
+  const text = `${post.slug} ${post.title} ${post.excerpt} ${(post.toc || [])
+    .map((t: any) => t.title)
+    .join(" ")}`;
+  return new Set(
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !RELATED_STOPWORDS.has(w))
+  );
+}
+
+function getRelatedPosts(post: any, count = 3) {
+  const allWords = BLOG_POSTS.map(topicWords);
+  const df = new Map<string, number>();
+  allWords.forEach((set) => set.forEach((w) => df.set(w, (df.get(w) || 0) + 1)));
+  const own = topicWords(post);
+  return BLOG_POSTS.map((p: any, i: number) => ({ p, words: allWords[i] }))
+    .filter(({ p }) => p.slug !== post.slug)
+    .map(({ p, words }) => {
+      let score = p.category === post.category ? 3 : 0;
+      words.forEach((w) => {
+        if (own.has(w)) score += Math.log(BLOG_POSTS.length / (df.get(w) || 1));
+      });
+      return { post: p, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count)
+    .map(({ post: p }) => p);
+}
+
 // ---------------------------------------------------------
 // 2. PAGE COMPONENT (Design)
 // ---------------------------------------------------------
@@ -76,6 +119,7 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   const hasTOC = post.toc && post.toc.length > 0;
+  const relatedPosts = getRelatedPosts(post);
   // 👈 Check for "Original Research" category to show the data badge
   const isDataArticle = post.category === "Original Research"; 
 
@@ -125,6 +169,22 @@ export default async function BlogPostPage({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
           </article>
+
+          {relatedPosts.length > 0 && (
+            <div className="mt-10">
+              <hr className="hs-rule mb-6" />
+              <h2 className="font-bold mb-2">Related guides</h2>
+              <ul className="list-disc pl-6 space-y-1">
+                {relatedPosts.map((related: any) => (
+                  <li key={related.slug}>
+                    <Link href={`/blog/${related.slug}`} className="hs-link text-sm">
+                      {related.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </main>
       </div>
     </>

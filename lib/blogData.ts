@@ -5600,8 +5600,7 @@ export const BLOG_POSTS: BlogPost[] = [
     { id: 'scams', title: 'Scams that target part-time remote job seekers' },
     { id: 'faq', title: 'Frequently Asked Questions' },
     { id: 'methodology', title: 'Methodology and sources' },
-    { id: 'related', title: 'Related guides' },
-  ],
+    ],
   content: `
 <p>Part-time remote work is not a side hustle anymore — it is how a large slice of the US workforce actually works. Roughly 1 in 6 employed Americans worked part time in 2025, and about 1 in 10 part-time workers did all of their hours from home. If you want fewer hours without giving up remote work, the openings are real: as of December 12, 2026, HireSkys lists <strong>293 active part-time remote jobs</strong>, led by Admin &amp; Support (52 listings), Marketing &amp; Sales (36), Education &amp; Coaching (31), Design &amp; Creative (22), and Customer Service (18).</p>
 <p>This guide covers what "part-time" legally and practically means, which roles actually hire part-time and remote (with Bureau of Labor Statistics pay data), the benefits rule that decides whether an employer has to offer you health coverage, where to find legitimate openings, and the scams that specifically target part-time remote job seekers. Every statistic below comes from an official source — BLS, IRS, the Department of Labor, or the FTC — and every job listing linked here was live and open on HireSkys when this guide was published.</p>
@@ -5720,13 +5719,6 @@ export const BLOG_POSTS: BlogPost[] = [
 <h2 id="methodology">Methodology and sources</h2>
 <p>Listing counts and live jobs were pulled from HireSkys on December 12, 2026 (active part-time listings only; each linked job page was verified live and open). Labor statistics are from the Bureau of Labor Statistics: Current Population Survey 2025 annual averages (part-time employment and telework), Usual Weekly Earnings Q3 2026, Employee Benefits Survey March 2026, and Occupational Outlook Handbook May 2025 median pay. The 30-hour rule is from the IRS Affordable Care Act guidance for employers. Minimum wage figures are from the US Department of Labor consolidated table effective September 30, 2026. Scam figures are from FTC consumer alerts and its December 2024 task-scams data spotlight. BLS occupation medians cover all workers in the occupation and are benchmarks, not offers; the part-time share of employment (about 17.5%) is calculated from BLS published totals.</p>
 <p>Sources: <a href="https://www.bls.gov/cps/cpsaat08.htm">BLS CPS Table 8</a> · <a href="https://www.bls.gov/news.release/wkyeng.htm">BLS Usual Weekly Earnings</a> · <a href="https://www.bls.gov/news.release/ebs2.nr0.htm">BLS Employee Benefits Survey</a> · <a href="https://www.irs.gov/affordable-care-act/employers/identifying-full-time-employees">IRS ACA employer guidance</a> · <a href="https://www.dol.gov/agencies/whd/mw-consolidated">DOL minimum wage table</a> · <a href="https://consumer.ftc.gov/articles/job-scams">FTC job scams</a></p>
-
-<h2 id="related">Related guides</h2>
-<ul>
-<li><a href="/blog/remote-jobs-no-experience-beginners-guide-2026">Remote Jobs With No Experience: The Complete Beginner's Guide (2026)</a></li>
-<li><a href="/blog/remote-administrative-assistant-jobs">Remote Administrative Assistant Jobs: Data Report 2026</a></li>
-<li><a href="/blog/remote-customer-support-jobs">Remote Customer Support Jobs: Live Openings, Top Roles &amp; Skills (2026)</a></li>
-</ul>
 
 <div>
 <h3>Ready to find your part-time remote role?</h3>

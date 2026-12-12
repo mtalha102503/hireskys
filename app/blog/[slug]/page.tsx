@@ -75,6 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
     "dateModified": "2026-09-20T08:00:00+00:00"
   };
 
+  const hasTOC = post.toc && post.toc.length > 0;
   // 👈 Check for "Original Research" category to show the data badge
   const isDataArticle = post.category === "Original Research"; 
 
@@ -98,6 +99,22 @@ export default async function BlogPostPage({ params }: Props) {
             {post.author} &middot; {post.role} &middot; {post.date}
           </p>
           <hr className="hs-rule mb-6" />
+
+          {hasTOC && (
+            <div className="mb-8">
+              <h2 className="font-bold mb-2">Quick Navigation</h2>
+              <ul className="list-disc pl-6 space-y-1 mb-4">
+                {post.toc?.map((item: any) => (
+                  <li key={item.id}>
+                    <Link href={`#${item.id}`} className="hs-link text-sm">
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <hr className="hs-rule mt-6" />
+            </div>
+          )}
 
           <article>
             {isDataArticle && (

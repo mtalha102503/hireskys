@@ -123,11 +123,12 @@ export function HomePageSkeleton() {
 // 🚀 SHARED SERVER FETCH: homepage (/) aur /jobs dono isi query path se data lete hain
 // (Typesense 'jobs' collection: approved + active, optional category, 20/page,
 // sort featured_until:desc, date_posted_ts:desc — homepage wali query, bilkul same)
-export async function fetchJobFeed(pageParam: number, categoryRaw: string) {
+export async function fetchJobFeed(pageParam: number, categoryRaw: string, jobTypeRaw: string = '') {
   const LIMIT = 20;
 
   const filters: string[] = ['approved:=true', 'active:=true'];
   if (categoryRaw) filters.push(`category:=${categoryRaw}`);
+  if (jobTypeRaw) filters.push(`job_type:=${jobTypeRaw}`);
 
   let initialJobs: any[] = [];
   let count = 0;
@@ -162,7 +163,8 @@ export default async function Page({ searchParams }: Props) {
 
   // 2. 🚀 SERVER SIDE QUERY: Googlebot ko seedha render ho kar data milega
   const categoryRaw = typeof resolvedParams?.category === 'string' && resolvedParams.category !== 'All' ? resolvedParams.category : '';
-  const { initialJobs, count } = await fetchJobFeed(pageParam, categoryRaw);
+  const jobTypeRaw = typeof resolvedParams?.type === 'string' ? resolvedParams.type : (typeof resolvedParams?.job_type === 'string' ? resolvedParams.job_type : '');
+  const { initialJobs, count } = await fetchJobFeed(pageParam, categoryRaw, jobTypeRaw);
 
   const websiteSchema = {
     "@context": "https://schema.org",

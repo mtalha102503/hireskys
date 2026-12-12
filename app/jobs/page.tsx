@@ -33,7 +33,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const dynamicDesc = 'Find verified high-paying remote jobs in Development, Design, AI, and Marketing. 100% Remote, No office politics.';
 
   // Homepage jaisi robots logic: sirf clean pehla page index ho, filtered/paginated views noindex
-  const isCleanListing = !categoryRaw && !locationRaw && !tagRaw && !qRaw;
+  const typeRaw = typeof resolvedParams?.type === 'string' ? resolvedParams.type : (typeof resolvedParams?.job_type === 'string' ? resolvedParams.job_type : '');
+  const isCleanListing = !categoryRaw && !locationRaw && !tagRaw && !qRaw && !typeRaw;
   const shouldIndex = isCleanListing && pageRaw === 0;
 
   return {
@@ -67,7 +68,8 @@ export default async function JobsPage({ searchParams }: Props) {
 
   // 2. 🚀 SERVER SIDE QUERY: homepage (app/page.tsx) wala shared fetchJobFeed
   const categoryRaw = typeof resolvedParams?.category === 'string' && resolvedParams.category !== 'All' ? resolvedParams.category : '';
-  const { initialJobs, count } = await fetchJobFeed(pageParam, categoryRaw);
+  const jobTypeRaw = typeof resolvedParams?.type === 'string' ? resolvedParams.type : (typeof resolvedParams?.job_type === 'string' ? resolvedParams.job_type : '');
+  const { initialJobs, count } = await fetchJobFeed(pageParam, categoryRaw, jobTypeRaw);
 
   return (
     <Suspense fallback={<HomePageSkeleton />}>

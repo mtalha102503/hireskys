@@ -206,6 +206,15 @@ const BLOG_POSTS = [
     category: 'Career Advice',
     image: '/blog-remote-administrative-assistant-jobs.svg',
   },
+  {
+    slug: 'part-time-remote-jobs',
+    title: 'Part Time Remote Jobs: Pay, Benefits & Live Roles (2026)',
+    excerpt: '293 live part-time listings on HireSkys, BLS pay data for the roles that hire part-time remotely, the 30-hour benefits rule explained, and how to land a part-time remote job without falling for a scam.',
+    date: 'Dec 12, 2026',
+    author: 'Muhammad Talha',
+    category: 'Career Advice',
+    image: '/blog-part-time-remote-jobs.svg',
+  },
 ];
 
 export default function BlogIndex() {

@@ -165,7 +165,7 @@ export default function Home({
   // 🟢 VIP JADOO: Sort Dropdown State & Ref
   const [hasMore, setHasMore] = useState(true);
   const [savedJobIds, setSavedJobIds] = useState<number[]>([]);
-  const [filterJobType, setFilterJobType] = useState(searchParams.get('type') || ''); 
+  const [filterJobType, setFilterJobType] = useState(searchParams.get('type') || searchParams.get('job_type') || ''); 
   const [filterExperience, setFilterExperience] = useState(searchParams.get('experience') || '');
   const [filterDate, setFilterDate] = useState('');
   const [sortOrder, setSortOrder] = useState<'new' | 'trending'>('new');
@@ -409,7 +409,7 @@ useEffect(() => {
 
       setActiveCategory(newCategory);
       setActiveSubTag(newTag);
-      setFilterJobType(searchParams.get('type') || '');
+      setFilterJobType(searchParams.get('type') || searchParams.get('job_type') || '');
       setFilterCountry(finalCountry); 
       setFilterExperience(searchParams.get('experience') || '');
   }, [searchParams, seoCategory, seoLocation]);

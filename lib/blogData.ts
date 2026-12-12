@@ -5579,4 +5579,160 @@ export const BLOG_POSTS: BlogPost[] = [
       </div>
     `,
   },
+  {
+  slug: 'part-time-remote-jobs',
+  title: 'Part Time Remote Jobs: Pay, Benefits & Live Roles (2026)',
+  excerpt: '293 live part-time listings on HireSkys, BLS pay data for the roles that hire part-time remotely, the 30-hour benefits rule explained, and how to land a part-time remote job without falling for a scam.',
+  date: 'Dec 12, 2026',
+  author: 'Muhammad Talha',
+  role: 'Founder, HireSkys',
+  authorImage: '/founder.png',
+  category: 'Career Advice',
+  image: '/blog-part-time-remote-jobs.svg',
+  toc: [
+    { id: 'headline-numbers', title: 'The headline numbers' },
+    { id: 'live-jobs', title: 'Live part-time remote jobs on HireSkys' },
+    { id: 'what-counts', title: 'What counts as part-time?' },
+    { id: 'best-roles', title: 'The best part-time remote roles (and what they pay)' },
+    { id: 'benefits', title: 'Benefits and the 30-hour rule' },
+    { id: 'where-to-look', title: 'Where to find part-time remote jobs' },
+    { id: 'how-to-apply', title: 'How to apply and get hired' },
+    { id: 'scams', title: 'Scams that target part-time remote job seekers' },
+    { id: 'faq', title: 'Frequently Asked Questions' },
+    { id: 'methodology', title: 'Methodology and sources' },
+    { id: 'related', title: 'Related guides' },
+  ],
+  content: `
+<p>Part-time remote work is not a side hustle anymore — it is how a large slice of the US workforce actually works. Roughly 1 in 6 employed Americans worked part time in 2025, and about 1 in 10 part-time workers did all of their hours from home. If you want fewer hours without giving up remote work, the openings are real: as of December 12, 2026, HireSkys lists <strong>293 active part-time remote jobs</strong>, led by Admin &amp; Support (52 listings), Marketing &amp; Sales (36), Education &amp; Coaching (31), Design &amp; Creative (22), and Customer Service (18).</p>
+<p>This guide covers what "part-time" legally and practically means, which roles actually hire part-time and remote (with Bureau of Labor Statistics pay data), the benefits rule that decides whether an employer has to offer you health coverage, where to find legitimate openings, and the scams that specifically target part-time remote job seekers. Every statistic below comes from an official source — BLS, IRS, the Department of Labor, or the FTC — and every job listing linked here was live and open on HireSkys when this guide was published.</p>
+
+<h2 id="headline-numbers">The headline numbers</h2>
+<ul>
+<li><strong>28.6 million</strong> Americans usually worked part time in 2025, out of 163.5 million employed people — about 17.5% of the workforce (BLS Current Population Survey).</li>
+<li><strong>15.6%</strong> of part-time workers teleworked in 2025, and <strong>10.3%</strong> did all of their hours from home. For comparison, 23.8% of full-time workers teleworked.</li>
+<li>Median weekly earnings in Q3 2026 were <strong>$413 for part-time</strong> wage and salary workers vs <strong>$1,232 for full-time</strong> workers (BLS). Much of that gap is hours — part-time medians reflect shorter weeks — but industry mix matters too: part-time work concentrates in lower-paying service roles, so the hourly rate is typically lower as well.</li>
+<li>Only <strong>23% of part-time workers</strong> had access to employer medical care benefits in March 2026, vs 89% of full-time workers (BLS Employee Benefits Survey). Benefits are the single biggest trade-off of part-time work, and the 30-hour rule below explains why.</li>
+<li><strong>293 part-time remote jobs</strong> were active on HireSkys on December 12, 2026, across admin, marketing, education, design, customer service, finance, development, and writing.</li>
+</ul>
+
+<h2 id="live-jobs">Live part-time remote jobs on HireSkys</h2>
+<p>These are real, open part-time listings on HireSkys as of December 12, 2026 — verified live when this guide was published. Listings close as roles fill, so if one is gone, browse the <a href="https://www.hireskys.com/jobs?job_type=Part-time">current part-time openings</a> instead.</p>
+<table>
+<thead>
+<tr><th>Role</th><th>Company</th><th>Pay</th><th>Location</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://www.hireskys.com/jobs/part-time-instructor-cybersecurity-38315">Part-Time Instructor – Cybersecurity</a></td><td>Fullstack Academy</td><td>$50/hour</td><td>Remote (US)</td></tr>
+<tr><td><a href="https://www.hireskys.com/jobs/junior-product-designer-37568">Junior Product Designer</a></td><td>Two Six Technologies</td><td>$25–$45/hour</td><td>Remote (US)</td></tr>
+<tr><td><a href="https://www.hireskys.com/jobs/social-media-graphic-design-intern-38349">Social Media &amp; Graphic Design Intern</a></td><td>Reproductive Freedom for All</td><td>$19.61/hour</td><td>Remote (US)</td></tr>
+<tr><td><a href="https://www.hireskys.com/jobs/technical-support-engineer-level-1-39986">Technical Support Engineer – Level 1</a></td><td>Raptor Technologies</td><td>Not listed</td><td>Remote (US – Houston)</td></tr>
+<tr><td><a href="https://www.hireskys.com/jobs/part-time-events-coordinator-39609">Part-Time Events Coordinator</a></td><td>Abby Care</td><td>Not listed</td><td>Remote (US – Denver)</td></tr>
+<tr><td><a href="https://www.hireskys.com/jobs/social-media-content-creator-part-time-38671">Social Media Content Creator (Part-time)</a></td><td>Jump</td><td>Not listed</td><td>Remote (US)</td></tr>
+<tr><td><a href="https://www.hireskys.com/jobs/part-time-instructional-content-writer-quartermastersustainment-training-34899">Part-Time Instructional Content Writer</a></td><td>Delaware Nation Industries &amp; Investments</td><td>Not listed</td><td>Remote (US)</td></tr>
+<tr><td><a href="https://www.hireskys.com/jobs/podcast-support-specialist-35669">Podcast Support Specialist</a></td><td>Slate</td><td>Not listed</td><td>Remote (US)</td></tr>
+</tbody>
+</table>
+<p>Notice the pattern: specialist part-time roles (instructor, designer) advertise strong hourly pay, while generalist roles often leave pay undisclosed. "Not listed" does not mean low pay — it means you should ask about the rate and weekly hours in the first conversation, before investing hours in assessments or take-home tasks.</p>
+
+<h2 id="what-counts">What counts as part-time?</h2>
+<p>There is no single legal definition of part-time work in the US, and that trips people up. Three different yardsticks matter:</p>
+<ul>
+<li><strong>BLS definition:</strong> the Bureau of Labor Statistics counts you as part-time if you <em>usually work less than 35 hours per week</em> across all your jobs. Full-time is 35 hours or more. This is the definition behind the statistics in this guide.</li>
+<li><strong>ACA definition:</strong> under the Affordable Care Act, a "full-time employee" is someone averaging <em>at least 30 hours of service per week</em> (or 130 hours in a month). This lower threshold is the one that decides health coverage obligations — see the benefits section below.</li>
+<li><strong>Employer definition:</strong> each company sets its own line. Many employers treat 32 hours as full-time for benefits; others schedule part-timers anywhere from 10 to 29 hours a week. Always check the hours stated in the listing, not just the "part-time" label.</li>
+</ul>
+<p>In practice, part-time remote roles usually fall into three shapes. <strong>Fixed part-time</strong> means set hours each week, common in customer support and admin. <strong>Flexible part-time</strong> means a weekly hour target you schedule yourself, common in writing, design, and tutoring. <strong>Project or contract part-time</strong> means a set number of hours or deliverables for a fixed period, common in marketing and education. The schedule shape matters as much as the hour count — a 20-hour fixed-shift support job and a 20-hour flexible writing job are very different lives.</p>
+<p>Pay follows the same rules as any other job. The federal minimum wage is <strong>$7.25 per hour</strong>, but 30 states plus DC pay more — California is $16.90, Washington $17.13, New York $16.00–$17.00 depending on area, and DC $18.40 (Department of Labor, September 30, 2026 table). Employers must pay the highest applicable federal, state, or local rate, and for remote work that is usually based on where <em>you</em> live, not where the company sits.</p>
+
+<h2 id="best-roles">The best part-time remote roles (and what they pay)</h2>
+<p>Not every job can be done part-time and remote. The roles below hire that way consistently, and each one maps to a category with live part-time listings on HireSkys. Pay figures are BLS Occupational Outlook Handbook medians (May 2025) for the occupation as a whole — full-time and part-time, remote and on-site, beginners and veterans combined. Treat them as benchmarks for what the work is worth per hour, not as a promise of what a part-time beginner will be offered.</p>
+<table>
+<thead>
+<tr><th>Role</th><th>BLS median pay</th><th>Why it works part-time remote</th></tr>
+</thead>
+<tbody>
+<tr><td>Administrative assistant / virtual assistant</td><td>$23.23/hour ($48,310/year)</td><td>Task-based work — inbox, scheduling, research, data cleanup — that splits cleanly into 10–25 hour weeks. Admin &amp; Support is the largest part-time category on HireSkys.</td></tr>
+<tr><td>Customer service representative</td><td>$21.53/hour ($44,770/year)</td><td>Support coverage is scheduled in shifts, so employers hire part-timers for evenings, weekends, and peak hours. Chat and email support roles need no phone work.</td></tr>
+<tr><td>Bookkeeping clerk</td><td>$24.36/hour ($50,670/year)</td><td>Small businesses rarely need 40 hours of bookkeeping. Monthly close cycles suit a steady 15–20 hours a week.</td></tr>
+<tr><td>Tutor / instructor</td><td>$20.84/hour ($43,350/year)</td><td>Sessions are booked by the hour, and demand peaks after school and on weekends. Specialists earn well above the median — a live HireSkys listing above pays a cybersecurity instructor $50/hour.</td></tr>
+<tr><td>Medical transcriptionist</td><td>$19.43/hour ($40,410/year)</td><td>Audio-to-text work is measured in lines or minutes, not desk hours, and has been remote for decades. Two caveats: BLS projects the occupation to decline 4% from 2025 to 2035 as speech recognition spreads, and employers typically expect a postsecondary certificate in medical transcription — this is not a no-training entry role.</td></tr>
+<tr><td>Data entry keyer</td><td>$19.88/hour ($41,340/year)</td><td>Still hires part-time, but be honest with yourself: BLS projects this occupation to shrink 25.5% by 2035 as automation eats it. Fine as a bridge job, weak as a career bet.</td></tr>
+</tbody>
+</table>
+<p>Two honest notes on this table. First, the BLS has no separate "virtual assistant" category — VA pay is benchmarked here with administrative assistants, which is the closest official match. Second, design, marketing, and writing roles (all present in HireSkys part-time listings) pay by portfolio and niche more than by occupation median, so they are covered in the live listings above rather than with a single number.</p>
+<p>If you are starting from zero experience, the overlap between this guide and our <a href="/blog/remote-jobs-no-experience-beginners-guide-2026">Remote Jobs With No Experience guide</a> is where to begin: admin support, customer service, and tutoring-adjacent roles are the most forgiving entry points. If admin work specifically appeals to you, our <a href="/blog/remote-administrative-assistant-jobs">Remote Administrative Assistant Jobs data report</a> breaks down the skills employers actually ask for and the pay bands by layer.</p>
+
+<h2 id="benefits">Benefits and the 30-hour rule</h2>
+<p>This is the section most part-time guides skip, and it is the one that costs people money. Under the Affordable Care Act, employers with 50 or more full-time employees (including full-time equivalents) — called Applicable Large Employers — must offer health coverage to at least 95% of their full-time employees — those averaging <strong>at least 30 hours of service per week</strong> or 130 hours in a calendar month — or face a pay-or-play penalty (IRS). Below 30 hours, there is no federal requirement to offer you coverage at all. If your hours vary, the employer judges your status over a look-back measurement period of 3 to 12 months, so a few heavy weeks do not automatically make you full-time — your average over that window decides.</p>
+<p>The BLS numbers show how that plays out: in March 2026, <strong>89% of full-time workers had access to employer medical benefits, but only 23% of part-time workers did</strong>. In private industry it was 87% vs 23%. So roughly three out of four part-time workers get no employer health coverage offer.</p>
+<p>What this means practically:</p>
+<ul>
+<li><strong>Hours near 30 are a cliff, not a slope.</strong> A 29-hour schedule and a 30-hour schedule can differ by an entire health plan. Some employers deliberately cap part-time hours below 30 for this reason — if a listing says "up to 29 hours," that is usually why.</li>
+<li><strong>Part-time benefits do exist.</strong> Nothing stops an employer from offering coverage, paid time off, or retirement matching to part-timers, and some do — it is a competitive lever in tight categories like customer support. Ask directly; do not assume either way.</li>
+<li><strong>Price the whole package.</strong> A $24/hour part-time role with no benefits vs a $21/hour role with health coverage and PTO: the second can be worth more once you price individual-market insurance. Compare total compensation, not just the hourly rate.</li>
+<li><strong>Contractor status is different again.</strong> Many part-time remote roles are 1099 contractor engagements — no benefits, no employer payroll taxes, and you handle your own tax withholding. That can still be a good deal at the right rate, but the rate needs to be higher to cover what an employer would otherwise pay.</li>
+</ul>
+
+<h2 id="where-to-look">Where to find part-time remote jobs</h2>
+<p>Start where the listings are structured by job type, so "part-time" is a filter and not a keyword you hope appears in the text. On HireSkys, <a href="https://www.hireskys.com/jobs?job_type=Part-time">part-time openings</a> are tagged by type and category, and the strongest current categories are <a href="/category/admin-support">Admin &amp; Support</a>, <a href="/category/marketing-sales">Marketing &amp; Sales</a>, <a href="/category/education-coaching">Education &amp; Coaching</a>, <a href="/category/design-creative">Design &amp; Creative</a>, and <a href="/category/customer-service">Customer Service</a>.</p>
+<p>Beyond job boards, three channels work disproportionately well for part-time remote roles:</p>
+<ul>
+<li><strong>Company career pages in shift-based industries.</strong> Support, tutoring, and healthcare-adjacent companies hire part-time cohorts in waves. If a company hires full-time remote support, it very likely hires part-time too — check its careers page directly.</li>
+<li><strong>Niche boards for your role family.</strong> Virtual assistant, tutoring, transcription, and bookkeeping each have specialist boards where part-time is the norm rather than the exception. General boards bury part-time roles under full-time volume.</li>
+<li><strong>Your existing network, said out loud.</strong> A large share of part-time remote work is filled by referral because the hiring risk feels smaller. Tell former managers and colleagues your exact availability — "20 hours a week, remote, admin and operations" travels further than "looking for something part-time."</li>
+</ul>
+<p>One filter to apply everywhere: location eligibility. "Remote" often means "remote within the US" or even "remote within specific states," because payroll and tax rules follow the employee. Read the location line before you invest in an application.</p>
+
+<h2 id="how-to-apply">How to apply and get hired</h2>
+<p>Part-time hiring managers worry about two things: that you will leave the moment a full-time offer appears, and that your availability will not match their coverage needs. Your application should answer both worries before they are asked.</p>
+<ol>
+<li><strong>State your availability precisely.</strong> "Available 20–25 hours/week, weekdays, US Eastern hours, long-term" beats any generic objective statement. If part-time is a deliberate long-term choice (caregiving, school, a second income stream, semi-retirement), say so in one line — it converts the manager's biggest fear into a retention signal.</li>
+<li><strong>Lead with remote-proof evidence.</strong> Async communication, self-managed deadlines, tools you already know (Slack, Zoom, Google Workspace, the CRM or helpdesk for support roles). For admin roles, our <a href="/blog/remote-administrative-assistant-jobs">administrative assistant data report</a> lists the exact skills employers ask for most.</li>
+<li><strong>Tailor to the schedule shape.</strong> Fixed-shift roles want reliability signals; flexible roles want output signals (portfolio, samples, turnaround times). Match the proof to the shape.</li>
+<li><strong>Ask the three money questions early:</strong> hourly rate or salary band, guaranteed vs "up to" hours, and employee (W-2) vs contractor (1099) status. A legitimate employer answers these without drama.</li>
+<li><strong>Apply to fewer roles, properly.</strong> Ten tailored applications beat a hundred one-click ones, especially part-time, where applicant pools are smaller and a human is more likely to actually read your note.</li>
+</ol>
+<p>If you are new to remote work entirely, pair this with our <a href="/blog/remote-jobs-no-experience-beginners-guide-2026">beginner's guide to remote jobs with no experience</a> — it covers the entry-level roles and first-application basics that this guide assumes.</p>
+
+<h2 id="scams">Scams that target part-time remote job seekers</h2>
+<p>Part-time remote seekers are a prime scam target: the roles sound casual, the hiring feels informal, and "flexible hours, weekly pay" is exactly the bait. The FTC reports that job scam reports <strong>tripled from 2020 to 2024</strong>, with reported losses jumping from $90 million to <strong>$501 million</strong>. Three patterns account for most of it:</p>
+<ul>
+<li><strong>The fake check / equipment scam.</strong> You are "hired" quickly, sent a check to buy equipment or software, and told to forward part of the money to a vendor. The check bounces; the money you sent is gone. FTC's rule is absolute: an honest employer will never send you a check and tell you to send part of it onward, and will never ask you to pay for a job or equipment upfront.</li>
+<li><strong>The task scam.</strong> Simple tasks — liking videos, rating products — with small "commissions" that grow, until you must deposit your own money to unlock withdrawals. About 20,000 people reported task scams in the first half of 2024 alone, vs about 5,000 in all of 2023 (FTC). Never pay anyone to get paid.</li>
+<li><strong>The impersonation listing.</strong> A real company's name and logo on a fake posting, with interviews over chat apps and an offer with no video call. Verify the role exists on the company's own careers page, and check the email domain matches the company domain exactly.</li>
+</ul>
+<p>Red flags that should end any conversation: pay that is far above the BLS medians in this guide for no experience, hiring without a real interview, requests for bank details or ID before an offer, and any request to move money. Report scams at ReportFraud.ftc.gov.</p>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>How many hours is part-time remote work?</h3>
+<p>Usually under 35 hours a week (the BLS definition), and most part-time remote listings run 10–29 hours. The 30-hour line matters because it is the Affordable Care Act threshold for employer health coverage obligations.</p>
+<h3>Can part-time remote jobs pay well?</h3>
+<p>Yes — specialist roles pay strong hourly rates. Live HireSkys listings at publication included a part-time cybersecurity instructor at $50/hour and a junior product designer at $25–$45/hour. BLS occupation medians run from about $19–$24/hour for common part-time remote roles like transcription, customer service, admin, and bookkeeping.</p>
+<h3>Do part-time remote jobs include benefits?</h3>
+<p>Usually not health coverage: only 23% of part-time workers had access to employer medical benefits in March 2026 (BLS), vs 89% of full-time workers. Some employers do offer part-time benefits — always ask, and compare total compensation, not just hourly pay.</p>
+<h3>What are the best part-time remote jobs with no experience?</h3>
+<p>Customer service (especially chat/email), administrative support, and tutoring-adjacent roles are the most accessible. See our <a href="/blog/remote-jobs-no-experience-beginners-guide-2026">no-experience beginner's guide</a> for the entry path.</p>
+<h3>Are part-time remote jobs legit?</h3>
+<p>The category is real — 28.6 million Americans worked part time in 2025 and about 1 in 10 part-timers worked fully from home (BLS). But it is also a heavily scammed category: never pay for equipment, never forward money from a check, and verify the employer on its own careers page.</p>
+<h3>Where can I find part-time remote jobs hiring now?</h3>
+<p>Browse <a href="https://www.hireskys.com/jobs?job_type=Part-time">live part-time openings on HireSkys</a> — 293 were active on December 12, 2026, led by Admin &amp; Support, Marketing &amp; Sales, and Education &amp; Coaching.</p>
+
+<h2 id="methodology">Methodology and sources</h2>
+<p>Listing counts and live jobs were pulled from HireSkys on December 12, 2026 (active part-time listings only; each linked job page was verified live and open). Labor statistics are from the Bureau of Labor Statistics: Current Population Survey 2025 annual averages (part-time employment and telework), Usual Weekly Earnings Q3 2026, Employee Benefits Survey March 2026, and Occupational Outlook Handbook May 2025 median pay. The 30-hour rule is from the IRS Affordable Care Act guidance for employers. Minimum wage figures are from the US Department of Labor consolidated table effective September 30, 2026. Scam figures are from FTC consumer alerts and its December 2024 task-scams data spotlight. BLS occupation medians cover all workers in the occupation and are benchmarks, not offers; the part-time share of employment (about 17.5%) is calculated from BLS published totals.</p>
+<p>Sources: <a href="https://www.bls.gov/cps/cpsaat08.htm">BLS CPS Table 8</a> · <a href="https://www.bls.gov/news.release/wkyeng.htm">BLS Usual Weekly Earnings</a> · <a href="https://www.bls.gov/news.release/ebs2.nr0.htm">BLS Employee Benefits Survey</a> · <a href="https://www.irs.gov/affordable-care-act/employers/identifying-full-time-employees">IRS ACA employer guidance</a> · <a href="https://www.dol.gov/agencies/whd/mw-consolidated">DOL minimum wage table</a> · <a href="https://consumer.ftc.gov/articles/job-scams">FTC job scams</a></p>
+
+<h2 id="related">Related guides</h2>
+<ul>
+<li><a href="/blog/remote-jobs-no-experience-beginners-guide-2026">Remote Jobs With No Experience: The Complete Beginner's Guide (2026)</a></li>
+<li><a href="/blog/remote-administrative-assistant-jobs">Remote Administrative Assistant Jobs: Data Report 2026</a></li>
+<li><a href="/blog/remote-customer-support-jobs">Remote Customer Support Jobs: Live Openings, Top Roles &amp; Skills (2026)</a></li>
+</ul>
+
+<div>
+<h3>Ready to find your part-time remote role?</h3>
+<p>Browse live part-time openings across admin, support, education, design, and more — new roles are added as employers post them.</p>
+<a href="https://www.hireskys.com/jobs?job_type=Part-time">See part-time remote jobs on HireSkys</a>
+</div>
+`,
+},
 ];
